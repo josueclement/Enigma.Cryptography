@@ -20,6 +20,11 @@ Secrets and keys are caller-owned throughout these modules (never cloned or clea
 - **TOTP** — RFC 6238 Appendix B vectors for all three algorithms (SHA1/256/512 with their distinct 20/32/64-byte seeds), plus window, matched-step, `GetRemainingSeconds`, and argument-guard tests.
 - **Provisioning** — otpauth URI known-vector, build↔parse round-trip, secret generation, and parse-error tests.
 
+## Compatibility
+
+- **No breaking changes.** v4.4.0 is a purely additive, drop-in upgrade from v4.3.0 — no source or binary breaks. All new functionality lives in new namespaces (`Enigma.Cryptography.Hmac`, `Enigma.Cryptography.Otp`) plus a new `Base32Service` in `Enigma.Cryptography.DataEncoding`. The only pre-existing type touched is `EncodingExtensions`, which gained `ToBase32String()` / `FromBase32String()` without altering any existing member.
+- **Target frameworks unchanged** — `netstandard2.0` and `net8.0`.
+
 ## Version
 
 - Bumped from `4.3.0` to `4.4.0`.
