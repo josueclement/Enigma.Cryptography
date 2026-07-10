@@ -64,6 +64,15 @@ For block ciphers there are additional internal factories:
 | `Extensions` | `StreamExtensions` (read/write typed values), `EncodingExtensions` (UTF-8 helpers) |
 | `Utils` | `PemUtils` (load/save PEM keys), `X509Utils` (load/save/inspect X.509 certificates — PEM, DER, PFX), `RandomUtils` (secure random bytes) |
 
+### Companion applications
+
+The solution also ships two end-user apps that reference the library directly (no shared layer — deliberate dogfooding, so they track the in-development API):
+
+- `src/Enigma.Cryptography.Desktop` — an [Avalonia](https://avaloniaui.net/) desktop GUI with one page per module.
+- `src/Enigma.Cryptography.Cli` (AssemblyName `enigma-crypto`) — a `System.CommandLine` CLI exposing every module as a subcommand; see its `README.md` for the command reference.
+
+Both target `net10.0` and are `IsPackable=false`; only the core library is packed to NuGet.
+
 ### Tests
 
 Tests use **xUnit v3** with `[Theory]` / `[MemberData]` driven by CSV test vectors. Each CSV file contains the expected input/output pairs for a given algorithm. CSV files and PEM key files are copied to the output directory at build time.

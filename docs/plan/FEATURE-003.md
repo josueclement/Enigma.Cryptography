@@ -1,6 +1,6 @@
 # FEATURE-003 — CLI app `enigma-crypto` (all library functionality)
 
-**Status: IN PROGRESS** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
+**Status: DONE** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
 
 ## Context
 
@@ -118,7 +118,7 @@ from PHASE01, and calling the library factories directly.
 - `mldsa keygen|sign|verify`, `mlkem keygen|encapsulate|decapsulate` (levels 44/65/87, 512/768/1024).
 - **Acceptance**: sign→verify and encapsulate→decapsulate round-trips per level; clean.
 
-### PHASE09 — X.509 + full CLI README — Status: TODO
+### PHASE09 — X.509 + full CLI README — Status: DONE
 - `cert self-signed|csr|issue|validate|inspect` + PEM/DER/PFX load/save/export.
 - **Docs**: write the dedicated CLI README (command/option/exit-code tables, examples, per-RID
   `dotnet publish -r <RID> --self-contained` commands) + a CLI section in the repo root `README.md`.

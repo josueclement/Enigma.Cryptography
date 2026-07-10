@@ -70,6 +70,35 @@ Pages:
 
 ---
 
+## Command-line application (CLI)
+
+The repository also ships **`Enigma.Cryptography.Cli`**, a cross-platform command-line tool (assembly/executable name
+**`enigma-crypto`**) that exposes every library module as a scriptable subcommand. Like the desktop app it references
+the library directly (no shared layer), so it doubles as a direct-usage reference.
+
+Run it from the repository root:
+
+```shell
+dotnet run --project src/Enigma.Cryptography.Cli -- --help
+```
+
+Commands accept input from an `--in` file, inline `--text`/`--value` arguments, or standard input, and write results as
+raw bytes (`--out`) or encoded text on stdout; diagnostics and progress go to standard error, and processes return
+scriptable exit codes (`0` success, `1` cryptographic failure, `2` usage/I/O error, `130` cancelled). Command groups:
+`block`, `stream`, `hash`, `hmac`, `kdf`, `encode`/`decode`, `pad`/`unpad`, `container`, `rand`, `hotp`/`totp`/`otp`,
+`rsa`, `mldsa`/`mlkem`, and `cert`.
+
+```shell
+# Hash stdin, generate an RSA key pair, and run a full X.509 PKI flow
+echo -n abc | dotnet run --project src/Enigma.Cryptography.Cli -- hash --algo sha256
+dotnet run --project src/Enigma.Cryptography.Cli -- cert self-signed --subject "CN=Example CA, O=Acme" --out ca.pem --key-out ca.key
+```
+
+See **[`src/Enigma.Cryptography.Cli/README.md`](src/Enigma.Cryptography.Cli/README.md)** for the full command
+reference — per-command option and exit-code tables, examples, and self-contained publish commands.
+
+---
+
 ## Block ciphers
 
 ### Supported algorithms

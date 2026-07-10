@@ -10,9 +10,9 @@ namespace Enigma.Cryptography.Cli;
 /// hashing phase adds the <c>hash</c> and <c>hmac</c> commands, the KDF phase adds the
 /// <c>kdf</c> group, the encoding &amp; utilities phase adds the <c>encode</c>/<c>decode</c>,
 /// <c>pad</c>/<c>unpad</c>, and <c>container</c> commands, the OTP phase adds the
-/// <c>hotp</c>, <c>totp</c>, and <c>otp</c> groups, the RSA phase adds the <c>rsa</c> group, and the
-/// PQC phase adds the <c>mldsa</c> and <c>mlkem</c> groups.
-/// Later phases add the remaining groups, reusing the shared I/O and validation helpers established here.
+/// <c>hotp</c>, <c>totp</c>, and <c>otp</c> groups, the RSA phase adds the <c>rsa</c> group, the
+/// PQC phase adds the <c>mldsa</c> and <c>mlkem</c> groups, and the X.509 phase adds the <c>cert</c>
+/// group — completing the command tree.
 /// </summary>
 public static class CliApplication
 {
@@ -43,6 +43,7 @@ public static class CliApplication
         root.Subcommands.Add(RsaCommand.Create());
         root.Subcommands.Add(MlDsaCommand.Create());
         root.Subcommands.Add(MlKemCommand.Create());
+        root.Subcommands.Add(CertCommand.Create());
         return root;
     }
 }
