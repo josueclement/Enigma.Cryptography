@@ -1,6 +1,10 @@
 <Solution>
   <Folder Name="/src/">
 <Project Path="src/Enigma.Cryptography/Enigma.Cryptography.csproj" />
+    <Project Path="src/Enigma.Cryptography.Cli/Enigma.Cryptography.Cli.csproj" />
+    <Project Path="src/Enigma.Cryptography.Cli.Tests/Enigma.Cryptography.Cli.Tests.csproj" />
+    <Project Path="src/Enigma.Cryptography.Desktop/Enigma.Cryptography.Desktop.csproj" />
+    <Project Path="src/Enigma.Cryptography.Desktop.Tests/Enigma.Cryptography.Desktop.Tests.csproj" />
     <Project Path="src/UnitTests/UnitTests.csproj" />
   </Folder>
 </Solution>

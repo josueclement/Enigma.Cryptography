@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsInt32Tests
 {
     [Fact]
-    public void ReadWriteInt32()
+    public void WriteThenRead_Int32_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteInt(int.MaxValue);
@@ -23,7 +23,7 @@ public class StreamExtensionsInt32Tests
     }
 
     [Fact]
-    public async Task ReadWriteInt32Async()
+    public async Task WriteThenReadAsync_Int32_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteIntAsync(int.MaxValue, TestContext.Current.CancellationToken);
@@ -38,7 +38,7 @@ public class StreamExtensionsInt32Tests
     }
 
     [Fact]
-    public void ReadWriteUInt32()
+    public void WriteThenRead_UInt32_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteUInt(uint.MaxValue);
@@ -53,7 +53,7 @@ public class StreamExtensionsInt32Tests
     }
 
     [Fact]
-    public async Task ReadWriteUInt32Async()
+    public async Task WriteThenReadAsync_UInt32_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteUIntAsync(uint.MaxValue, TestContext.Current.CancellationToken);

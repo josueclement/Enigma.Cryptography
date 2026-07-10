@@ -9,7 +9,7 @@ public class MLKemKeyPairTests
     [Fact]
     public void EncapsulateDecapsulate_WithGeneratedKeyPair_Kem512()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         var keyPair = service.GenerateKeyPair();
 
         var (encapsulation, secret) = service.Encapsulate(keyPair.Public);
@@ -21,7 +21,7 @@ public class MLKemKeyPairTests
     [Fact]
     public void EncapsulateDecapsulate_WithGeneratedKeyPair_Kem768()
     {
-        var service = new MLKemServiceFactory().CreateKem768();
+        var service = new MLKemServiceFactory().CreateKem768Service();
         var keyPair = service.GenerateKeyPair();
 
         var (encapsulation, secret) = service.Encapsulate(keyPair.Public);
@@ -33,7 +33,7 @@ public class MLKemKeyPairTests
     [Fact]
     public void EncapsulateDecapsulate_WithGeneratedKeyPair_Kem1024()
     {
-        var service = new MLKemServiceFactory().CreateKem1024();
+        var service = new MLKemServiceFactory().CreateKem1024Service();
         var keyPair = service.GenerateKeyPair();
 
         var (encapsulation, secret) = service.Encapsulate(keyPair.Public);

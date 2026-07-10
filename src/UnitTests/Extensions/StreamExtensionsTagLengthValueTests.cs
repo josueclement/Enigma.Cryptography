@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsTagLengthValueTests
 {
     [Fact]
-    public void ReadWriteTagLengthValue()
+    public void WriteThenRead_TagLengthValue_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteTagLengthValue(255, [0, 1, 254, 255]);
@@ -20,7 +20,7 @@ public class StreamExtensionsTagLengthValueTests
     }
 
     [Fact]
-    public async Task ReadWriteTagLengthValueAsync()
+    public async Task WriteThenReadAsync_TagLengthValue_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteTagLengthValueAsync(255, [0, 1, 254, 255], TestContext.Current.CancellationToken);

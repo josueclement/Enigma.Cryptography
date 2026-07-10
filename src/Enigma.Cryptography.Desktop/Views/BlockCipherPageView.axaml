@@ -1,0 +1,138 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:helpers="using:Enigma.Cryptography.Desktop.Helpers"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="900"
+             x:Class="Enigma.Cryptography.Desktop.Views.BlockCipherPageView"
+             x:DataType="vm:BlockCipherPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Block Cipher" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Encrypt or decrypt with a block cipher: choose an algorithm, mode of operation and (for ECB / CBC) a padding scheme."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Algorithm / mode / padding -->
+      <carbon:SettingsCardExpander Header="Algorithm"
+                                  Description="Cipher, mode of operation and padding"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Cipher" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding AlgorithmOptions}"
+                    SelectedIndex="{Binding SelectedAlgorithmIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Mode" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding ModeOptions}"
+                    SelectedIndex="{Binding SelectedModeIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Padding" FontWeight="SemiBold" IsVisible="{Binding ShowPadding}" />
+          <ComboBox ItemsSource="{Binding PaddingOptions}"
+                    SelectedIndex="{Binding SelectedPaddingIndex}"
+                    HorizontalAlignment="Stretch"
+                    IsVisible="{Binding ShowPadding}" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Key material -->
+      <carbon:SettingsCardExpander Header="Key material"
+                                  Description="Key, IV / nonce and (for GCM) MAC size and optional AAD"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Encoding of key / IV / AAD" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding EncodingOptions}"
+                    SelectedIndex="{Binding SelectedKeyEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:TextEditor Title="Key"
+                              Text="{Binding KeyText}"
+                              PlaceholderText="Enter the key"
+                              HasValidationError="{Binding KeyHasError}"
+                              ValidationErrorMessage="Enter a valid key" />
+          <editors:TextEditor Title="IV / Nonce"
+                              Text="{Binding IvText}"
+                              PlaceholderText="Enter the IV / nonce"
+                              IsVisible="{Binding ShowIv}"
+                              HasValidationError="{Binding IvHasError}"
+                              ValidationErrorMessage="Enter a valid IV / nonce" />
+          <editors:IntEditor Title="MAC size (bits)"
+                             Value="{Binding GcmMacSizeBits}"
+                             PlaceholderText="128"
+                             IsVisible="{Binding ShowGcmParams}" />
+          <editors:TextEditor Title="AAD (optional)"
+                              Text="{Binding AadText}"
+                              PlaceholderText="Associated authenticated data"
+                              IsVisible="{Binding ShowGcmParams}" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Input / output -->
+      <carbon:SettingsCardExpander Header="Input / Output"
+                                  Description="Work on text or on a file"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Source" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding IoModeOptions}"
+                    SelectedIndex="{Binding SelectedIoModeIndex}"
+                    HorizontalAlignment="Stretch" />
+
+          <!-- Text mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowTextIo}">
+            <TextBlock Text="Input encoding" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding EncodingOptions}"
+                      SelectedIndex="{Binding SelectedInputEncodingIndex}"
+                      HorizontalAlignment="Stretch" />
+            <editors:MultiLineTextEditor Title="Input"
+                                        Text="{Binding InputText}"
+                                        PlaceholderText="Enter the text to process"
+                                        MinHeight="90"
+                                        HasValidationError="{Binding InputHasError}"
+                                        ValidationErrorMessage="Enter some input" />
+            <TextBlock Text="Output encoding" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding EncodingOptions}"
+                      SelectedIndex="{Binding SelectedOutputEncodingIndex}"
+                      HorizontalAlignment="Stretch" />
+            <editors:MultiLineTextEditor Title="Output"
+                                        Text="{Binding OutputText}"
+                                        IsReadOnly="True"
+                                        MinHeight="90" />
+          </StackPanel>
+
+          <!-- File mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowFileIo}">
+            <editors:TextEditor Title="Input File"
+                                Text="{Binding InputFilePath}"
+                                PlaceholderText="Select the file to process..."
+                                helpers:FileDropHelper.IsEnabled="True"
+                                HasValidationError="{Binding InputHasError}"
+                                ValidationErrorMessage="Select an existing file">
+              <editors:TextEditor.ActionContent>
+                <Button Content="Browse..." Command="{Binding BrowseInputCommand}"
+                        Classes="borderless" Padding="4,2" />
+              </editors:TextEditor.ActionContent>
+            </editors:TextEditor>
+            <editors:TextEditor Title="Output File"
+                                Text="{Binding OutputFilePath}"
+                                PlaceholderText="Select the output path..."
+                                helpers:FileDropHelper.IsEnabled="True"
+                                HasValidationError="{Binding OutputFileHasError}"
+                                ValidationErrorMessage="Required">
+              <editors:TextEditor.ActionContent>
+                <Button Content="Browse..." Command="{Binding BrowseOutputCommand}"
+                        Classes="borderless" Padding="4,2" />
+              </editors:TextEditor.ActionContent>
+            </editors:TextEditor>
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Actions -->
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button Content="Decrypt" Command="{Binding DecryptCommand}" />
+        <Button Content="Encrypt" Command="{Binding EncryptCommand}" Classes="accent" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

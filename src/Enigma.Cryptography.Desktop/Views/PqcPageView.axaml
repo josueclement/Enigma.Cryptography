@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="1000"
+             x:Class="Enigma.Cryptography.Desktop.Views.PqcPageView"
+             x:DataType="vm:PqcPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Post-Quantum (ML-DSA / ML-KEM)" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Module-lattice post-quantum algorithms: ML-DSA for digital signatures and ML-KEM for key encapsulation. Each family keeps its own key pair and can save / load keys as PEM (private keys optionally encrypted). Operations use the selected security level — it must match the level the keys were created with."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Data formats -->
+      <carbon:SettingsCardExpander Header="Data Formats"
+                                  Description="How text and binary values are interpreted and shown"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Message encoding (data to sign / verify)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding MessageEncodingOptions}"
+                    SelectedIndex="{Binding SelectedMessageEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Binary encoding (signatures, encapsulations, secrets)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding BinaryEncodingOptions}"
+                    SelectedIndex="{Binding SelectedBinaryEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- ============================= ML-DSA ============================= -->
+      <TextBlock Text="ML-DSA — Signatures" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding DsaKeyStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <carbon:SettingsCardExpander Header="ML-DSA Key Pair"
+                                  Description="Generate a key pair at the chosen level, or save / load keys as PEM"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Security level" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding DsaLevelOptions}"
+                    SelectedIndex="{Binding SelectedDsaLevelIndex}"
+                    HorizontalAlignment="Stretch" />
+          <CheckBox Content="Deterministic signing" IsChecked="{Binding DsaDeterministic}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Generate key pair" Command="{Binding GenerateDsaKeyPairCommand}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Public key" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load public key…" Command="{Binding LoadDsaPublicKeyCommand}" />
+            <Button Content="Save public key…" Command="{Binding SaveDsaPublicKeyCommand}"
+                    IsEnabled="{Binding HasDsaPublicKey}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Private key" FontWeight="SemiBold" />
+          <CheckBox Content="Encrypt with password (AES-256-CBC) when saving"
+                    IsChecked="{Binding DsaEncryptOnSave}" />
+          <TextBox Text="{Binding DsaSavePassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealDsaSavePassword}"
+                   IsEnabled="{Binding DsaEncryptOnSave}"
+                   PlaceholderText="Password to encrypt the private key" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealDsaSavePassword}"
+                    IsEnabled="{Binding DsaEncryptOnSave}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Save private key…" Command="{Binding SaveDsaPrivateKeyCommand}"
+                    IsEnabled="{Binding HasDsaPrivateKey}" Classes="accent" />
+          </StackPanel>
+          <TextBox Text="{Binding DsaLoadPassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealDsaLoadPassword}"
+                   PlaceholderText="Password to decrypt the private key (blank if unencrypted)" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealDsaLoadPassword}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load private key…" Command="{Binding LoadDsaPrivateKeyCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <carbon:SettingsCardExpander Header="Sign / Verify"
+                                  Description="Sign with the private key; verify with the public key"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Data"
+                                      Text="{Binding DsaSignDataText}"
+                                      PlaceholderText="Data to sign / verify"
+                                      MinHeight="70" />
+          <editors:MultiLineTextEditor Title="Signature"
+                                      Text="{Binding DsaSignatureText}"
+                                      PlaceholderText="Signature output / signature to verify"
+                                      MinHeight="70" />
+          <editors:TextEditor Title="Result"
+                              Text="{Binding DsaVerifyResultText}"
+                              IsReadOnly="True"
+                              PlaceholderText="Verification result appears here" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Verify" Command="{Binding VerifyCommand}" />
+            <Button Content="Sign" Command="{Binding SignCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- ============================= ML-KEM ============================= -->
+      <TextBlock Text="ML-KEM — Key Encapsulation" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding KemKeyStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <carbon:SettingsCardExpander Header="ML-KEM Key Pair"
+                                  Description="Generate a key pair at the chosen level, or save / load keys as PEM"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Security level" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding KemLevelOptions}"
+                    SelectedIndex="{Binding SelectedKemLevelIndex}"
+                    HorizontalAlignment="Stretch" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Generate key pair" Command="{Binding GenerateKemKeyPairCommand}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Public key" FontWeight="SemiBold" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load public key…" Command="{Binding LoadKemPublicKeyCommand}" />
+            <Button Content="Save public key…" Command="{Binding SaveKemPublicKeyCommand}"
+                    IsEnabled="{Binding HasKemPublicKey}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Private key" FontWeight="SemiBold" />
+          <CheckBox Content="Encrypt with password (AES-256-CBC) when saving"
+                    IsChecked="{Binding KemEncryptOnSave}" />
+          <TextBox Text="{Binding KemSavePassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealKemSavePassword}"
+                   IsEnabled="{Binding KemEncryptOnSave}"
+                   PlaceholderText="Password to encrypt the private key" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealKemSavePassword}"
+                    IsEnabled="{Binding KemEncryptOnSave}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Save private key…" Command="{Binding SaveKemPrivateKeyCommand}"
+                    IsEnabled="{Binding HasKemPrivateKey}" Classes="accent" />
+          </StackPanel>
+          <TextBox Text="{Binding KemLoadPassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealKemLoadPassword}"
+                   PlaceholderText="Password to decrypt the private key (blank if unencrypted)" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealKemLoadPassword}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load private key…" Command="{Binding LoadKemPrivateKeyCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <carbon:SettingsCardExpander Header="Encapsulate / Decapsulate"
+                                  Description="Encapsulate a shared secret with the public key; recover it with the private key"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Encapsulation"
+                                      Text="{Binding KemEncapsulationText}"
+                                      PlaceholderText="Encapsulation output / encapsulation to decapsulate"
+                                      MinHeight="70" />
+          <editors:MultiLineTextEditor Title="Shared secret"
+                                      Text="{Binding KemSecretText}"
+                                      PlaceholderText="Recovered / generated shared secret"
+                                      MinHeight="70" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Decapsulate" Command="{Binding DecapsulateCommand}" />
+            <Button Content="Encapsulate" Command="{Binding EncapsulateCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -1,0 +1,89 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="900"
+             x:Class="Enigma.Cryptography.Desktop.Views.RsaPageView"
+             x:DataType="vm:RsaPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="RSA" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Encrypt / decrypt (PKCS#1) and sign / verify small data with the RSA keys loaded on the Keys page. RSA operates on a single block, so the plaintext must fit within the key size."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Status -->
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding KeyStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- Data formats -->
+      <carbon:SettingsCardExpander Header="Data Formats"
+                                  Description="How text and binary values are interpreted and shown"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Message encoding (plaintext / signed data)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding MessageEncodingOptions}"
+                    SelectedIndex="{Binding SelectedMessageEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Binary encoding (ciphertext / signature)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding BinaryEncodingOptions}"
+                    SelectedIndex="{Binding SelectedBinaryEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Encrypt / Decrypt -->
+      <carbon:SettingsCardExpander Header="Encrypt / Decrypt (PKCS#1)"
+                                  Description="Encrypt with the public key; decrypt with the private key"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Plaintext"
+                                      Text="{Binding PlaintextText}"
+                                      PlaceholderText="Text to encrypt / decrypted output"
+                                      MinHeight="70" />
+          <editors:MultiLineTextEditor Title="Ciphertext"
+                                      Text="{Binding CiphertextText}"
+                                      PlaceholderText="Encrypted output / ciphertext to decrypt"
+                                      MinHeight="70" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Decrypt" Command="{Binding DecryptCommand}" />
+            <Button Content="Encrypt" Command="{Binding EncryptCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Sign / Verify -->
+      <carbon:SettingsCardExpander Header="Sign / Verify"
+                                  Description="Sign with the private key; verify with the public key"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Signature algorithm" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding SignerAlgorithmOptions}"
+                    SelectedIndex="{Binding SelectedSignerAlgorithmIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:MultiLineTextEditor Title="Data"
+                                      Text="{Binding SignDataText}"
+                                      PlaceholderText="Data to sign / verify"
+                                      MinHeight="70" />
+          <editors:MultiLineTextEditor Title="Signature"
+                                      Text="{Binding SignatureText}"
+                                      PlaceholderText="Signature output / signature to verify"
+                                      MinHeight="70" />
+          <editors:TextEditor Title="Result"
+                              Text="{Binding VerifyResultText}"
+                              IsReadOnly="True"
+                              PlaceholderText="Verification result appears here" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Verify" Command="{Binding VerifyCommand}" />
+            <Button Content="Sign" Command="{Binding SignCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

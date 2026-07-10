@@ -10,25 +10,25 @@ namespace Enigma.Cryptography.Hash;
 /// SHA-3, SHA-256, and SHA-512, each with configurable buffer sizes for optimizing performance.
 /// All hash implementations are based on the BouncyCastle cryptography library.
 /// </remarks>
-public class HashServiceFactory : IHashServiceFactory
+public sealed class HashServiceFactory : IHashServiceFactory
 {
     /// <inheritdoc />
-    public IHashService CreateMd5Service(int bufferSize = 4096)
+    public IHashService CreateMd5Service(int bufferSize = CryptoDefaults.StreamBufferSize)
         => new HashService(() => new MD5Digest(), bufferSize);
 
     /// <inheritdoc />
-    public IHashService CreateSha1Service(int bufferSize = 4096)
+    public IHashService CreateSha1Service(int bufferSize = CryptoDefaults.StreamBufferSize)
         => new HashService(() => new Sha1Digest(), bufferSize);
 
     /// <inheritdoc />
-    public IHashService CreateSha3Service(int bitLength = 512, int bufferSize = 4096)
+    public IHashService CreateSha3Service(int bitLength = 512, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new HashService(() => new Sha3Digest(bitLength), bufferSize);
 
     /// <inheritdoc />
-    public IHashService CreateSha256Service(int bufferSize = 4096)
+    public IHashService CreateSha256Service(int bufferSize = CryptoDefaults.StreamBufferSize)
         => new HashService(() => new Sha256Digest(), bufferSize);
 
     /// <inheritdoc />
-    public IHashService CreateSha512Service(int bufferSize = 4096)
+    public IHashService CreateSha512Service(int bufferSize = CryptoDefaults.StreamBufferSize)
         => new HashService(() => new Sha512Digest(), bufferSize);
 }

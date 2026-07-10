@@ -3,9 +3,9 @@ using Enigma.Cryptography.Otp;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Text;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.Otp;
@@ -26,7 +26,7 @@ public class TotpTests
         int digits = 6,
         int periodSeconds = 30)
         => new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()))
-            .Create(SeedFor(algorithm), digits, periodSeconds, algorithm);
+            .CreateTotpService(SeedFor(algorithm), digits, periodSeconds, algorithm);
 
     [Theory]
     [MemberData(nameof(GetCsvValues))]
@@ -135,7 +135,7 @@ public class TotpTests
     public void Create_InvalidDigits_Throws(int digits)
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
-        Assert.Throws<ArgumentOutOfRangeException>(() => factory.Create(SeedFor(OtpHashAlgorithm.Sha1), digits));
+        Assert.Throws<ArgumentOutOfRangeException>(() => factory.CreateTotpService(SeedFor(OtpHashAlgorithm.Sha1), digits));
     }
 
     [Fact]
@@ -143,14 +143,14 @@ public class TotpTests
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => factory.Create(SeedFor(OtpHashAlgorithm.Sha1), periodSeconds: 0));
+            () => factory.CreateTotpService(SeedFor(OtpHashAlgorithm.Sha1), periodSeconds: 0));
     }
 
     [Fact]
     public void Create_NullSecret_Throws()
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
-        Assert.Throws<ArgumentNullException>(() => factory.Create(null!));
+        Assert.Throws<ArgumentNullException>(() => factory.CreateTotpService(null!));
     }
 
     [Fact]
@@ -161,18 +161,12 @@ public class TotpTests
 
     public static IEnumerable<object[]> GetCsvValues()
     {
-        return File.ReadAllLines(Path.Combine("Otp", "totp.csv"))
-            .Skip(1)
-            .Where(line => !string.IsNullOrWhiteSpace(line))
-            .Select(line =>
+        return CsvData.Rows("Otp", "totp.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    values[0],                                           // algorithm
-                    long.Parse(values[1], CultureInfo.InvariantCulture), // time (unix seconds)
-                    values[2]                                            // expected code
-                };
+                v[0],                                           // algorithm
+                long.Parse(v[1], CultureInfo.InvariantCulture), // time (unix seconds)
+                v[2]                                            // expected code
             });
     }
 }

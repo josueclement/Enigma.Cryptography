@@ -40,7 +40,7 @@ public class Base32ServiceTests
     }
 
     [Fact]
-    public void RoundTrip()
+    public void EncodeDecode_RoundTrips()
     {
         var data = new byte[] { 0, 1, 2, 3, 4, 5, 250, 251, 252, 253, 254, 255 };
         var decoded = _service.Decode(_service.Encode(data));
@@ -48,7 +48,7 @@ public class Base32ServiceTests
     }
 
     [Fact]
-    public void EmptyInput()
+    public void EncodeDecode_EmptyInput_ReturnsEmpty()
     {
         Assert.Equal(string.Empty, _service.Encode([]));
         Assert.Empty(_service.Decode(string.Empty));

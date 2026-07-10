@@ -1,0 +1,87 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="800"
+             x:Class="Enigma.Cryptography.Desktop.Views.KeysPageView"
+             x:DataType="vm:KeysPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="RSA Keys" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Generate an RSA key pair and save or load public and private keys as PEM. The private key can optionally be encrypted with a password (AES-256-CBC). Loaded keys are shared with the RSA page."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Status -->
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding KeyStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <!-- Generate -->
+      <carbon:SettingsCardExpander Header="Generate Key Pair"
+                                  Description="Create a new RSA key pair at the chosen size"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Key size (bits)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding KeySizeOptions}"
+                    SelectedIndex="{Binding SelectedKeySizeIndex}"
+                    HorizontalAlignment="Stretch" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Generate key pair" Command="{Binding GenerateCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Public key -->
+      <carbon:SettingsCardExpander Header="Public Key"
+                                  Description="Save the current public key, or load one from a PEM file"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load public key…" Command="{Binding LoadPublicKeyCommand}" />
+            <Button Content="Save public key…" Command="{Binding SavePublicKeyCommand}"
+                    IsEnabled="{Binding HasPublicKey}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Private key -->
+      <carbon:SettingsCardExpander Header="Private Key"
+                                  Description="Save the current private key (optionally encrypted), or load one from a PEM file"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <CheckBox Content="Encrypt with password (AES-256-CBC) when saving"
+                    IsChecked="{Binding EncryptOnSave}" />
+          <TextBlock Text="Save password" FontWeight="SemiBold" />
+          <TextBox Text="{Binding SavePassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealSavePassword}"
+                   IsEnabled="{Binding EncryptOnSave}"
+                   PlaceholderText="Password to encrypt the private key" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealSavePassword}"
+                    IsEnabled="{Binding EncryptOnSave}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Save private key…" Command="{Binding SavePrivateKeyCommand}"
+                    IsEnabled="{Binding HasPrivateKey}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Load password (leave blank if the key is not encrypted)" FontWeight="SemiBold" />
+          <TextBox Text="{Binding LoadPassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealLoadPassword}"
+                   PlaceholderText="Password to decrypt the private key" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealLoadPassword}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load private key…" Command="{Binding LoadPrivateKeyCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

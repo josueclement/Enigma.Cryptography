@@ -7,7 +7,7 @@ namespace Enigma.Cryptography.Otp;
 /// Factory for creating HOTP (RFC 4226) services. Delegates HMAC computation to an
 /// <see cref="IHmacServiceFactory"/> supplied at construction.
 /// </summary>
-public class HotpServiceFactory : IHotpServiceFactory
+public sealed class HotpServiceFactory : IHotpServiceFactory
 {
     private readonly IHmacServiceFactory _hmacServiceFactory;
 
@@ -22,6 +22,6 @@ public class HotpServiceFactory : IHotpServiceFactory
     }
 
     /// <inheritdoc />
-    public IHotpService Create(byte[] secret, int digits = 6, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1)
+    public IHotpService CreateHotpService(byte[] secret, int digits = 6, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1)
         => new HotpService(_hmacServiceFactory, secret, digits, algorithm);
 }

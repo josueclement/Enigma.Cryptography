@@ -23,7 +23,7 @@ dotnet pack
 
 ## Architecture
 
-**Enigma.Cryptography** is a .NET cryptography library wrapping [BouncyCastle](https://www.bouncycastle.org/) with clean abstractions. It targets `netstandard2.0` and `net8.0`; tests run on `net10.0`.
+**Enigma.Cryptography** is a .NET cryptography library wrapping [BouncyCastle](https://www.bouncycastle.org/) with clean abstractions. It targets `netstandard2.0`, `net8.0`, and `net10.0`; tests run on `net10.0`.
 
 ### Consistent Pattern: Service + Factory
 
@@ -56,16 +56,34 @@ For block ciphers there are additional internal factories:
 | `Hmac` | HMAC-SHA1, HMAC-SHA256, HMAC-SHA512 (sync byte[] and async streaming) |
 | `Otp` | HOTP (RFC 4226), TOTP (RFC 6238), otpauth URI provisioning |
 | `KDF` | PBKDF2, Argon2 |
-| `PublicKey` | RSA encryption and signing |
+| `PublicKey` | RSA encryption (PKCS#1 v1.5 + OAEP) and signing |
 | `PQC` | ML-DSA (CRYSTALS-Dilithium), ML-KEM (CRYSTALS-Kyber) |
 | `X509` | Self-signed certificate generation, CSR (PKCS#10), certificate issuance, chain validation |
-| `Padding` | PKCS7, ISO 7816-4, X9.23 |
+| `Padding` | PKCS7, ISO 7816-4, ISO 10126, X9.23 |
 | `DataEncoding` | Base64, Hex, Base32 (RFC 4648) |
 | `Extensions` | `StreamExtensions` (read/write typed values), `EncodingExtensions` (UTF-8 helpers) |
 | `Utils` | `PemUtils` (load/save PEM keys), `X509Utils` (load/save/inspect X.509 certificates — PEM, DER, PFX), `RandomUtils` (secure random bytes) |
+
+### Companion applications
+
+The solution also ships two end-user apps that reference the library directly (no shared layer — deliberate dogfooding, so they track the in-development API):
+
+- `src/Enigma.Cryptography.Desktop` — an [Avalonia](https://avaloniaui.net/) desktop GUI with one page per module.
+- `src/Enigma.Cryptography.Cli` (AssemblyName `enigma-crypto`) — a `System.CommandLine` CLI exposing every module as a subcommand; see its `README.md` for the command reference.
+
+Both target `net10.0` and are `IsPackable=false`; only the core library is packed to NuGet.
 
 ### Tests
 
 Tests use **xUnit v3** with `[Theory]` / `[MemberData]` driven by CSV test vectors. Each CSV file contains the expected input/output pairs for a given algorithm. CSV files and PEM key files are copied to the output directory at build time.
 
 C# language version is **14** (latest); nullable reference types are enabled throughout.
+
+### Build infrastructure
+
+Solution-wide build settings are centralized, not duplicated per project:
+
+- `global.json` pins the **.NET 10 SDK** (`10.0.100`, `rollForward: latestFeature`).
+- `Directory.Build.props` sets shared metadata (`Authors`, `Copyright`, `LangVersion`, `Nullable`) and enforces `TreatWarningsAsErrors` **and** `EnforceCodeStyleInBuild` across every project — builds fail on any warning or on the `warning`-level `.editorconfig` style rules. `.editorconfig` holds the naming/style ruleset.
+- `Directory.Packages.props` enables **Central Package Management**: every NuGet version is declared once there as a `<PackageVersion>`, and project `<PackageReference>`s carry no `Version`.
+- Packaging is **not** produced by `dotnet build`; produce the NuGet package explicitly with `dotnet pack`.

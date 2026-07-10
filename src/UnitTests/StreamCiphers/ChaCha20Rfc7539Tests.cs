@@ -1,9 +1,9 @@
-﻿using Enigma.Cryptography.DataEncoding;
-using Enigma.Cryptography.StreamCiphers;
+﻿using Enigma.Cryptography.StreamCiphers;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.StreamCiphers;
@@ -12,7 +12,7 @@ public class ChaCha20Rfc7539Tests
 {
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvEncryptTest(byte[] key, byte[] nonce, byte[] data, byte[] encrypted)
+    public async Task Encrypt_KnownVector_MatchesExpected(byte[] key, byte[] nonce, byte[] data, byte[] encrypted)
     {
         var service = new StreamCipherServiceFactory().CreateChaCha7539Service();
         
@@ -26,7 +26,7 @@ public class ChaCha20Rfc7539Tests
     
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvDecryptTest(byte[] key, byte[] nonce, byte[] data, byte[] encrypted)
+    public async Task Decrypt_KnownVector_MatchesExpected(byte[] key, byte[] nonce, byte[] data, byte[] encrypted)
     {
         var service = new StreamCipherServiceFactory().CreateChaCha7539Service();
         
@@ -38,22 +38,13 @@ public class ChaCha20Rfc7539Tests
         Assert.Equal(data, msOutput.ToArray()); 
     }
     
-    public static IEnumerable<object[]> GetCsvValues()
-    {
-        var hex = new HexService();
-        
-        return File.ReadAllLines(Path.Combine("StreamCiphers", "chacha20rfc7539.csv"))
-            .Skip(1)
-            .Select(line =>
+    public static IEnumerable<object[]> GetCsvValues() =>
+        CsvData.Rows("StreamCiphers", "chacha20rfc7539.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    hex.Decode(values[0]), // key
-                    hex.Decode(values[1]), // nonce
-                    hex.Decode(values[2]), // data
-                    hex.Decode(values[3]) // encrypted
-                };
+                CsvData.Hex(v[0]), // key
+                CsvData.Hex(v[1]), // nonce
+                CsvData.Hex(v[2]), // data
+                CsvData.Hex(v[3]) // encrypted
             });
-    }
 }

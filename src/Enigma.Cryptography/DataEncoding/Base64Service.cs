@@ -6,7 +6,7 @@ namespace Enigma.Cryptography.DataEncoding;
 /// <summary>
 /// Provides methods for encoding and decoding data using the Base64 algorithm.
 /// </summary>
-public class Base64Service : IEncodingService
+public sealed class Base64Service : IEncodingService
 {
     /// <inheritdoc />
     public string Encode(byte[] data)

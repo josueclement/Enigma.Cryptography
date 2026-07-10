@@ -10,7 +10,7 @@ namespace Enigma.Cryptography.DataEncoding;
 /// letter case, embedded whitespace, and missing padding (the conventions used by authenticator
 /// apps when exchanging shared secrets).
 /// </summary>
-public class Base32Service : IEncodingService
+public sealed class Base32Service : IEncodingService
 {
     private const string Alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
     private const char PaddingChar = '=';

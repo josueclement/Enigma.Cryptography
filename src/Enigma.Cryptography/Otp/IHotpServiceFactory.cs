@@ -12,5 +12,5 @@ public interface IHotpServiceFactory
     /// <param name="digits">The number of digits in the generated code. Must be between 4 and 9. Default is 6.</param>
     /// <param name="algorithm">The HMAC hash algorithm. Default is <see cref="OtpHashAlgorithm.Sha1"/>.</param>
     /// <returns>An <see cref="IHotpService"/> configured with the supplied parameters.</returns>
-    IHotpService Create(byte[] secret, int digits = 6, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1);
+    IHotpService CreateHotpService(byte[] secret, int digits = 6, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1);
 }

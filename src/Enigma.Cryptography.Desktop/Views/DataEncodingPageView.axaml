@@ -1,0 +1,113 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:helpers="using:Enigma.Cryptography.Desktop.Helpers"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="900"
+             x:Class="Enigma.Cryptography.Desktop.Views.DataEncodingPageView"
+             x:DataType="vm:DataEncodingPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Data Encoding" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Encode raw data to Base64, Hex or Base32, or decode it back. When encoding, read the input from text or a file; when decoding, view the bytes as Hex or Base64 or save them to a file."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Codec & direction -->
+      <carbon:SettingsCardExpander Header="Codec"
+                                  Description="The encoding scheme and direction"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Codec" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding CodecOptions}"
+                    SelectedIndex="{Binding SelectedCodecIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Direction" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding DirectionOptions}"
+                    SelectedIndex="{Binding SelectedDirectionIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Encode -->
+      <carbon:SettingsCardExpander Header="Encode"
+                                  Description="Raw data in, encoded text out"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowEncode}">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Source" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding IoModeOptions}"
+                    SelectedIndex="{Binding SelectedEncodeInputSourceIndex}"
+                    HorizontalAlignment="Stretch" />
+
+          <!-- Text mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowEncodeText}">
+            <TextBlock Text="Input encoding" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding EncodingOptions}"
+                      SelectedIndex="{Binding SelectedEncodeInputEncodingIndex}"
+                      HorizontalAlignment="Stretch" />
+            <editors:MultiLineTextEditor Title="Input"
+                                        Text="{Binding EncodeInputText}"
+                                        PlaceholderText="Enter the data to encode"
+                                        MinHeight="90"
+                                        HasValidationError="{Binding EncodeInputHasError}"
+                                        ValidationErrorMessage="Enter some input" />
+          </StackPanel>
+
+          <!-- File mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowEncodeFile}">
+            <editors:TextEditor Title="Input File"
+                                Text="{Binding EncodeInputFilePath}"
+                                PlaceholderText="Select the file to encode..."
+                                helpers:FileDropHelper.IsEnabled="True"
+                                HasValidationError="{Binding EncodeInputHasError}"
+                                ValidationErrorMessage="Select an existing file">
+              <editors:TextEditor.ActionContent>
+                <Button Content="Browse..." Command="{Binding BrowseEncodeInputCommand}"
+                        Classes="borderless" Padding="4,2" />
+              </editors:TextEditor.ActionContent>
+            </editors:TextEditor>
+          </StackPanel>
+
+          <editors:MultiLineTextEditor Title="Encoded output"
+                                      Text="{Binding EncodeOutputText}"
+                                      IsReadOnly="True"
+                                      MinHeight="90" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Decode -->
+      <carbon:SettingsCardExpander Header="Decode"
+                                  Description="Encoded text in, raw bytes out"
+                                  IsExpanded="True"
+                                  IsVisible="{Binding ShowDecode}">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Encoded input"
+                                      Text="{Binding DecodeInputText}"
+                                      PlaceholderText="Enter the encoded text to decode"
+                                      MinHeight="90"
+                                      HasValidationError="{Binding DecodeInputHasError}"
+                                      ValidationErrorMessage="Enter some input" />
+          <TextBlock Text="Output encoding" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding DecodeOutputEncodingOptions}"
+                    SelectedIndex="{Binding SelectedDecodeOutputEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:MultiLineTextEditor Title="Decoded bytes"
+                                      Text="{Binding DecodeOutputText}"
+                                      IsReadOnly="True"
+                                      MinHeight="90" />
+          <Button Content="Save to file..." Command="{Binding SaveDecodeOutputCommand}"
+                  HorizontalAlignment="Right" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Actions -->
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button Content="Run" Command="{Binding RunCommand}" Classes="accent" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

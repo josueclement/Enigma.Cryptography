@@ -13,14 +13,17 @@ using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.StreamCiphers;
 using Enigma.Cryptography.Utils;
 using Enigma.Cryptography.X509;
+using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Parameters;
 using Xunit;
 
 namespace UnitTests.Validation;
 
-public class ArgumentValidationTests
+public class ArgumentValidationTests(CryptoKeyPairFixture fixture) : IClassFixture<CryptoKeyPairFixture>
 {
+    private readonly CryptoKeyPairFixture _fixture = fixture;
+
     // S5 - RandomUtils
     [Fact]
     public void RandomUtils_ZeroSize_Throws()
@@ -164,8 +167,7 @@ public class ArgumentValidationTests
     public void PublicKey_EncryptNullData_Throws()
     {
         var service = new PublicKeyServiceFactory().CreateRsaService();
-        var keyPair = service.GenerateKeyPair(2048);
-        Assert.Throws<ArgumentNullException>(() => service.Encrypt(null!, keyPair.Public));
+        Assert.Throws<ArgumentNullException>(() => service.Encrypt(null!, _fixture.RsaKeyPair.Public));
     }
 
     [Fact]
@@ -180,8 +182,7 @@ public class ArgumentValidationTests
     public void MLDsa_SignNullData_Throws()
     {
         var service = new MLDsaServiceFactory().CreateDsa44Service();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Sign(null!, keyPair.Private));
+        Assert.Throws<ArgumentNullException>(() => service.Sign(null!, _fixture.MLDsaKeyPair.Private));
     }
 
     [Fact]
@@ -195,30 +196,28 @@ public class ArgumentValidationTests
     public void MLDsa_VerifyNullSignature_Throws()
     {
         var service = new MLDsaServiceFactory().CreateDsa44Service();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Verify(new byte[] { 1 }, null!, keyPair.Public));
+        Assert.Throws<ArgumentNullException>(() => service.Verify(new byte[] { 1 }, null!, _fixture.MLDsaKeyPair.Public));
     }
 
     // S5 - MLKemService
     [Fact]
     public void MLKem_EncapsulateNullKey_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         Assert.Throws<ArgumentNullException>(() => service.Encapsulate(null!));
     }
 
     [Fact]
     public void MLKem_DecapsulateNullEncapsulation_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Decapsulate(null!, keyPair.Private));
+        var service = new MLKemServiceFactory().CreateKem512Service();
+        Assert.Throws<ArgumentNullException>(() => service.Decapsulate(null!, _fixture.MLKemKeyPair.Private));
     }
 
     [Fact]
     public void MLKem_DecapsulateNullKey_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         Assert.Throws<ArgumentNullException>(() => service.Decapsulate(new byte[100], null!));
     }
 
@@ -230,9 +229,7 @@ public class ArgumentValidationTests
     [Fact]
     public void PemUtils_SaveKeyNullOutput_Throws()
     {
-        var service = new PublicKeyServiceFactory().CreateRsaService();
-        var keyPair = service.GenerateKeyPair(2048);
-        Assert.Throws<ArgumentNullException>(() => PemUtils.SaveKey(keyPair.Public, null!));
+        Assert.Throws<ArgumentNullException>(() => PemUtils.SaveKey(_fixture.RsaKeyPair.Public, null!));
     }
 
     [Fact]
@@ -251,7 +248,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateSelfSigned_NullKeyPair_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateSelfSignedCertificate(null!, new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
                 DateTime.UtcNow, DateTime.UtcNow.AddYears(1)));
@@ -260,17 +257,16 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateSelfSigned_NullSubject_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
-            service.GenerateSelfSignedCertificate(keyPair, null!,
+            service.GenerateSelfSignedCertificate(_fixture.RsaKeyPair, null!,
                 DateTime.UtcNow, DateTime.UtcNow.AddYears(1)));
     }
 
     [Fact]
     public void X509_GenerateCsr_NullKeyPair_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateCsr(null!, new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test")));
     }
@@ -278,16 +274,15 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateCsr_NullSubject_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
-            service.GenerateCsr(keyPair, null!));
+            service.GenerateCsr(_fixture.RsaKeyPair, null!));
     }
 
     [Fact]
     public void X509_VerifyCsr_NullCsr_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() => service.VerifyCsr(null!));
     }
 
@@ -311,32 +306,21 @@ public class ArgumentValidationTests
     [Fact]
     public void X509Utils_SaveCertificateToPem_NullOutput_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        Assert.Throws<ArgumentNullException>(() => X509Utils.SaveCertificateToPem(cert, null!));
+        Assert.Throws<ArgumentNullException>(() => X509Utils.SaveCertificateToPem(_fixture.RsaSelfSignedCertificate, null!));
     }
 
     [Fact]
     public void X509Utils_ExportToPfx_NullCert_Throws()
     {
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
-            X509Utils.ExportToPfx("alias", null!, keyPair.Private, "pass"));
+            X509Utils.ExportToPfx("alias", null!, _fixture.RsaKeyPair.Private, "pass"));
     }
 
     [Fact]
     public void X509Utils_ExportToPfx_NullPassword_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
         Assert.Throws<ArgumentNullException>(() =>
-            X509Utils.ExportToPfx("alias", cert, keyPair.Private, null!));
+            X509Utils.ExportToPfx("alias", _fixture.RsaSelfSignedCertificate, _fixture.RsaKeyPair.Private, null!));
     }
 
     [Fact]
@@ -354,7 +338,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_ValidateChain_NullCert_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.ValidateChain(null!, Array.Empty<Org.BouncyCastle.X509.X509Certificate>()));
     }
@@ -362,12 +346,8 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_ValidateChain_NullTrustAnchors_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        Assert.Throws<ArgumentNullException>(() => service.ValidateChain(cert, null!));
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
+        Assert.Throws<ArgumentNullException>(() => service.ValidateChain(_fixture.RsaSelfSignedCertificate, null!));
     }
 
     // S4 - ReadLengthValue max length
@@ -389,5 +369,77 @@ public class ArgumentValidationTests
         ms.WriteInt(-5);
         ms.Position = 0;
         Assert.Throws<InvalidOperationException>(() => ms.ReadLengthValue());
+    }
+
+    // PHASE07 - constructor factory-delegate null checks
+    [Fact]
+    public void BlockCipher_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new BlockCipherService((Func<IBufferedCipher>)null!));
+
+    [Fact]
+    public void StreamCipher_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new StreamCipherService(null!));
+
+    [Fact]
+    public void Hash_NullDigestFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new HashService(null!));
+
+    [Fact]
+    public void PublicKey_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new PublicKeyService(null!, null!, null!));
+
+    [Fact]
+    public void MLDsa_NullParametersFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new MLDsaService(null!));
+
+    [Fact]
+    public void MLKem_NullParametersFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new MLKemService(null!));
+
+    // PHASE07 - numeric range checks
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void PublicKey_GenerateKeyPair_NonPositiveKeySize_Throws(int keySize)
+    {
+        var service = new PublicKeyServiceFactory().CreateRsaService();
+        Assert.Throws<ArgumentException>(() => service.GenerateKeyPair(keySize));
+    }
+
+    [Fact]
+    public void Argon2_ZeroIterations_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], iterations: 0));
+
+    [Fact]
+    public void Argon2_NonPositiveParallelism_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], parallelism: 0));
+
+    [Fact]
+    public void Argon2_NonPositiveMemoryPowOfTwo_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], memoryPowOfTwo: 0));
+
+    // PHASE07 - GCM MAC size validation (library is the single source of truth)
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-8)]
+    [InlineData(24)]   // below the 32-bit minimum
+    [InlineData(100)]  // not a multiple of 8
+    [InlineData(136)]  // above the 128-bit maximum
+    public void Gcm_InvalidMacSize_Throws(int macSize)
+    {
+        var factory = new BlockCipherParametersFactory();
+        Assert.Throws<ArgumentException>(() => factory.CreateGcmParameters(new byte[16], new byte[12], macSize));
+        Assert.Throws<ArgumentException>(() => factory.CreateGcmParameters(new byte[16], new byte[12], new byte[4], macSize));
+    }
+
+    [Theory]
+    [InlineData(32)]
+    [InlineData(96)]
+    [InlineData(128)]
+    public void Gcm_ValidMacSize_Succeeds(int macSize)
+    {
+        var factory = new BlockCipherParametersFactory();
+        Assert.NotNull(factory.CreateGcmParameters(new byte[16], new byte[12], macSize));
+        Assert.NotNull(factory.CreateGcmParameters(new byte[16], new byte[12], new byte[4], macSize));
     }
 }

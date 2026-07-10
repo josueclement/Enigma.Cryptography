@@ -1,10 +1,10 @@
 ﻿using Enigma.Cryptography.BlockCiphers;
-using Enigma.Cryptography.DataEncoding;
 using Org.BouncyCastle.Crypto.Parameters;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.BlockCiphers;
@@ -13,7 +13,7 @@ public class DesCbcTests
 {
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvEncryptTest(byte[] key, byte[] iv, byte[] data, byte[] encrypted)
+    public async Task Encrypt_KnownVector_MatchesExpected(byte[] key, byte[] iv, byte[] data, byte[] encrypted)
     {
         var engineFactory = new BlockCipherEngineFactory();
         var service = new BlockCipherServiceFactory().CreateCbcService(engineFactory.CreateDesEngine);
@@ -29,7 +29,7 @@ public class DesCbcTests
     
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvDecryptTest(byte[] key, byte[] iv, byte[] data, byte[] encrypted)
+    public async Task Decrypt_KnownVector_MatchesExpected(byte[] key, byte[] iv, byte[] data, byte[] encrypted)
     {
         var engineFactory = new BlockCipherEngineFactory();
         var service = new BlockCipherServiceFactory().CreateCbcService(engineFactory.CreateDesEngine);
@@ -43,22 +43,13 @@ public class DesCbcTests
         Assert.Equal(data, msOutput.ToArray()); 
     }
     
-    public static IEnumerable<object[]> GetCsvValues()
-    {
-        var hex = new HexService();
-        
-        return File.ReadAllLines(Path.Combine("BlockCiphers", "des-cbc.csv"))
-            .Skip(1)
-            .Select(line =>
+    public static IEnumerable<object[]> GetCsvValues() =>
+        CsvData.Rows("BlockCiphers", "des-cbc.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    hex.Decode(values[0]), // key
-                    hex.Decode(values[1]), // iv
-                    hex.Decode(values[2]), // data
-                    hex.Decode(values[3]) // encrypted
-                };
+                CsvData.Hex(v[0]), // key
+                CsvData.Hex(v[1]), // iv
+                CsvData.Hex(v[2]), // data
+                CsvData.Hex(v[3]) // encrypted
             });
-    }
 }

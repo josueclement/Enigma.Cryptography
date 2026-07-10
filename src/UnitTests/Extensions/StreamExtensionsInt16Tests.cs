@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsInt16Tests
 {
     [Fact]
-    public void ReadWriteInt16()
+    public void WriteThenRead_Int16_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteShort(short.MaxValue);
@@ -23,7 +23,7 @@ public class StreamExtensionsInt16Tests
     }
 
     [Fact]
-    public async Task ReadWriteInt16Async()
+    public async Task WriteThenReadAsync_Int16_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteShortAsync(short.MaxValue, TestContext.Current.CancellationToken);
@@ -38,7 +38,7 @@ public class StreamExtensionsInt16Tests
     }
 
     [Fact]
-    public void ReadWriteUInt16()
+    public void WriteThenRead_UInt16_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteUShort(ushort.MaxValue);
@@ -53,7 +53,7 @@ public class StreamExtensionsInt16Tests
     }
 
     [Fact]
-    public async Task ReadWriteUInt16Async()
+    public async Task WriteThenReadAsync_UInt16_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteUShortAsync(ushort.MaxValue, TestContext.Current.CancellationToken);

@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsFloatTests
 {
     [Fact]
-    public void ReadWriteFloat()
+    public void WriteThenRead_Float_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteFloat(float.MaxValue);
@@ -23,7 +23,7 @@ public class StreamExtensionsFloatTests
     }
 
     [Fact]
-    public async Task ReadWriteFloatAsync()
+    public async Task WriteThenReadAsync_Float_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteFloatAsync(float.MaxValue, TestContext.Current.CancellationToken);

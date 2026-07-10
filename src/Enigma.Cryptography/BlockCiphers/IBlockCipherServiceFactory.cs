@@ -26,7 +26,7 @@ public interface IBlockCipherServiceFactory
     /// <param name="engineFactory">Factory function that creates the underlying block cipher algorithm implementation.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, int bufferSize = 4096);
+    IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a block cipher service operating in Electronic Code Book (ECB) mode with custom padding.
@@ -39,7 +39,7 @@ public interface IBlockCipherServiceFactory
     /// <param name="paddingFactory">Factory function that creates the padding mechanism to use for incomplete blocks.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = 4096);
+    IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a block cipher service operating in Cipher-Block-Chaining (CBC) mode.
@@ -52,7 +52,7 @@ public interface IBlockCipherServiceFactory
     /// <param name="engineFactory">Factory function that creates the underlying block cipher algorithm implementation.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, int bufferSize = 4096);
+    IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a block cipher service operating in Cipher-Block-Chaining (CBC) mode with custom padding.
@@ -65,7 +65,7 @@ public interface IBlockCipherServiceFactory
     /// <param name="paddingFactory">Factory function that creates the padding mechanism to use for incomplete blocks.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = 4096);
+    IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a block cipher service operating in Segmented Integer Counter (SIC) mode, also known as CTR mode.
@@ -78,7 +78,7 @@ public interface IBlockCipherServiceFactory
     /// <param name="engineFactory">Factory function that creates the underlying block cipher algorithm implementation.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateSicService(Func<IBlockCipher> engineFactory, int bufferSize = 4096);
+    IBlockCipherService CreateSicService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a block cipher service operating in Galois/Counter Mode (GCM).
@@ -91,5 +91,5 @@ public interface IBlockCipherServiceFactory
     /// <param name="engineFactory">Factory function that creates the underlying block cipher algorithm implementation.</param>
     /// <param name="bufferSize">Size of the internal buffer used for processing data, in bytes. Defaults to 4096.</param>
     /// <returns>A configured block cipher service ready for encryption/decryption operations.</returns>
-    IBlockCipherService CreateGcmService(Func<IBlockCipher> engineFactory, int bufferSize = 4096);
+    IBlockCipherService CreateGcmService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize);
 }

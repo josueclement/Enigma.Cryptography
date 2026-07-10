@@ -1,0 +1,126 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="900"
+             x:Class="Enigma.Cryptography.Desktop.Views.KdfPageView"
+             x:DataType="vm:KdfPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Key Derivation (KDF)" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Derive a cryptographic key from a password with PBKDF2 or Argon2. Choose a function, tune its cost parameters, provide a password and salt, and read the derived key as Hex or Base64."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Function -->
+      <carbon:SettingsCardExpander Header="Function"
+                                  Description="The key-derivation function to use"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Function" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding FunctionOptions}"
+                    SelectedIndex="{Binding SelectedFunctionIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Parameters -->
+      <carbon:SettingsCardExpander Header="Parameters"
+                                  Description="Derived-key length and cost parameters"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:IntEditor Title="Key size (bytes)"
+                             Value="{Binding KeySizeBytes}"
+                             PlaceholderText="32" />
+
+          <!-- PBKDF2 parameters -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowPbkdf2}">
+            <editors:IntEditor Title="Iterations"
+                               Value="{Binding Pbkdf2Iterations}"
+                               PlaceholderText="600000" />
+          </StackPanel>
+
+          <!-- Argon2 parameters -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowArgon2}">
+            <editors:IntEditor Title="Iterations (time cost)"
+                               Value="{Binding Argon2Iterations}"
+                               PlaceholderText="10" />
+            <editors:IntEditor Title="Parallelism"
+                               Value="{Binding Argon2Parallelism}"
+                               PlaceholderText="4" />
+            <editors:IntEditor Title="Memory (power of two)"
+                               Value="{Binding Argon2MemoryPowOfTwo}"
+                               PlaceholderText="16" />
+            <TextBlock Text="Variant" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding Argon2VariantOptions}"
+                      SelectedIndex="{Binding SelectedArgon2VariantIndex}"
+                      HorizontalAlignment="Stretch" />
+            <TextBlock Text="Version" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding Argon2VersionOptions}"
+                      SelectedIndex="{Binding SelectedArgon2VersionIndex}"
+                      HorizontalAlignment="Stretch" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Password & salt -->
+      <carbon:SettingsCardExpander Header="Password &amp; Salt"
+                                  Description="The secret password and the salt to derive from"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Password" FontWeight="SemiBold" />
+          <TextBox Text="{Binding Password}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealPassword}"
+                   PlaceholderText="Enter the password" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealPassword}" />
+          <TextBlock Text="Enter a password"
+                     Foreground="{DynamicResource SystemFillColorCriticalBrush}"
+                     IsVisible="{Binding PasswordHasError}" />
+
+          <TextBlock Text="Encoding of salt" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding EncodingOptions}"
+                    SelectedIndex="{Binding SelectedSaltEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:TextEditor Title="Salt"
+                              Text="{Binding SaltText}"
+                              PlaceholderText="Enter the salt, or generate one"
+                              HasValidationError="{Binding SaltHasError}"
+                              ValidationErrorMessage="Enter a valid salt">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Generate" Command="{Binding GenerateSaltCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:IntEditor Title="Salt size (bytes, for Generate)"
+                             Value="{Binding SaltSizeBytes}"
+                             PlaceholderText="16" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Output -->
+      <carbon:SettingsCardExpander Header="Output"
+                                  Description="The derived key"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Output encoding" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding OutputEncodingOptions}"
+                    SelectedIndex="{Binding SelectedOutputEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:MultiLineTextEditor Title="Derived key"
+                                      Text="{Binding OutputText}"
+                                      IsReadOnly="True"
+                                      MinHeight="90" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Actions -->
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button Content="Derive" Command="{Binding DeriveCommand}" Classes="accent" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

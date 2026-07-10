@@ -10,7 +10,7 @@ namespace UnitTests.PQC;
 public class MLDsaTests
 {
     [Fact]
-    public async Task VerifyGoodSignature()
+    public async Task Verify_ValidSignature_ReturnsTrue()
     {
         var service = new MLDsaServiceFactory().CreateDsa87Service();
         
@@ -25,7 +25,7 @@ public class MLDsaTests
     }
     
     [Fact]
-    public async Task VerifyBadSignature()
+    public async Task Verify_WrongKey_ReturnsFalse()
     {
         var service = new MLDsaServiceFactory().CreateDsa87Service();
         

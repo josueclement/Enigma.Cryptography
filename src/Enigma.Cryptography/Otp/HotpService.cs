@@ -14,7 +14,7 @@ namespace Enigma.Cryptography.Otp;
 /// cleared. The caller is responsible for clearing sensitive key material when it is no longer
 /// needed. Instances are safe to reuse across sequential calls.
 /// </remarks>
-public class HotpService : IHotpService
+public sealed class HotpService : IHotpService
 {
     private const int MinDigits = 4;
     private const int MaxDigits = 9;

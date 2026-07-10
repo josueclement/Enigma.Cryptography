@@ -7,6 +7,7 @@ using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.OpenSsl;
 using Org.BouncyCastle.Pkcs;
 using Org.BouncyCastle.Security;
+using Org.BouncyCastle.Security.Certificates;
 using Org.BouncyCastle.X509;
 using Org.BouncyCastle.X509.Extension;
 using Enigma.Cryptography.X509;
@@ -213,9 +214,13 @@ public static class X509Utils
                 result.Add(name.Name.ToString()!);
             }
         }
-        catch
+        catch (Exception ex) when (ex is IOException or ArgumentException or InvalidOperationException)
         {
-            // If SAN parsing fails, return empty list
+            // Malformed / unparseable SAN extension — treat as no SANs. BouncyCastle surfaces
+            // ASN.1 decode failures as this family: IOException (raw octet decoding), and
+            // ArgumentException / InvalidOperationException from GeneralNames.GetInstance when the
+            // structure is wrong (e.g. "unexpected implicit constructed encoding"; Asn1ParsingException
+            // derives from InvalidOperationException). Any other exception is unexpected and propagates.
         }
 
         return result;
@@ -233,8 +238,10 @@ public static class X509Utils
             certificate.CheckValidity(DateTime.UtcNow);
             return true;
         }
-        catch
+        catch (Exception ex) when (ex is CertificateExpiredException or CertificateNotYetValidException)
         {
+            // Expected: outside the validity window. Any other exception (e.g. a
+            // malformed certificate) is unexpected and is allowed to propagate.
             return false;
         }
     }
