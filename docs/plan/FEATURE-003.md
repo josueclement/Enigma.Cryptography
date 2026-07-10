@@ -110,7 +110,7 @@ from PHASE01, and calling the library factories directly.
 - `hotp`, `totp` (generate/verify/remaining), `otp secret|uri|parse`.
 - **Acceptance**: RFC spot-check; URI build↔parse round-trip; clean.
 
-### PHASE07 — RSA — Status: TODO
+### PHASE07 — RSA — Status: DONE
 - `rsa keygen|encrypt|decrypt|sign|verify` with PEM key I/O (`--key-password`).
 - **Acceptance**: keygen→encrypt→decrypt and sign→verify round-trips (verify-fail → exit 1); clean.
 

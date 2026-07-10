@@ -27,6 +27,6 @@ records in `docs/done/<ID>.md`.
 | - PHASE04   | KDF (pbkdf2 + argon2) commands                         | DONE        | (in FEATURE-003.md)      |
 | - PHASE05   | Encoding & utilities commands                          | DONE        | (in FEATURE-003.md)      |
 | - PHASE06   | OTP commands                                           | DONE        | (in FEATURE-003.md)      |
-| - PHASE07   | RSA commands                                           | TODO        | (in FEATURE-003.md)      |
+| - PHASE07   | RSA commands                                           | DONE        | (in FEATURE-003.md)      |
 | - PHASE08   | PQC commands                                           | TODO        | (in FEATURE-003.md)      |
 | - PHASE09   | X.509 commands + full CLI README                      | TODO        | (in FEATURE-003.md)      |
