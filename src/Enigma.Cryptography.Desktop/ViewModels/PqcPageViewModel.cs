@@ -398,9 +398,9 @@ public class PqcPageViewModel : PageViewModelBase
 
     private IMLKemService CreateKemService() => SelectedKemLevelIndex switch
     {
-        0 => _kemFactory.CreateKem512(),
-        2 => _kemFactory.CreateKem1024(),
-        _ => _kemFactory.CreateKem768()
+        0 => _kemFactory.CreateKem512Service(),
+        2 => _kemFactory.CreateKem1024Service(),
+        _ => _kemFactory.CreateKem768Service()
     };
 
     private string KemLevelLabel => KemLevelOptions[Math.Clamp(SelectedKemLevelIndex, 0, KemLevelOptions.Length - 1)];

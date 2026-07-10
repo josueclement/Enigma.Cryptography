@@ -14,5 +14,5 @@ public interface IX509CertificateServiceFactory
     /// <see cref="SignatureAlgorithms"/>.
     /// </param>
     /// <returns>An <see cref="IX509CertificateService"/> instance.</returns>
-    IX509CertificateService CreateService(string signatureAlgorithm = SignatureAlgorithms.Sha256WithRsa);
+    IX509CertificateService CreateX509CertificateService(string signatureAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 }

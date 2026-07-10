@@ -10,7 +10,7 @@ namespace Enigma.Cryptography.BlockCiphers;
 /// provides methods to create parameters for different cipher modes including ECB, CBC, 
 /// SIC (CTR mode), and GCM, with appropriate initialization vectors and authentication data.
 /// </summary>
-public class BlockCipherParametersFactory : IBlockCipherParametersFactory
+public sealed class BlockCipherParametersFactory : IBlockCipherParametersFactory
 {
     /// <inheritdoc />
     public ICipherParameters CreateEcbParameters(byte[] key)

@@ -187,8 +187,8 @@ public class KdfPageViewModel : PageViewModelBase
         }
         else
         {
-            var variant = SelectedArgon2VariantIndex; // index == BouncyCastle variant constant
-            var version = SelectedArgon2VersionIndex == 0 ? 0x10 : 0x13;
+            var variant = (Argon2Variant)SelectedArgon2VariantIndex; // index == Argon2Variant enum value
+            var version = SelectedArgon2VersionIndex == 0 ? Argon2Version.Version10 : Argon2Version.Version13;
 
             await RunBusyAsync(
                 "Deriving key",

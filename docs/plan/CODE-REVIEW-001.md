@@ -170,7 +170,16 @@ See `docs/done/CODE-REVIEW-001-PHASE07.md`.
 
 ## PHASE08 — [Medium] Consistency & conventions
 
-**Status:** TODO
+**Status:** DONE — applied #1 (new `IEncodingServiceFactory`/`EncodingServiceFactory`), #2 (factory-method
+renames: ML-KEM `CreateKemNNN`→`CreateKemNNNService`, OTP `Create`→`CreateHotpService`/`CreateTotpService`,
+X.509 `CreateService`→`CreateX509CertificateService`), #3 (`sealed` on all 34 concrete service/factory classes
++ `PemPasswordFinder`), #5 (`4096`→ public `CryptoDefaults.StreamBufferSize`), #6 (Argon2 raw `int`
+variant/version → `Argon2Variant`/`Argon2Version` enums), #7 (removed the dead, built-in-shadowed
+`WriteByte(byte)`/`ReadByte()` stream extensions). **Skipped** #4 (constructor-style unification — pure churn,
+and primary ctors conflict with PHASE07's validated ctors) and **deferred** #8 (DI `AddEnigmaCryptography()` —
+would add a new dependency to the core lib; recorded as a proposed follow-up FEATURE). #2/#3/#6 are breaking
+public-API changes; #1/#5 are additive; #7 removes shadowed dead code. See
+`docs/done/CODE-REVIEW-001-PHASE08.md`.
 
 **Finding** (the explicit "is everything consistent" ask; mostly Medium/Low, grouped):
 - **DataEncoding has no factory.** `Base64Service`/`HexService`/`Base32Service` implement

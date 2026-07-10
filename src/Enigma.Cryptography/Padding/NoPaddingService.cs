@@ -5,7 +5,7 @@ namespace Enigma.Cryptography.Padding;
 /// <summary>
 /// No padding service
 /// </summary>
-public class NoPaddingService : IPaddingService
+public sealed class NoPaddingService : IPaddingService
 {
     /// <inheritdoc />
     public byte[] Pad(byte[] data, int blockSize)

@@ -122,8 +122,8 @@ public static class KdfCommand
                 int iterations = parseResult.GetValue(iterationsOption);
                 int parallelism = parseResult.GetValue(parallelismOption);
                 int memoryPowOfTwo = parseResult.GetValue(memoryOption);
-                int variant = VariantFor(parseResult.GetValue(variantOption)!);
-                int version = VersionFor(parseResult.GetValue(versionOption)!);
+                Argon2Variant variant = VariantFor(parseResult.GetValue(variantOption)!);
+                Argon2Version version = VersionFor(parseResult.GetValue(versionOption)!);
 
                 if (iterations <= 0)
                     throw new UsageException("--iterations must be greater than zero.");
@@ -155,20 +155,20 @@ public static class KdfCommand
         return command;
     }
 
-    // Token -> BouncyCastle Argon2 variant constant (Argon2d=0, Argon2i=1, Argon2id=2).
-    private static int VariantFor(string variant) => variant switch
+    // Token -> Argon2 variant.
+    private static Argon2Variant VariantFor(string variant) => variant switch
     {
-        "argon2d" => 0x00,
-        "argon2i" => 0x01,
-        "argon2id" => 0x02,
+        "argon2d" => Argon2Variant.Argon2d,
+        "argon2i" => Argon2Variant.Argon2i,
+        "argon2id" => Argon2Variant.Argon2id,
         _ => throw new UsageException($"Unknown Argon2 variant '{variant}'.")
     };
 
-    // Token -> BouncyCastle Argon2 version constant (1.0=0x10, 1.3=0x13).
-    private static int VersionFor(string version) => version switch
+    // Token -> Argon2 version.
+    private static Argon2Version VersionFor(string version) => version switch
     {
-        "1.0" => 0x10,
-        "1.3" => 0x13,
+        "1.0" => Argon2Version.Version10,
+        "1.3" => Argon2Version.Version13,
         _ => throw new UsageException($"Unknown Argon2 version '{version}'.")
     };
 }

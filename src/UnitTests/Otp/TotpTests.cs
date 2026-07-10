@@ -26,7 +26,7 @@ public class TotpTests
         int digits = 6,
         int periodSeconds = 30)
         => new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()))
-            .Create(SeedFor(algorithm), digits, periodSeconds, algorithm);
+            .CreateTotpService(SeedFor(algorithm), digits, periodSeconds, algorithm);
 
     [Theory]
     [MemberData(nameof(GetCsvValues))]
@@ -135,7 +135,7 @@ public class TotpTests
     public void Create_InvalidDigits_Throws(int digits)
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
-        Assert.Throws<ArgumentOutOfRangeException>(() => factory.Create(SeedFor(OtpHashAlgorithm.Sha1), digits));
+        Assert.Throws<ArgumentOutOfRangeException>(() => factory.CreateTotpService(SeedFor(OtpHashAlgorithm.Sha1), digits));
     }
 
     [Fact]
@@ -143,14 +143,14 @@ public class TotpTests
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
         Assert.Throws<ArgumentOutOfRangeException>(
-            () => factory.Create(SeedFor(OtpHashAlgorithm.Sha1), periodSeconds: 0));
+            () => factory.CreateTotpService(SeedFor(OtpHashAlgorithm.Sha1), periodSeconds: 0));
     }
 
     [Fact]
     public void Create_NullSecret_Throws()
     {
         var factory = new TotpServiceFactory(new HotpServiceFactory(new HmacServiceFactory()));
-        Assert.Throws<ArgumentNullException>(() => factory.Create(null!));
+        Assert.Throws<ArgumentNullException>(() => factory.CreateTotpService(null!));
     }
 
     [Fact]

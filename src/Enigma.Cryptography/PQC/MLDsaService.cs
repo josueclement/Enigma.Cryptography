@@ -18,7 +18,7 @@ namespace Enigma.Cryptography.PQC;
 /// <param name="parametersFactory">Factory function that provides algorithm-specific parameters for the ML-DSA operations</param>
 /// <param name="deterministic">Whether to use deterministic signing. Default is false.</param>
 // ReSharper disable once InconsistentNaming
-public class MLDsaService(
+public sealed class MLDsaService(
     Func<MLDsaParameters> parametersFactory,
     bool deterministic = false) : IMLDsaService
 {

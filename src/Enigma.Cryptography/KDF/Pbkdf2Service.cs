@@ -18,7 +18,7 @@ namespace Enigma.Cryptography.KDF;
 /// This implementation uses the BouncyCastle library's PKCS5S2ParametersGenerator internally. The pseudorandom
 /// function defaults to HMAC-SHA-1 for backward compatibility and is selectable via <see cref="Pbkdf2Prf"/>.
 /// </remarks>
-public class Pbkdf2Service : IPbkdf2Service
+public sealed class Pbkdf2Service : IPbkdf2Service
 {
     /// <inheritdoc />
     public byte[] GenerateKey(int size, string password, byte[] salt, int iterations = 600_000, Pbkdf2Prf prf = Pbkdf2Prf.HmacSha1)

@@ -11,7 +11,7 @@ namespace Enigma.Cryptography.PublicKey;
 /// <param name="cipherFactory">Factory method that creates the asymmetric block cipher implementation</param>
 /// <param name="keyPairGeneratorFactory">Factory method that creates the key pair generator implementation</param>
 /// <param name="signerFactory">Factory method that creates the digital signature implementation</param>
-public class PublicKeyService(
+public sealed class PublicKeyService(
     Func<IAsymmetricBlockCipher> cipherFactory,
     Func<IAsymmetricCipherKeyPairGenerator> keyPairGeneratorFactory,
     Func<ISigner> signerFactory) : IPublicKeyService

@@ -19,7 +19,7 @@ namespace Enigma.Cryptography.PQC;
 /// </remarks>
 /// <param name="parametersFactory">Factory function that provides ML-KEM parameters for cryptographic operations</param>
 // ReSharper disable once InconsistentNaming
-public class MLKemService(
+public sealed class MLKemService(
     Func<MLKemParameters> parametersFactory) : IMLKemService
 {
     private readonly Func<MLKemParameters> _parametersFactory =

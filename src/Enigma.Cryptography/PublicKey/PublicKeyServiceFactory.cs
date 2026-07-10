@@ -18,7 +18,7 @@ namespace Enigma.Cryptography.PublicKey;
 /// the configuration of underlying cryptographic components from the BouncyCastle library.
 /// Currently supports RSA encryption (PKCS#1 v1.5 and OAEP) with configurable signing algorithms.
 /// </remarks>
-public class PublicKeyServiceFactory : IPublicKeyServiceFactory
+public sealed class PublicKeyServiceFactory : IPublicKeyServiceFactory
 {
     /// <inheritdoc />
     public IPublicKeyService CreateRsaService(string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa)

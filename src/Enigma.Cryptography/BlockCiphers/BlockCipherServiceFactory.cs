@@ -19,29 +19,29 @@ namespace Enigma.Cryptography.BlockCiphers;
 /// </list>
 /// </para>
 /// </remarks>
-public class BlockCipherServiceFactory : IBlockCipherServiceFactory
+public sealed class BlockCipherServiceFactory : IBlockCipherServiceFactory
 {
     /// <inheritdoc />
-    public IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new BufferedBlockCipher(new EcbBlockCipher(engineFactory())), bufferSize);
     
     /// <inheritdoc />
-    public IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateEcbService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new PaddedBufferedBlockCipher(new EcbBlockCipher(engineFactory()), paddingFactory()), bufferSize);
 
     /// <inheritdoc />
-    public IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new BufferedBlockCipher(new CbcBlockCipher(engineFactory())), bufferSize);
 
     /// <inheritdoc />
-    public IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateCbcService(Func<IBlockCipher> engineFactory, Func<IBlockCipherPadding> paddingFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new PaddedBufferedBlockCipher(new CbcBlockCipher(engineFactory()), paddingFactory()), bufferSize);
 
     /// <inheritdoc />
-    public IBlockCipherService CreateSicService(Func<IBlockCipher> engineFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateSicService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new BufferedBlockCipher(new SicBlockCipher(engineFactory())), bufferSize);
 
     /// <inheritdoc />
-    public IBlockCipherService CreateGcmService(Func<IBlockCipher> engineFactory, int bufferSize = 4096)
+    public IBlockCipherService CreateGcmService(Func<IBlockCipher> engineFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
         => new BlockCipherService(() => new BufferedAeadBlockCipher(new GcmBlockCipher(engineFactory())), bufferSize);
 }

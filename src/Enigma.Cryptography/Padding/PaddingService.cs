@@ -7,7 +7,7 @@ namespace Enigma.Cryptography.Padding;
 /// Provides padding and unpadding functionality for block cipher operations.
 /// </summary>
 /// <param name="paddingFactory">Factory function that creates IBlockCipherPadding instances</param>
-public class PaddingService(Func<IBlockCipherPadding> paddingFactory) : IPaddingService
+public sealed class PaddingService(Func<IBlockCipherPadding> paddingFactory) : IPaddingService
 {
     /// <inheritdoc />
     public byte[] Pad(byte[] data, int blockSize)

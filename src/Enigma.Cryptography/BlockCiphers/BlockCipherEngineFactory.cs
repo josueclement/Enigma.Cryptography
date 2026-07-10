@@ -6,7 +6,7 @@ namespace Enigma.Cryptography.BlockCiphers;
 /// <summary>
 /// Factory class that creates various block cipher engine implementations.
 /// </summary>
-public class BlockCipherEngineFactory : IBlockCipherEngineFactory
+public sealed class BlockCipherEngineFactory : IBlockCipherEngineFactory
 {
     /// <inheritdoc />
     public IBlockCipher CreateAesEngine()

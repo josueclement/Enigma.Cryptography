@@ -12,7 +12,7 @@ public class MLKemTests
     [Fact]
     public async Task CheckGoodKey()
     {
-        var service = new MLKemServiceFactory().CreateKem1024();
+        var service = new MLKemServiceFactory().CreateKem1024Service();
         
         var privateKeyInput = new FileStream(Path.Combine("PQC", "kem1024_A_private.pem"), FileMode.Open, FileAccess.Read);
         var privateKey = PemUtils.LoadPrivateKey(privateKeyInput, "test1234");
@@ -28,7 +28,7 @@ public class MLKemTests
     [Fact]
     public async Task CheckBadKey()
     {
-        var service = new MLKemServiceFactory().CreateKem1024();
+        var service = new MLKemServiceFactory().CreateKem1024Service();
         
         var privateKeyInput = new FileStream(Path.Combine("PQC", "kem1024_B_private.pem"), FileMode.Open, FileAccess.Read);
         var privateKey = PemUtils.LoadPrivateKey(privateKeyInput, "test1234");

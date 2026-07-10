@@ -15,12 +15,9 @@ public static class StreamExtensionsBytes
     /// <param name="stream">Stream</param>
     extension(Stream stream)
     {
-        /// <summary>
-        /// Write byte value
-        /// </summary>
-        /// <param name="value">Byte value</param>
-        public void WriteByte(byte value)
-            => stream.Write([value], 0, 1);
+        // Note: sync WriteByte(byte)/ReadByte() are intentionally NOT provided here — System.IO.Stream
+        // already exposes instance methods with those names, which win overload resolution and shadow
+        // any extension of the same shape. The async variants below have no such built-in counterpart.
 
         /// <summary>
         /// Asynchronously write byte value
@@ -29,18 +26,6 @@ public static class StreamExtensionsBytes
         /// <param name="cancellationToken">Cancellation token</param>
         public async Task WriteByteAsync(byte value, CancellationToken cancellationToken = default)
             => await stream.WriteAsync([value], 0, 1, cancellationToken).ConfigureAwait(false);
-
-        /// <summary>
-        /// Read byte value
-        /// </summary>
-        /// <returns>Byte value</returns>
-        /// <exception cref="IOException"></exception>
-        public byte ReadByte()
-        {
-            var buffer = new byte[sizeof(byte)];
-            StreamReadHelpers.ReadExact(stream, buffer, 0, sizeof(byte));
-            return buffer[0];
-        }
 
         /// <summary>
         /// Asynchronously read byte value

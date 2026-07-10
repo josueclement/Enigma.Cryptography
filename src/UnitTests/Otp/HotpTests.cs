@@ -16,7 +16,7 @@ public class HotpTests
     private static readonly byte[] Secret = Encoding.ASCII.GetBytes("12345678901234567890");
 
     private static IHotpService CreateService(int digits = 6, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1)
-        => new HotpServiceFactory(new HmacServiceFactory()).Create(Secret, digits, algorithm);
+        => new HotpServiceFactory(new HmacServiceFactory()).CreateHotpService(Secret, digits, algorithm);
 
     [Theory]
     [MemberData(nameof(GetCsvValues))]
@@ -89,14 +89,14 @@ public class HotpTests
     public void Create_InvalidDigits_Throws(int digits)
     {
         var factory = new HotpServiceFactory(new HmacServiceFactory());
-        Assert.Throws<ArgumentOutOfRangeException>(() => factory.Create(Secret, digits));
+        Assert.Throws<ArgumentOutOfRangeException>(() => factory.CreateHotpService(Secret, digits));
     }
 
     [Fact]
     public void Create_NullSecret_Throws()
     {
         var factory = new HotpServiceFactory(new HmacServiceFactory());
-        Assert.Throws<ArgumentNullException>(() => factory.Create(null!));
+        Assert.Throws<ArgumentNullException>(() => factory.CreateHotpService(null!));
     }
 
     [Fact]

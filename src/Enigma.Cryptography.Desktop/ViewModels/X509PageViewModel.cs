@@ -225,7 +225,7 @@ public class X509PageViewModel : PageViewModelBase
                 var (certificate, keyPair) = await Task.Run(() =>
                 {
                     var pair = _publicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                    var service = _x509Factory.CreateService(signatureAlgorithm);
+                    var service = _x509Factory.CreateX509CertificateService(signatureAlgorithm);
                     var cert = service.GenerateSelfSignedCertificate(
                         pair, subject,
                         DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(ValidityDays),
@@ -473,7 +473,7 @@ public class X509PageViewModel : PageViewModelBase
                 var (csr, keyPair) = await Task.Run(() =>
                 {
                     var pair = _publicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                    var service = _x509Factory.CreateService(signatureAlgorithm);
+                    var service = _x509Factory.CreateX509CertificateService(signatureAlgorithm);
                     var request = service.GenerateCsr(pair, subject);
                     return (request, pair);
                 });
@@ -497,7 +497,7 @@ public class X509PageViewModel : PageViewModelBase
 
         try
         {
-            var valid = _x509Factory.CreateService(SignatureAlgorithm).VerifyCsr(csr);
+            var valid = _x509Factory.CreateX509CertificateService(SignatureAlgorithm).VerifyCsr(csr);
             if (valid)
             {
                 CsrVerifyResultText = "Valid — the CSR signature matches its public key.";
@@ -555,7 +555,7 @@ public class X509PageViewModel : PageViewModelBase
         try
         {
             GeneralNames? sans = BuildSans();
-            var service = _x509Factory.CreateService(SignatureAlgorithm);
+            var service = _x509Factory.CreateX509CertificateService(SignatureAlgorithm);
             var issued = service.IssueCertificate(
                 csr, caKeyPair, caCertificate.SubjectDN,
                 DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(ValidityDays),
@@ -592,7 +592,7 @@ public class X509PageViewModel : PageViewModelBase
 
         try
         {
-            var service = _x509Factory.CreateService(SignatureAlgorithm);
+            var service = _x509Factory.CreateX509CertificateService(SignatureAlgorithm);
             var valid = service.ValidateChain(issued, new[] { caCertificate });
             if (valid)
             {

@@ -13,7 +13,7 @@ namespace Enigma.Cryptography.KDF;
 /// This implementation uses BouncyCastle's Argon2BytesGenerator which supports all
 /// Argon2 variants (Argon2d, Argon2i, and Argon2id) configurable through parameters.
 /// </remarks>
-public class Argon2Service : IArgon2Service
+public sealed class Argon2Service : IArgon2Service
 {
     /// <inheritdoc />
     public byte[] GenerateKey(
@@ -23,8 +23,8 @@ public class Argon2Service : IArgon2Service
         int iterations = 10,
         int parallelism = 4,
         int memoryPowOfTwo = 16,
-        int argon2Variant = 0x02,
-        int argon2Version = 0x13)
+        Argon2Variant argon2Variant = Argon2Variant.Argon2id,
+        Argon2Version argon2Version = Argon2Version.Version13)
     {
         if (size <= 0) throw new ArgumentException("Size must be greater than zero.", nameof(size));
         if (passwordBytes is null) throw new ArgumentNullException(nameof(passwordBytes));
@@ -33,8 +33,8 @@ public class Argon2Service : IArgon2Service
         if (parallelism <= 0) throw new ArgumentException("Parallelism must be greater than zero.", nameof(parallelism));
         if (memoryPowOfTwo <= 0) throw new ArgumentException("Memory (power of two) must be greater than zero.", nameof(memoryPowOfTwo));
 
-        var argon2Params = new Argon2Parameters.Builder(argon2Variant)
-            .WithVersion(argon2Version)
+        var argon2Params = new Argon2Parameters.Builder((int)argon2Variant)
+            .WithVersion((int)argon2Version)
             .WithIterations(iterations)
             .WithMemoryPowOfTwo(memoryPowOfTwo)
             .WithParallelism(parallelism)

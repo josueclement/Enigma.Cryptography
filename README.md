@@ -336,7 +336,7 @@ var privateKey = PemUtils.LoadPrivateKey(privateInput, "yourpassword");
 ### ML-KEM example
 
 ```csharp
-var service = new MLKemServiceFactory().CreateKem1024();
+var service = new MLKemServiceFactory().CreateKem1024Service();
 
 var keyPair = service.GenerateKeyPair();
 
@@ -377,7 +377,7 @@ var privateKey = PemUtils.LoadPrivateKey(privateInput, "yourpassword");
 ### Self-signed certificate example
 
 ```csharp
-var certService = new X509CertificateServiceFactory().CreateService();
+var certService = new X509CertificateServiceFactory().CreateX509CertificateService();
 var rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
 // Generate RSA key pair and self-signed certificate
@@ -419,7 +419,7 @@ Console.WriteLine($"Is CA: {info.IsCa}");
 ### CSR and certificate issuance example
 
 ```csharp
-var certService = new X509CertificateServiceFactory().CreateService();
+var certService = new X509CertificateServiceFactory().CreateX509CertificateService();
 var rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
 // Create a CA
@@ -540,7 +540,7 @@ var uri = OtpProvisioning.BuildUri("Example", "alice@example.com", secret);
 // otpauth://totp/Example:alice%40example.com?secret=...&issuer=Example&algorithm=SHA1&digits=6&period=30
 
 // Generate and verify codes
-var totp = new TotpServiceFactory(hotpFactory).Create(secret);
+var totp = new TotpServiceFactory(hotpFactory).CreateTotpService(secret);
 var code = totp.Generate();
 var isValid = totp.Verify(code); // default drift window of ±1 time step
 
@@ -561,7 +561,7 @@ Array.Clear(secret, 0, secret.Length);
 
 ```csharp
 var secret = OtpProvisioning.GenerateSecret();
-var service = new HotpServiceFactory(new HmacServiceFactory()).Create(secret);
+var service = new HotpServiceFactory(new HmacServiceFactory()).CreateHotpService(secret);
 
 var code = service.Generate(counter: 0);
 var isValid = service.Verify(code, counter: 0, window: 1);

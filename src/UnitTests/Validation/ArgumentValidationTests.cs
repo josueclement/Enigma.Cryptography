@@ -204,14 +204,14 @@ public class ArgumentValidationTests
     [Fact]
     public void MLKem_EncapsulateNullKey_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         Assert.Throws<ArgumentNullException>(() => service.Encapsulate(null!));
     }
 
     [Fact]
     public void MLKem_DecapsulateNullEncapsulation_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         var keyPair = service.GenerateKeyPair();
         Assert.Throws<ArgumentNullException>(() => service.Decapsulate(null!, keyPair.Private));
     }
@@ -219,7 +219,7 @@ public class ArgumentValidationTests
     [Fact]
     public void MLKem_DecapsulateNullKey_Throws()
     {
-        var service = new MLKemServiceFactory().CreateKem512();
+        var service = new MLKemServiceFactory().CreateKem512Service();
         Assert.Throws<ArgumentNullException>(() => service.Decapsulate(new byte[100], null!));
     }
 
@@ -252,7 +252,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateSelfSigned_NullKeyPair_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateSelfSignedCertificate(null!, new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
                 DateTime.UtcNow, DateTime.UtcNow.AddYears(1)));
@@ -261,7 +261,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateSelfSigned_NullSubject_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateSelfSignedCertificate(keyPair, null!,
@@ -271,7 +271,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateCsr_NullKeyPair_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateCsr(null!, new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test")));
     }
@@ -279,7 +279,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_GenerateCsr_NullSubject_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
             service.GenerateCsr(keyPair, null!));
@@ -288,7 +288,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_VerifyCsr_NullCsr_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() => service.VerifyCsr(null!));
     }
 
@@ -312,7 +312,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509Utils_SaveCertificateToPem_NullOutput_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         var cert = service.GenerateSelfSignedCertificate(keyPair,
             new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
@@ -331,7 +331,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509Utils_ExportToPfx_NullPassword_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         var cert = service.GenerateSelfSignedCertificate(keyPair,
             new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
@@ -355,7 +355,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_ValidateChain_NullCert_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         Assert.Throws<ArgumentNullException>(() =>
             service.ValidateChain(null!, Array.Empty<Org.BouncyCastle.X509.X509Certificate>()));
     }
@@ -363,7 +363,7 @@ public class ArgumentValidationTests
     [Fact]
     public void X509_ValidateChain_NullTrustAnchors_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateService();
+        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
         var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         var cert = service.GenerateSelfSignedCertificate(keyPair,
             new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),

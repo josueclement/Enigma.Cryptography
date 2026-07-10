@@ -12,7 +12,7 @@ namespace Enigma.Cryptography.PQC;
 /// The different security levels (44, 65, 87) represent different parameter sets with increasing security strength.
 /// </remarks>
 // ReSharper disable once InconsistentNaming
-public class MLDsaServiceFactory : IMLDsaServiceFactory
+public sealed class MLDsaServiceFactory : IMLDsaServiceFactory
 {
     /// <inheritdoc />
     public IMLDsaService CreateDsa44Service(bool deterministic = false)

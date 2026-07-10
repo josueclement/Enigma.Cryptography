@@ -64,7 +64,7 @@ public static class HotpCommand
                 if (counter < 0)
                     throw new UsageException("--counter must be non-negative.");
 
-                IHotpService service = ServiceFactory.Create(secret, digits, algorithm);
+                IHotpService service = ServiceFactory.CreateHotpService(secret, digits, algorithm);
                 Console.Out.WriteLine(service.Generate(counter));
                 return Task.CompletedTask;
             }, cancellationToken));
@@ -121,7 +121,7 @@ public static class HotpCommand
                     throw new UsageException("--window must be non-negative.");
                 string code = parseResult.GetValue(codeOption)!.Trim();
 
-                IHotpService service = ServiceFactory.Create(secret, digits, algorithm);
+                IHotpService service = ServiceFactory.CreateHotpService(secret, digits, algorithm);
                 if (!service.Verify(code, counter, window, out long matchedCounter))
                     throw new InvalidCipherTextException("The code did not match any counter in the window.");
 

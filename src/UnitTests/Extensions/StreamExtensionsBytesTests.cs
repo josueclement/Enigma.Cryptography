@@ -8,21 +8,6 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsBytesTests
 {
     [Fact]
-    public void ReadWriteByte()
-    {
-        using var output = new MemoryStream();
-        output.WriteByte(byte.MaxValue);
-        output.WriteByte(byte.MinValue);
-
-        using var input = new MemoryStream(output.ToArray());
-
-        var result = input.ReadByte();
-        Assert.Equal(byte.MaxValue, result);
-        result = input.ReadByte();
-        Assert.Equal(byte.MinValue, result);
-    }
-
-    [Fact]
     public async Task ReadWriteByteAsync()
     {
         using var output = new MemoryStream();

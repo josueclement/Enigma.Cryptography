@@ -39,7 +39,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE05   | [Medium] X.509 revocation off + swallowed exceptions   | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE06   | [Medium] Signer-algorithm magic-string casing          | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE07   | [Medium] Argument-validation gaps                      | DONE | (in CODE-REVIEW-001.md) |
-| - PHASE08   | [Medium] Consistency & conventions                     | TODO | (in CODE-REVIEW-001.md) |
+| - PHASE08   | [Medium] Consistency & conventions                     | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE09   | [Medium] Build & process hygiene                       | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE10   | [Medium] Test coverage & quality                       | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE11   | [Low] App duplication (no shared layer)                | TODO | (in CODE-REVIEW-001.md) |

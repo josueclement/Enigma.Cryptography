@@ -11,7 +11,7 @@ namespace Enigma.Cryptography.Otp;
 /// cleared. The caller is responsible for clearing sensitive key material when it is no longer
 /// needed. Instances are safe to reuse across sequential calls.
 /// </remarks>
-public class TotpService : ITotpService
+public sealed class TotpService : ITotpService
 {
     private readonly IHotpService _hotp;
     private readonly int _periodSeconds;
@@ -41,7 +41,7 @@ public class TotpService : ITotpService
 
         _periodSeconds = periodSeconds;
         // The HOTP service validates the secret, digit count, and algorithm.
-        _hotp = hotpServiceFactory.Create(secret, digits, algorithm);
+        _hotp = hotpServiceFactory.CreateHotpService(secret, digits, algorithm);
     }
 
     /// <inheritdoc />

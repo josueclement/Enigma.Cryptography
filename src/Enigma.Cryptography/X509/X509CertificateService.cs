@@ -16,7 +16,7 @@ namespace Enigma.Cryptography.X509;
 /// <summary>
 /// Provides X.509 certificate operations using BouncyCastle.
 /// </summary>
-public class X509CertificateService : IX509CertificateService
+public sealed class X509CertificateService : IX509CertificateService
 {
     private readonly string _signatureAlgorithm;
     private readonly SecureRandom _random = new();
