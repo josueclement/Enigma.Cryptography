@@ -5,20 +5,15 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>enigma-crypto</AssemblyName>
     <RootNamespace>Enigma.Cryptography.Cli</RootNamespace>
-    <Nullable>enable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
-    <LangVersion>14</LangVersion>
-    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <IsPackable>false</IsPackable>
     <!-- Mirror the library's product version so the CLI reports a coherent number. -->
     <Version>4.4.0</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
-    <Authors>Josué Clément</Authors>
-    <Copyright>Copyright © 2026 Josué Clément</Copyright>
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="System.CommandLine" Version="2.0.9" />
+    <PackageReference Include="System.CommandLine" />
   </ItemGroup>
 
   <ItemGroup>

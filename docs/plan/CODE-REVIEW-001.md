@@ -211,7 +211,17 @@ optionally ship a DI registration extension. Triage each sub-item at build time.
 
 ## PHASE09 — [Medium] Build & process hygiene
 
-**Status:** TODO
+**Status:** DONE — added `global.json` (SDK 10.0.100, rollForward latestFeature); introduced
+`Directory.Build.props` (shared Authors/Copyright/LangVersion/Nullable + solution-wide
+`TreatWarningsAsErrors` and `EnforceCodeStyleInBuild`) and `Directory.Packages.props` (Central Package
+Management — all `PackageReference` versions centralized); deleted `src/ConsoleApp1`; removed the
+library's `GeneratePackageOnBuild` (packaging is now explicit via `dotnet pack`); enriched `.editorconfig`
+(naming conventions + C# style/formatting, warning-level subset enforced at build). **Deviations:** the
+**CI/CD sub-item was declined by the user** — GitHub Actions workflows were implemented then removed at
+the user's request, so this repo ships no pipeline (and thus no CI build matrix / test gate / coverage
+gate / package signing); IDE0005 kept at `suggestion` (build-time IDE0005 needs `GenerateDocumentationFile`
+the apps/tests don't set). One code change: `Desktop/Program.cs` `sealed class` → `internal sealed class`
+(new IDE0040 rule). See `docs/done/CODE-REVIEW-001-PHASE09.md`.
 
 **Finding.**
 - **No CI/CD** (no `.github/`, no pipeline anywhere): no multi-TFM build matrix (which would also
