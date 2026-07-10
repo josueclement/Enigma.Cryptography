@@ -103,7 +103,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 - **Modify** `src/UnitTests/UnitTests.csproj` — add CSV `<None Update … PreserveNewest>` entries.
 - **Acceptance**: RFC 2202/4231 vectors pass; sync==async; build clean.
 
-### PHASE03 — HOTP module — Status: TODO
+### PHASE03 — HOTP module — Status: DONE
 - **New** `Otp/OtpHashAlgorithm.cs` (enum `Sha1`/`Sha256`/`Sha512`).
 - **New** `Otp/IHotpService.cs`, `Otp/HotpService.cs` (RFC 4226 dynamic truncation + modulo; uses
   `IHmacServiceFactory`; `Generate(long counter)`, `Verify(code, counter, window)` +

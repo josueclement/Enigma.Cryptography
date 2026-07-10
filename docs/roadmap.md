@@ -8,5 +8,5 @@ records in `docs/done/<ID>.md`.
 | FEATURE-001 | TOTP support (HMAC, Base32, HOTP, TOTP, provisioning)  | IN PROGRESS | docs/plan/FEATURE-001.md |
 | - PHASE01   | Base32 encoder                                         | DONE        | (in FEATURE-001.md)      |
 | - PHASE02   | HMAC module                                            | DONE        | (in FEATURE-001.md)      |
-| - PHASE03   | HOTP module                                            | TODO   | (in FEATURE-001.md)      |
+| - PHASE03   | HOTP module                                            | DONE        | (in FEATURE-001.md)      |
 | - PHASE04   | TOTP module + provisioning + docs/version             | TODO   | (in FEATURE-001.md)      |
