@@ -1,6 +1,6 @@
 # FEATURE-002 — Avalonia desktop app (all library functionality)
 
-**Status: TODO** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
+**Status: IN PROGRESS** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
 
 ## Context
 
@@ -88,7 +88,7 @@ Each phase adds its page(s) as `Views/*PageView.axaml(.cs)` + `ViewModels/*PageV
 view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `NavigationItem` in
 `MainWindowViewModel`. Every crypto page follows the reference's overlay/progress/cancel/InfoBar flow.
 
-### PHASE01 — Scaffolding & shell — Status: TODO
+### PHASE01 — Scaffolding & shell — Status: DONE
 - **New project** `src/Enigma.Cryptography.Desktop/…csproj` (net10.0, WinExe, conventions above,
   `ProjectReference` → library); add to `Enigma.Cryptography.slnx`. **Resolve the Carbon transitive-version
   risk.**

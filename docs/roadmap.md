@@ -10,8 +10,8 @@ records in `docs/done/<ID>.md`.
 | - PHASE02   | HMAC module                                            | DONE        | (in FEATURE-001.md)      |
 | - PHASE03   | HOTP module                                            | DONE        | (in FEATURE-001.md)      |
 | - PHASE04   | TOTP module + provisioning + docs/version             | DONE        | (in FEATURE-001.md)      |
-| FEATURE-002 | Avalonia desktop app (all library functionality)      | TODO        | docs/plan/FEATURE-002.md |
-| - PHASE01   | Scaffolding & shell (nav, DI, theme/config, logging)  | TODO        | (in FEATURE-002.md)      |
+| FEATURE-002 | Avalonia desktop app (all library functionality)      | IN PROGRESS | docs/plan/FEATURE-002.md |
+| - PHASE01   | Scaffolding & shell (nav, DI, theme/config, logging)  | DONE        | (in FEATURE-002.md)      |
 | - PHASE02   | Symmetric ciphers (Block + Stream) pages              | TODO        | (in FEATURE-002.md)      |
 | - PHASE03   | Hashing & HMAC pages                                   | TODO        | (in FEATURE-002.md)      |
 | - PHASE04   | KDF (PBKDF2 + Argon2) pages                            | TODO        | (in FEATURE-002.md)      |
