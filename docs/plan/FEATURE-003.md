@@ -94,7 +94,7 @@ from PHASE01, and calling the library factories directly.
 - `block encrypt|decrypt` and `stream encrypt|decrypt` with file/inline/stdin I/O + Ctrl-C cancel.
 - **Acceptance**: `echo`/file round-trips per algorithm; GCM tamper → exit 1; build clean.
 
-### PHASE03 — Hashing & HMAC — Status: TODO
+### PHASE03 — Hashing & HMAC — Status: DONE
 - `hash` and `hmac` (file/inline/stdin), hex/Base64 output.
 - **Acceptance**: known-vector spot check (e.g. `echo -n abc | enigma-crypto hash --algo sha256`); clean.
 
