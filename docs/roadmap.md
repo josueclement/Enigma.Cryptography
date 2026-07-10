@@ -31,7 +31,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE08   | PQC commands                                           | DONE        | (in FEATURE-003.md)      |
 | - PHASE09   | X.509 commands + full CLI README                      | DONE        | (in FEATURE-003.md)      |
 | FEATURE-004 | Repository text/line-ending config (.gitattributes + .editorconfig) | DONE | docs/plan/FEATURE-004.md |
-| CODE-REVIEW-001 | Full-solution code review (library + CLI + Desktop + tests/build/docs) | IN PROGRESS | docs/plan/CODE-REVIEW-001.md |
+| CODE-REVIEW-001 | Full-solution code review (library + CLI + Desktop + tests/build/docs) | DONE | docs/plan/CODE-REVIEW-001.md |
 | - PHASE01   | [High] Desktop off-UI-thread bound-state mutation      | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE02   | [High] Encoding.Default diverges across TFMs           | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE03   | [High] RSA PKCS#1 v1.5 only (no OAEP)                   | DONE | (in CODE-REVIEW-001.md) |
@@ -43,4 +43,4 @@ records in `docs/done/<ID>.md`.
 | - PHASE09   | [Medium] Build & process hygiene                       | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE10   | [Medium] Test coverage & quality                       | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE11   | [Low] App duplication (no shared layer)                | ABANDONED — deliberate "no shared layer" design tradeoff (CLI/Desktop dogfood the in-dev API independently, per CLAUDE.md); shared-helper extraction not worth the coupling. No replacement. | (in CODE-REVIEW-001.md) |
-| - PHASE12   | [Low] Docs & metadata                                  | TODO | (in CODE-REVIEW-001.md) |
+| - PHASE12   | [Low] Docs & metadata                                  | ABANDONED — docs/metadata polish deprioritized; the low-severity cleanups are not worth tracking as a review finding right now. No replacement. | (in CODE-REVIEW-001.md) |

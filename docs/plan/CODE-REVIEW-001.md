@@ -312,7 +312,11 @@ without abandoning the deliberate no-heavy-layer design.
 
 ## PHASE12 — [Low] Docs & metadata
 
-**Status:** TODO
+**Status:** ABANDONED — docs/metadata polish deprioritized; the low-severity cleanups below
+(SECURITY.md, the v4.3.0 release-notes gap, stripping internal planning IDs from shipped XML docs,
+CONTRIBUTING/Desktop README, the SPDX license expression, gitignoring `settings.local.json`) are
+not worth tracking as a review finding right now. No replacement item. The original finding is
+retained below for the record.
 
 **Finding.**
 - **No `SECURITY.md`** — no vulnerability-disclosure policy, notable for a cryptography library.
