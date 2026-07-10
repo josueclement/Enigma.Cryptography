@@ -1,6 +1,6 @@
 # FEATURE-001 — TOTP support (HMAC + Base32 + HOTP + TOTP + provisioning)
 
-**Status: IN PROGRESS** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
+**Status: DONE** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
 
 ## Context
 
@@ -114,7 +114,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 - **Modify** `UnitTests.csproj` (CSV).
 - **Acceptance**: RFC 4226 App. D vectors pass; build clean.
 
-### PHASE04 — TOTP module + provisioning + docs/version — Status: TODO
+### PHASE04 — TOTP module + provisioning + docs/version — Status: DONE
 - **New** `Otp/ITotpService.cs`, `Otp/TotpService.cs` (composes `IHotpService` via time→counter;
   `Generate(DateTimeOffset? = null)`, `Verify(code, window = 1, DateTimeOffset? = null)` +
   matched-step (`out long`) overload, `GetRemainingSeconds(DateTimeOffset? = null)`; caller-owned

@@ -53,12 +53,14 @@ For block ciphers there are additional internal factories:
 | `BlockCiphers` | AES, DES, 3DES, Blowfish, Twofish, Serpent, Camellia, CAST-128, IDEA, SEED, ARIA, SM4 — CBC, ECB, SIC/CTR, GCM modes |
 | `StreamCiphers` | ChaCha20 (including RFC 7539), Salsa20 |
 | `Hash` | MD5, SHA-1, SHA-256, SHA-512, SHA-3 |
+| `Hmac` | HMAC-SHA1, HMAC-SHA256, HMAC-SHA512 (sync byte[] and async streaming) |
+| `Otp` | HOTP (RFC 4226), TOTP (RFC 6238), otpauth URI provisioning |
 | `KDF` | PBKDF2, Argon2 |
 | `PublicKey` | RSA encryption and signing |
 | `PQC` | ML-DSA (CRYSTALS-Dilithium), ML-KEM (CRYSTALS-Kyber) |
 | `X509` | Self-signed certificate generation, CSR (PKCS#10), certificate issuance, chain validation |
 | `Padding` | PKCS7, ISO 7816-4, X9.23 |
-| `DataEncoding` | Base64, Hex |
+| `DataEncoding` | Base64, Hex, Base32 (RFC 4648) |
 | `Extensions` | `StreamExtensions` (read/write typed values), `EncodingExtensions` (UTF-8 helpers) |
 | `Utils` | `PemUtils` (load/save PEM keys), `X509Utils` (load/save/inspect X.509 certificates — PEM, DER, PFX), `RandomUtils` (secure random bytes) |
 
