@@ -44,3 +44,4 @@ records in `docs/done/<ID>.md`.
 | - PHASE10   | [Medium] Test coverage & quality                       | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE11   | [Low] App duplication (no shared layer)                | ABANDONED — deliberate "no shared layer" design tradeoff (CLI/Desktop dogfood the in-dev API independently, per CLAUDE.md); shared-helper extraction not worth the coupling. No replacement. | (in CODE-REVIEW-001.md) |
 | - PHASE12   | [Low] Docs & metadata                                  | ABANDONED — docs/metadata polish deprioritized; the low-severity cleanups are not worth tracking as a review finding right now. No replacement. | (in CODE-REVIEW-001.md) |
+| FEATURE-005 | v5.0.0 release preparation (versioning, release notes, README docs) | TODO | docs/plan/FEATURE-005.md |

@@ -2,7 +2,7 @@
 
   <PropertyGroup>
     <OutputType>Library</OutputType>
-    <TargetFrameworks>netstandard2.0;net8.0</TargetFrameworks>
+    <TargetFrameworks>netstandard2.0;net8.0;net10.0</TargetFrameworks>
     <PackageId>Enigma.Cryptography</PackageId>
     <Title>Enigma.Cryptography — .NET Cryptography Library</Title>
     <Version>4.4.0</Version>
