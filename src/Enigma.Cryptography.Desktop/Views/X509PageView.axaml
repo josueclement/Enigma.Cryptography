@@ -1,0 +1,190 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="1200"
+             x:Class="Enigma.Cryptography.Desktop.Views.X509PageView"
+             x:DataType="vm:X509PageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="X.509 Certificates" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="A small end-to-end PKI workflow: generate a self-signed certificate (which acts as the CA), create and verify a PKCS#10 CSR, issue an end-entity certificate from that CSR, then validate its chain against the CA. The certificate can be inspected and round-tripped as PEM, DER, or a password-protected PFX."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Parameters -->
+      <carbon:SettingsCardExpander Header="Certificate Parameters"
+                                  Description="Subject identity, validity, key size and extensions used when generating"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Subject DN"
+                              Text="{Binding SubjectDnText}"
+                              PlaceholderText="CN=example.com, O=Acme, C=US" />
+          <editors:IntEditor Title="Validity (days)"
+                             Value="{Binding ValidityDays}"
+                             PlaceholderText="365" />
+          <TextBlock Text="Key size (bits)" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding KeySizeOptions}"
+                    SelectedIndex="{Binding SelectedKeySizeIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Signature algorithm" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding SignatureAlgorithmOptions}"
+                    SelectedIndex="{Binding SelectedSignatureAlgorithmIndex}"
+                    HorizontalAlignment="Stretch" />
+          <TextBlock Text="Key usage (self-signed certificate)" FontWeight="SemiBold" />
+          <CheckBox Content="Digital Signature" IsChecked="{Binding UsageDigitalSignature}" />
+          <CheckBox Content="Key Encipherment" IsChecked="{Binding UsageKeyEncipherment}" />
+          <CheckBox Content="Key Cert Sign (required to act as an issuing CA)" IsChecked="{Binding UsageKeyCertSign}" />
+          <CheckBox Content="CRL Sign" IsChecked="{Binding UsageCrlSign}" />
+          <CheckBox Content="CA certificate (BasicConstraints cA=true — required to issue and validate)"
+                    IsChecked="{Binding IsCa}" />
+          <editors:TextEditor Title="Subject alternative names (DNS, comma-separated)"
+                              Text="{Binding SanText}"
+                              PlaceholderText="example.com, www.example.com" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Certificate -->
+      <TextBlock Text="Certificate" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding CertificateStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <carbon:SettingsCardExpander Header="Self-Signed Certificate"
+                                  Description="Generate from the parameters above, or load / inspect a certificate"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Inspect" Command="{Binding InspectCertificateCommand}"
+                    IsEnabled="{Binding HasCertificate}" />
+            <Button Content="Generate self-signed certificate" Command="{Binding GenerateSelfSignedCommand}"
+                    Classes="accent" />
+          </StackPanel>
+
+          <editors:MultiLineTextEditor Title="Certificate (PEM)"
+                                      Text="{Binding CertificatePemText}"
+                                      IsReadOnly="True"
+                                      PlaceholderText="The generated / loaded certificate appears here (PEM)"
+                                      MinHeight="110" />
+          <editors:MultiLineTextEditor Title="Details"
+                                      Text="{Binding CertificateInfoText}"
+                                      IsReadOnly="True"
+                                      PlaceholderText="Certificate details appear here after Inspect"
+                                      MinHeight="150" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <carbon:SettingsCardExpander Header="Load / Save (PEM &amp; DER)"
+                                  Description="Round-trip the certificate as PEM or DER"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Load PEM…" Command="{Binding LoadCertificatePemCommand}" />
+            <Button Content="Load DER…" Command="{Binding LoadCertificateDerCommand}" />
+            <Button Content="Save PEM…" Command="{Binding SaveCertificatePemCommand}"
+                    IsEnabled="{Binding HasCertificate}" Classes="accent" />
+            <Button Content="Save DER…" Command="{Binding SaveCertificateDerCommand}"
+                    IsEnabled="{Binding HasCertificate}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <carbon:SettingsCardExpander Header="PKCS#12 (PFX)"
+                                  Description="Export the certificate + private key, or import a PFX"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Alias / friendly name"
+                              Text="{Binding PfxAlias}"
+                              PlaceholderText="enigma" />
+
+          <TextBlock Text="Export password" FontWeight="SemiBold" />
+          <TextBox Text="{Binding PfxSavePassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealPfxSavePassword}"
+                   PlaceholderText="Password to protect the PFX" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealPfxSavePassword}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Export PFX…" Command="{Binding ExportPfxCommand}"
+                    IsEnabled="{Binding HasCertificateKey}" Classes="accent" />
+          </StackPanel>
+
+          <Separator />
+
+          <TextBlock Text="Import password" FontWeight="SemiBold" />
+          <TextBox Text="{Binding PfxLoadPassword}"
+                   PasswordChar="●"
+                   RevealPassword="{Binding RevealPfxLoadPassword}"
+                   PlaceholderText="Password to unlock the PFX" />
+          <CheckBox Content="Reveal password" IsChecked="{Binding RevealPfxLoadPassword}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Import PFX…" Command="{Binding ImportPfxCommand}" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- CSR -->
+      <TextBlock Text="Certificate Signing Request (PKCS#10)" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+      <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+              CornerRadius="6" Padding="12">
+        <TextBlock Text="{Binding CsrStatusText}" TextWrapping="Wrap" />
+      </Border>
+
+      <carbon:SettingsCardExpander Header="Create &amp; Verify CSR"
+                                  Description="Generate a request for the Subject DN above, then verify its signature"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Verify CSR" Command="{Binding VerifyCsrCommand}"
+                    IsEnabled="{Binding HasCsr}" />
+            <Button Content="Generate CSR" Command="{Binding GenerateCsrCommand}" Classes="accent" />
+          </StackPanel>
+          <editors:MultiLineTextEditor Title="CSR (PEM)"
+                                      Text="{Binding CsrPemText}"
+                                      IsReadOnly="True"
+                                      PlaceholderText="The generated CSR appears here (PEM)"
+                                      MinHeight="110" />
+          <editors:TextEditor Title="Verification result"
+                              Text="{Binding CsrVerifyResultText}"
+                              IsReadOnly="True"
+                              PlaceholderText="CSR verification result appears here" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Issue & validate -->
+      <TextBlock Text="Issue &amp; Validate Chain" FontSize="18" FontWeight="SemiBold" Margin="0,8,0,0" />
+
+      <carbon:SettingsCardExpander Header="Issue from CSR &amp; Validate"
+                                  Description="Sign the CSR with the certificate above (acting as CA), then validate the issued certificate against it"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Validate chain" Command="{Binding ValidateChainCommand}"
+                    IsEnabled="{Binding HasIssuedCertificate}" />
+            <Button Content="Issue certificate from CSR" Command="{Binding IssueCertificateCommand}"
+                    Classes="accent" />
+          </StackPanel>
+          <editors:MultiLineTextEditor Title="Issued certificate (PEM)"
+                                      Text="{Binding IssuedPemText}"
+                                      IsReadOnly="True"
+                                      PlaceholderText="The issued end-entity certificate appears here (PEM)"
+                                      MinHeight="110" />
+          <editors:MultiLineTextEditor Title="Details"
+                                      Text="{Binding IssuedInfoText}"
+                                      IsReadOnly="True"
+                                      PlaceholderText="Issued certificate details appear here"
+                                      MinHeight="150" />
+          <editors:TextEditor Title="Chain validation result"
+                              Text="{Binding ValidationResultText}"
+                              IsReadOnly="True"
+                              PlaceholderText="Chain validation result appears here" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

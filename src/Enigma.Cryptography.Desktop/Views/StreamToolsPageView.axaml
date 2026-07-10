@@ -1,0 +1,141 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="1000"
+             x:Class="Enigma.Cryptography.Desktop.Views.StreamToolsPageView"
+             x:DataType="vm:StreamToolsPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Stream Tools" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Developer utilities for the library's stream extensions: build and inspect Length-Value / Tag-Length-Value containers, and round-trip typed primitive values."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Framing -->
+      <carbon:SettingsCardExpander Header="Framing"
+                                  Description="How container entries are framed"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Framing" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding FramingOptions}"
+                    SelectedIndex="{Binding SelectedFramingIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Build -->
+      <carbon:SettingsCardExpander Header="Build container"
+                                  Description="Write entries sequentially and read the container as Hex"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <ItemsControl ItemsSource="{Binding Entries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:StreamEntryViewModel">
+                <Border Background="{DynamicResource CarbonSurfaceHighBrush}"
+                        BorderBrush="{DynamicResource CarbonBorderBrush}"
+                        BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,8">
+                  <StackPanel Spacing="8">
+                    <editors:IntEditor Title="Tag (0–65535)"
+                                       Value="{Binding Tag}"
+                                       PlaceholderText="0"
+                                       IsVisible="{Binding ShowTag}" />
+                    <TextBlock Text="Value encoding" FontWeight="SemiBold" />
+                    <ComboBox ItemsSource="{Binding ValueEncodingOptions}"
+                              SelectedIndex="{Binding SelectedValueEncodingIndex}"
+                              HorizontalAlignment="Stretch" />
+                    <editors:TextEditor Title="Value"
+                                        Text="{Binding ValueText}"
+                                        PlaceholderText="Entry value" />
+                    <Button Content="Remove" Command="{Binding RemoveCommand}"
+                            Classes="borderless" HorizontalAlignment="Right" Padding="4,2" />
+                  </StackPanel>
+                </Border>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+
+          <Button Content="Add entry" Command="{Binding AddEntryCommand}" HorizontalAlignment="Left" />
+
+          <editors:MultiLineTextEditor Title="Container (Hex)"
+                                      Text="{Binding BuildOutputText}"
+                                      IsReadOnly="True"
+                                      MinHeight="70" />
+          <Button Content="Build" Command="{Binding BuildCommand}" Classes="accent"
+                  HorizontalAlignment="Right" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Inspect -->
+      <carbon:SettingsCardExpander Header="Inspect container"
+                                  Description="Parse a Hex container into its entries"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Container (Hex)"
+                                      Text="{Binding InspectInputText}"
+                                      PlaceholderText="Enter a Hex container to parse"
+                                      MinHeight="70"
+                                      HasValidationError="{Binding InspectHasError}"
+                                      ValidationErrorMessage="Enter a valid Hex container" />
+          <Button Content="Inspect" Command="{Binding InspectCommand}" Classes="accent"
+                  HorizontalAlignment="Right" />
+
+          <!-- Header -->
+          <Grid ColumnDefinitions="40,60,60,*,*" Margin="0,4,0,0">
+            <TextBlock Grid.Column="0" Text="#" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="1" Text="Tag" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="2" Text="Len" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="3" Text="Value (Hex)" FontWeight="SemiBold" />
+            <TextBlock Grid.Column="4" Text="Text" FontWeight="SemiBold" />
+          </Grid>
+          <ItemsControl ItemsSource="{Binding ParsedEntries}">
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:ParsedEntryViewModel">
+                <Grid ColumnDefinitions="40,60,60,*,*" Margin="0,2">
+                  <TextBlock Grid.Column="0" Text="{Binding Index}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="1" Text="{Binding Tag}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="2" Text="{Binding Length}" VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="3" Text="{Binding ValueHex}" TextWrapping="Wrap"
+                             VerticalAlignment="Center" />
+                  <TextBlock Grid.Column="4" Text="{Binding ValuePreview}" TextWrapping="Wrap"
+                             VerticalAlignment="Center" />
+                </Grid>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Typed value -->
+      <carbon:SettingsCardExpander Header="Typed value"
+                                  Description="Round-trip a primitive value through the typed stream helpers"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Type" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding TypedTypeOptions}"
+                    SelectedIndex="{Binding SelectedTypedTypeIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:TextEditor Title="Value"
+                              Text="{Binding TypedValueText}"
+                              PlaceholderText="e.g. 42, true, 3.14">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Encode →" Command="{Binding EncodeTypedCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:TextEditor Title="Hex"
+                              Text="{Binding TypedHexText}"
+                              PlaceholderText="little-endian bytes as Hex">
+            <editors:TextEditor.ActionContent>
+              <Button Content="← Decode" Command="{Binding DecodeTypedCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

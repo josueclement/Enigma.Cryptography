@@ -1,0 +1,47 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="600"
+             x:Class="Enigma.Cryptography.Desktop.Views.HomePageView"
+             x:DataType="vm:HomePageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="{Binding AppTitle}" FontSize="28" FontWeight="SemiBold" />
+      <TextBlock Text="{Binding Subtitle}" Opacity="0.7" FontSize="15" TextWrapping="Wrap" />
+
+      <!-- About -->
+      <carbon:SettingsCardExpander Header="About"
+                                  Description="What this application is"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="{Binding Description}" TextWrapping="Wrap" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBlock Text="Library version:" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding LibraryVersion}" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Modules -->
+      <carbon:SettingsCardExpander Header="Modules"
+                                  Description="The library surfaces added across the app"
+                                  IsExpanded="True">
+        <ItemsControl ItemsSource="{Binding Modules}">
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="x:String">
+              <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,4">
+                <Ellipse Width="6" Height="6" VerticalAlignment="Center"
+                         Fill="{DynamicResource CarbonForegroundSecondaryBrush}" />
+                <TextBlock Text="{Binding}" VerticalAlignment="Center" />
+              </StackPanel>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

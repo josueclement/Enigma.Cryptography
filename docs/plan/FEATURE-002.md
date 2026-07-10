@@ -1,6 +1,6 @@
 # FEATURE-002 — Avalonia desktop app (all library functionality)
 
-**Status: TODO** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
+**Status: DONE** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
 
 ## Context
 
@@ -88,7 +88,7 @@ Each phase adds its page(s) as `Views/*PageView.axaml(.cs)` + `ViewModels/*PageV
 view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `NavigationItem` in
 `MainWindowViewModel`. Every crypto page follows the reference's overlay/progress/cancel/InfoBar flow.
 
-### PHASE01 — Scaffolding & shell — Status: TODO
+### PHASE01 — Scaffolding & shell — Status: DONE
 - **New project** `src/Enigma.Cryptography.Desktop/…csproj` (net10.0, WinExe, conventions above,
   `ProjectReference` → library); add to `Enigma.Cryptography.slnx`. **Resolve the Carbon transitive-version
   risk.**
@@ -105,7 +105,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
 - **Acceptance**: solution builds with zero warnings; app launches, nav shows Home, theme toggle persists;
   no `NU1605`; existing library tests still pass.
 
-### PHASE02 — Symmetric ciphers — Status: TODO
+### PHASE02 — Symmetric ciphers — Status: DONE
 - **Block Cipher** page: algorithm (AES/Serpent/Camellia/Twofish/Blowfish/DES/3DES/CAST-128/IDEA/SEED/
   ARIA/SM4) × mode (ECB/CBC/SIC-CTR/GCM) × padding (for ECB/CBC: PKCS7/ISO7816-4/ISO10126/X9.23); key,
   IV/nonce, GCM MAC size + optional AAD; file-or-text I/O; encrypt/decrypt; progress + cancel. Composes the
@@ -116,19 +116,19 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
 - **Acceptance**: encrypt→decrypt round-trip works per algorithm/mode (manual); GCM tamper → friendly
   error; cancel works; build clean.
 
-### PHASE03 — Hashing & HMAC — Status: TODO
+### PHASE03 — Hashing & HMAC — Status: DONE
 - **Hash** page: MD5/SHA-1/SHA-256/SHA-512/SHA-3 (bit length 224/256/384/512); file-or-text; hex/Base64
   digest output; progress + cancel.
 - **HMAC** page: SHA1/256/512; key input; file-or-text; hex/Base64 output; progress + cancel.
 - **Acceptance**: known-vector spot check (manual); build clean.
 
-### PHASE04 — KDF — Status: TODO
+### PHASE04 — KDF — Status: DONE
 - **KDF** page with PBKDF2 (size, password, salt, iterations — default 600 000) and Argon2 (size, password,
   salt, iterations, parallelism, memory pow-of-two, variant d/i/id, version) selectable; derived-key output
   hex/Base64; salt can be generated via the Random helper.
 - **Acceptance**: derivation produces stable output for fixed inputs (manual); build clean.
 
-### PHASE05 — Encoding & utilities — Status: TODO
+### PHASE05 — Encoding & utilities — Status: DONE
 - **Data Encoding** page: Base64 / Hex / Base32 encode & decode (text-or-file).
 - **Random Bytes** page: size → hex/Base64/file (`RandomUtils.GenerateRandomBytes`).
 - **Padding** page: None/PKCS7/ISO7816-4/ISO10126/X9.23, block size, pad/unpad (hex I/O).
@@ -136,26 +136,26 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   values (developer-oriented).
 - **Acceptance**: encode→decode and pad→unpad round-trips (manual); build clean.
 
-### PHASE06 — OTP — Status: TODO
+### PHASE06 — OTP — Status: DONE
 - **OTP** page: HOTP generate/verify; TOTP generate/verify/remaining-seconds; secret generation; otpauth
   URI build & parse. Selectors for digits (4–9), period, algorithm (SHA1/256/512), issuer/account. Composes
   `HmacServiceFactory`→`HotpServiceFactory`→`TotpServiceFactory` + `OtpProvisioning`.
 - **Acceptance**: RFC spot-check code; URI build↔parse round-trip (manual); build clean.
 
-### PHASE07 — Asymmetric: Keys & RSA — Status: TODO
+### PHASE07 — Asymmetric: Keys & RSA — Status: DONE
 - **Keys** page: generate RSA key pair (size), save/load PEM public & private keys (optional password
   encryption) via `PublicKeyServiceFactory` + `PemUtils`.
 - **RSA** operations page: encrypt/decrypt (PKCS#1) and sign/verify (SHA1/256/384/512withRSA) using loaded
   keys; small-data text/hex I/O.
 - **Acceptance**: keygen→save→load→encrypt→decrypt and sign→verify round-trips (manual); build clean.
 
-### PHASE08 — PQC — Status: TODO
+### PHASE08 — PQC — Status: DONE
 - **PQC** page: ML-DSA (44/65/87; keygen/sign/verify; deterministic toggle) and ML-KEM (512/768/1024;
   keygen/encapsulate/decapsulate), with key persistence (PEM). Uses `MLDsaServiceFactory` /
   `MLKemServiceFactory`.
 - **Acceptance**: sign→verify and encapsulate→decapsulate round-trips per level (manual); build clean.
 
-### PHASE09 — X.509 — Status: TODO
+### PHASE09 — X.509 — Status: DONE
 - **X.509** page: generate self-signed certificate; create & verify CSR; issue certificate from CSR;
   validate chain; inspect certificate (`CertificateInfo`); load/save PEM & DER; import/export PFX. Uses
   `X509CertificateServiceFactory` + `X509Utils`. Subject/issuer DN, validity dates, key-usage flags, CA

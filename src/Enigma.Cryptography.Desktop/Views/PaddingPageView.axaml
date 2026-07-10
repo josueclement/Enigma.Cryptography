@@ -1,0 +1,61 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="700"
+             x:Class="Enigma.Cryptography.Desktop.Views.PaddingPageView"
+             x:DataType="vm:PaddingPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Padding" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Pad a buffer up to a block size, or remove padding from a padded buffer. Input and output are Hex."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Scheme -->
+      <carbon:SettingsCardExpander Header="Scheme"
+                                  Description="The padding scheme, block size and operation"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Scheme" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding SchemeOptions}"
+                    SelectedIndex="{Binding SelectedSchemeIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:IntEditor Title="Block size (bytes)"
+                             Value="{Binding BlockSizeBytes}"
+                             PlaceholderText="16" />
+          <TextBlock Text="Operation" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding OperationOptions}"
+                    SelectedIndex="{Binding SelectedOperationIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Input / output -->
+      <carbon:SettingsCardExpander Header="Input / Output"
+                                  Description="Hex-encoded data in and out"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:MultiLineTextEditor Title="Input (Hex)"
+                                      Text="{Binding InputHexText}"
+                                      PlaceholderText="Enter Hex data"
+                                      MinHeight="90"
+                                      HasValidationError="{Binding InputHasError}"
+                                      ValidationErrorMessage="Enter valid Hex data" />
+          <editors:MultiLineTextEditor Title="Output (Hex)"
+                                      Text="{Binding OutputHexText}"
+                                      IsReadOnly="True"
+                                      MinHeight="90" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Actions -->
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button Content="Run" Command="{Binding RunCommand}" Classes="accent" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
