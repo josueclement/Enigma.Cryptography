@@ -5,9 +5,9 @@ namespace Enigma.Cryptography.Cli;
 
 /// <summary>
 /// Builds the <c>enigma-crypto</c> command tree. Each library module contributes one
-/// subcommand group; this scaffolding phase wires the root command plus a <c>rand</c> smoke
-/// command that exercises the shared output pipeline. Later phases add the remaining groups,
-/// reusing the shared I/O and validation helpers established here.
+/// subcommand group; the scaffolding phase wired the root command plus a <c>rand</c> smoke
+/// command, and the symmetric-cipher phase adds the <c>block</c> and <c>stream</c> groups. Later
+/// phases add the remaining groups, reusing the shared I/O and validation helpers established here.
 /// </summary>
 public static class CliApplication
 {
@@ -21,6 +21,8 @@ public static class CliApplication
     public static RootCommand BuildRootCommand()
     {
         RootCommand root = new(RootDescription);
+        root.Subcommands.Add(BlockCipherCommand.Create());
+        root.Subcommands.Add(StreamCipherCommand.Create());
         root.Subcommands.Add(RandCommand.Create());
         return root;
     }

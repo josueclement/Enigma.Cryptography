@@ -22,7 +22,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE09   | X.509 certificates page                               | DONE        | (in FEATURE-002.md)      |
 | FEATURE-003 | CLI app `enigma-crypto` (all library functionality)   | IN PROGRESS | docs/plan/FEATURE-003.md |
 | - PHASE01   | Scaffolding (root command + I/O conventions)          | DONE        | (in FEATURE-003.md)      |
-| - PHASE02   | Symmetric ciphers (block + stream) commands           | TODO        | (in FEATURE-003.md)      |
+| - PHASE02   | Symmetric ciphers (block + stream) commands           | DONE        | (in FEATURE-003.md)      |
 | - PHASE03   | Hashing & HMAC commands                                | TODO        | (in FEATURE-003.md)      |
 | - PHASE04   | KDF (pbkdf2 + argon2) commands                         | TODO        | (in FEATURE-003.md)      |
 | - PHASE05   | Encoding & utilities commands                          | TODO        | (in FEATURE-003.md)      |

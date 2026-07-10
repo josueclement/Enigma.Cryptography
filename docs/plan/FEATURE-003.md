@@ -90,7 +90,7 @@ from PHASE01, and calling the library factories directly.
 - **Acceptance**: `enigma-crypto --help` / `--version` work; solution builds zero-warning; existing library
   tests pass. (No crypto subcommands yet, or a trivial `rand` smoke.)
 
-### PHASE02 — Symmetric ciphers — Status: TODO
+### PHASE02 — Symmetric ciphers — Status: DONE
 - `block encrypt|decrypt` and `stream encrypt|decrypt` with file/inline/stdin I/O + Ctrl-C cancel.
 - **Acceptance**: `echo`/file round-trips per algorithm; GCM tamper → exit 1; build clean.
 
