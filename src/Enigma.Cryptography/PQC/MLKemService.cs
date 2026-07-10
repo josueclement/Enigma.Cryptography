@@ -22,11 +22,14 @@ namespace Enigma.Cryptography.PQC;
 public class MLKemService(
     Func<MLKemParameters> parametersFactory) : IMLKemService
 {
+    private readonly Func<MLKemParameters> _parametersFactory =
+        parametersFactory ?? throw new ArgumentNullException(nameof(parametersFactory));
+
     /// <inheritdoc />
     public AsymmetricCipherKeyPair GenerateKeyPair()
     {
         var generator = new MLKemKeyPairGenerator();
-        generator.Init(new MLKemKeyGenerationParameters(new SecureRandom(), parametersFactory()));
+        generator.Init(new MLKemKeyGenerationParameters(new SecureRandom(), _parametersFactory()));
         return generator.GenerateKeyPair();
     }
 
@@ -35,7 +38,7 @@ public class MLKemService(
     {
         if (publicKey is null) throw new ArgumentNullException(nameof(publicKey));
 
-        var encapsulator = new MLKemEncapsulator(parametersFactory());
+        var encapsulator = new MLKemEncapsulator(_parametersFactory());
         encapsulator.Init(publicKey);
         var encapsulation = new byte[encapsulator.EncapsulationLength];
         var secret = new byte[encapsulator.SecretLength];
@@ -49,7 +52,7 @@ public class MLKemService(
         if (encapsulation is null) throw new ArgumentNullException(nameof(encapsulation));
         if (privateKey is null) throw new ArgumentNullException(nameof(privateKey));
 
-        var decapsulator = new MLKemDecapsulator(parametersFactory());
+        var decapsulator = new MLKemDecapsulator(_parametersFactory());
         decapsulator.Init(privateKey);
         var secret = new byte[decapsulator.SecretLength];
         decapsulator.Decapsulate(encapsulation, 0, encapsulation.Length, secret, 0, secret.Length);

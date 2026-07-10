@@ -142,6 +142,8 @@ public class BlockCipherPageViewModel : PageViewModelBase
 
     public int? GcmMacSizeBits { get; set => SetProperty(ref field, value); } = 128;
 
+    public bool GcmMacSizeHasError { get; set => SetProperty(ref field, value); }
+
     // --- Input / output ---
 
     public string[] IoModeOptions { get; } = ["Text", "File"];
@@ -228,11 +230,22 @@ public class BlockCipherPageViewModel : PageViewModelBase
         {
             // AAD is optional; an empty box is valid (no associated data).
             _ = TryDecode(AadText, format, out _aad);
-            _macSize = GcmMacSizeBits is > 0 ? GcmMacSizeBits.Value : 128;
+
+            // Reject an out-of-range MAC size instead of silently coercing it to 128.
+            if (GcmMacSizeBits is { } macBits && GcmMacSize.IsValid(macBits))
+            {
+                _macSize = macBits;
+                GcmMacSizeHasError = false;
+            }
+            else
+            {
+                GcmMacSizeHasError = true;
+            }
         }
         else
         {
             _aad = [];
+            GcmMacSizeHasError = false;
         }
 
         if (ShowFileIo)
@@ -246,7 +259,7 @@ public class BlockCipherPageViewModel : PageViewModelBase
             OutputFileHasError = false;
         }
 
-        return !(KeyHasError || IvHasError || InputHasError || OutputFileHasError);
+        return !(KeyHasError || IvHasError || InputHasError || OutputFileHasError || GcmMacSizeHasError);
     }
 
     private async Task RunAsync(bool encrypt)
@@ -254,7 +267,9 @@ public class BlockCipherPageViewModel : PageViewModelBase
         if (IsBusy) return;
         if (!ValidateInputs())
         {
-            await ShowWarningAsync("Please correct the highlighted fields.", "Invalid input");
+            await ShowWarningAsync(
+                GcmMacSizeHasError ? GcmMacSize.RangeDescription : "Please correct the highlighted fields.",
+                "Invalid input");
             return;
         }
 

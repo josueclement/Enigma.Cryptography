@@ -17,6 +17,8 @@ public interface IArgon2Service
     /// <param name="argon2Variant">The Argon2 variant. Default is Argon2id (0x02).</param>
     /// <param name="argon2Version">The Argon2 version. Default is 1.3 (0x13).</param>
     /// <returns>The derived key as a byte array of the specified size.</returns>
+    /// <exception cref="System.ArgumentNullException"><paramref name="passwordBytes"/> or <paramref name="salt"/> is <c>null</c>.</exception>
+    /// <exception cref="System.ArgumentException"><paramref name="size"/>, <paramref name="iterations"/>, <paramref name="parallelism"/>, or <paramref name="memoryPowOfTwo"/> is not greater than zero.</exception>
     byte[] GenerateKey(
         int size,
         byte[] passwordBytes,

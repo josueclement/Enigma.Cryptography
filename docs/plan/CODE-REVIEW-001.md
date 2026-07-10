@@ -147,7 +147,12 @@ and reference it everywhere. Internal-only change.
 
 ## PHASE07 — [Medium] Argument-validation gaps `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — factory-delegate null-checks added across all service constructors that lacked them
+(BlockCipher/StreamCipher/Hash + PublicKey ×3, ML-DSA, ML-KEM); range checks on
+`PublicKeyService.GenerateKeyPair(keySize)` and Argon2 `iterations`/`parallelism`/`memoryPowOfTwo`;
+GCM MAC size validated by a shared `GcmMacSize` helper — library `CreateGcmParameters` throws
+`ArgumentException`, CLI throws `UsageException` fail-fast, Desktop rejects instead of coercing to 128.
+See `docs/done/CODE-REVIEW-001-PHASE07.md`.
 
 **Finding.**
 - GCM MAC size: unvalidated in the CLI (`Cli/.../Commands/BlockCipherCommand.cs`), and silently coerced

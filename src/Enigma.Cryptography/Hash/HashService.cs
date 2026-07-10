@@ -21,9 +21,10 @@ public class HashService : IHashService
     /// </summary>
     /// <param name="digestFactory">Factory function that creates the cryptographic digest algorithm to use.</param>
     /// <param name="bufferSize">Size of the buffer used for reading from input streams. Default is 4096 bytes.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="digestFactory"/> is <c>null</c>.</exception>
     public HashService(Func<IDigest> digestFactory, int bufferSize = 4096)
     {
-        _digestFactory = digestFactory;
+        _digestFactory = digestFactory ?? throw new ArgumentNullException(nameof(digestFactory));
         _bufferSize = bufferSize;
         _arrayPool = ArrayPool<byte>.Shared;
     }

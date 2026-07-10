@@ -38,7 +38,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE04   | [Medium] PBKDF2 hardwired to HMAC-SHA1                  | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE05   | [Medium] X.509 revocation off + swallowed exceptions   | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE06   | [Medium] Signer-algorithm magic-string casing          | DONE | (in CODE-REVIEW-001.md) |
-| - PHASE07   | [Medium] Argument-validation gaps                      | TODO | (in CODE-REVIEW-001.md) |
+| - PHASE07   | [Medium] Argument-validation gaps                      | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE08   | [Medium] Consistency & conventions                     | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE09   | [Medium] Build & process hygiene                       | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE10   | [Medium] Test coverage & quality                       | TODO | (in CODE-REVIEW-001.md) |

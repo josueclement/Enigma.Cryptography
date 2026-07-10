@@ -45,8 +45,9 @@ public interface IBlockCipherParametersFactory
     /// </summary>
     /// <param name="key">The secret key used for encryption/decryption. Length depends on the underlying cipher.</param>
     /// <param name="nonce">Number used once that must be unique for each encryption with the same key. Typically 12 bytes.</param>
-    /// <param name="macSize">Message Authentication Code size in bits, determining the strength of authentication. Default is 128 bits.</param>
+    /// <param name="macSize">Message Authentication Code size in bits, determining the strength of authentication. Default is 128 bits. Must be a multiple of 8 between 32 and 128 (see <see cref="GcmMacSize"/>).</param>
     /// <returns>Cipher parameters configured for GCM mode operation without associated data.</returns>
+    /// <exception cref="System.ArgumentException"><paramref name="macSize"/> is not a valid GCM MAC size.</exception>
     ICipherParameters CreateGcmParameters(byte[] key, byte[] nonce, int macSize = 128);
     
     /// <summary>
@@ -57,7 +58,8 @@ public interface IBlockCipherParametersFactory
     /// <param name="key">The secret key used for encryption/decryption. Length depends on the underlying cipher.</param>
     /// <param name="nonce">Number used once that must be unique for each encryption with the same key. Typically 12 bytes.</param>
     /// <param name="associatedText">Additional data that will be authenticated but not encrypted.</param>
-    /// <param name="macSize">Message Authentication Code size in bits, determining the strength of authentication. Default is 128 bits.</param>
+    /// <param name="macSize">Message Authentication Code size in bits, determining the strength of authentication. Default is 128 bits. Must be a multiple of 8 between 32 and 128 (see <see cref="GcmMacSize"/>).</param>
     /// <returns>Cipher parameters configured for GCM mode operation with associated data for additional authentication.</returns>
+    /// <exception cref="System.ArgumentException"><paramref name="macSize"/> is not a valid GCM MAC size.</exception>
     ICipherParameters CreateGcmParameters(byte[] key, byte[] nonce, byte[] associatedText, int macSize = 128);
 }

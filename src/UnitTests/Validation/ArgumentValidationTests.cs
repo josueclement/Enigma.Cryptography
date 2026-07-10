@@ -13,6 +13,7 @@ using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.StreamCiphers;
 using Enigma.Cryptography.Utils;
 using Enigma.Cryptography.X509;
+using Org.BouncyCastle.Crypto;
 using Org.BouncyCastle.Crypto.Digests;
 using Org.BouncyCastle.Crypto.Parameters;
 using Xunit;
@@ -389,5 +390,77 @@ public class ArgumentValidationTests
         ms.WriteInt(-5);
         ms.Position = 0;
         Assert.Throws<InvalidOperationException>(() => ms.ReadLengthValue());
+    }
+
+    // PHASE07 - constructor factory-delegate null checks
+    [Fact]
+    public void BlockCipher_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new BlockCipherService((Func<IBufferedCipher>)null!));
+
+    [Fact]
+    public void StreamCipher_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new StreamCipherService(null!));
+
+    [Fact]
+    public void Hash_NullDigestFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new HashService(null!));
+
+    [Fact]
+    public void PublicKey_NullCipherFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new PublicKeyService(null!, null!, null!));
+
+    [Fact]
+    public void MLDsa_NullParametersFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new MLDsaService(null!));
+
+    [Fact]
+    public void MLKem_NullParametersFactory_Throws()
+        => Assert.Throws<ArgumentNullException>(() => new MLKemService(null!));
+
+    // PHASE07 - numeric range checks
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-1)]
+    public void PublicKey_GenerateKeyPair_NonPositiveKeySize_Throws(int keySize)
+    {
+        var service = new PublicKeyServiceFactory().CreateRsaService();
+        Assert.Throws<ArgumentException>(() => service.GenerateKeyPair(keySize));
+    }
+
+    [Fact]
+    public void Argon2_ZeroIterations_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], iterations: 0));
+
+    [Fact]
+    public void Argon2_NonPositiveParallelism_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], parallelism: 0));
+
+    [Fact]
+    public void Argon2_NonPositiveMemoryPowOfTwo_Throws()
+        => Assert.Throws<ArgumentException>(() => new Argon2Service().GenerateKey(32, new byte[8], new byte[16], memoryPowOfTwo: 0));
+
+    // PHASE07 - GCM MAC size validation (library is the single source of truth)
+    [Theory]
+    [InlineData(0)]
+    [InlineData(-8)]
+    [InlineData(24)]   // below the 32-bit minimum
+    [InlineData(100)]  // not a multiple of 8
+    [InlineData(136)]  // above the 128-bit maximum
+    public void Gcm_InvalidMacSize_Throws(int macSize)
+    {
+        var factory = new BlockCipherParametersFactory();
+        Assert.Throws<ArgumentException>(() => factory.CreateGcmParameters(new byte[16], new byte[12], macSize));
+        Assert.Throws<ArgumentException>(() => factory.CreateGcmParameters(new byte[16], new byte[12], new byte[4], macSize));
+    }
+
+    [Theory]
+    [InlineData(32)]
+    [InlineData(96)]
+    [InlineData(128)]
+    public void Gcm_ValidMacSize_Succeeds(int macSize)
+    {
+        var factory = new BlockCipherParametersFactory();
+        Assert.NotNull(factory.CreateGcmParameters(new byte[16], new byte[12], macSize));
+        Assert.NotNull(factory.CreateGcmParameters(new byte[16], new byte[12], new byte[4], macSize));
     }
 }

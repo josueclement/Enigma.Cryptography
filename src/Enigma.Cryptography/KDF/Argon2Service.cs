@@ -29,6 +29,9 @@ public class Argon2Service : IArgon2Service
         if (size <= 0) throw new ArgumentException("Size must be greater than zero.", nameof(size));
         if (passwordBytes is null) throw new ArgumentNullException(nameof(passwordBytes));
         if (salt is null) throw new ArgumentNullException(nameof(salt));
+        if (iterations <= 0) throw new ArgumentException("Iterations must be greater than zero.", nameof(iterations));
+        if (parallelism <= 0) throw new ArgumentException("Parallelism must be greater than zero.", nameof(parallelism));
+        if (memoryPowOfTwo <= 0) throw new ArgumentException("Memory (power of two) must be greater than zero.", nameof(memoryPowOfTwo));
 
         var argon2Params = new Argon2Parameters.Builder(argon2Variant)
             .WithVersion(argon2Version)

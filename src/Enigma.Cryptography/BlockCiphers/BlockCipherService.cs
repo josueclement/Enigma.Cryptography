@@ -23,9 +23,10 @@ public class BlockCipherService : IBlockCipherService
     /// </summary>
     /// <param name="cipherFactory">Cipher factory</param>
     /// <param name="bufferSize">Buffer size. Default is 4096 bytes (4kB)</param>
+    /// <exception cref="ArgumentNullException"><paramref name="cipherFactory"/> is <c>null</c>.</exception>
     public BlockCipherService(Func<IBufferedCipher> cipherFactory, int bufferSize = 4096)
     {
-        _cipherFactory = cipherFactory;
+        _cipherFactory = cipherFactory ?? throw new ArgumentNullException(nameof(cipherFactory));
         _bufferSize = bufferSize;
         _arrayPool = ArrayPool<byte>.Shared;
     }

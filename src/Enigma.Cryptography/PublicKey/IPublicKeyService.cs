@@ -23,6 +23,7 @@ public interface IPublicKeyService
     /// The generated key pair should be stored securely, with the private key protected
     /// from unauthorized access.
     /// </remarks>
+    /// <exception cref="System.ArgumentException"><paramref name="keySize"/> is not greater than zero.</exception>
     AsymmetricCipherKeyPair GenerateKeyPair(int keySize);
     
     /// <summary>

@@ -126,6 +126,9 @@ public static class BlockCipherCommand
                 bool needsIv = mode != "ecb";
                 CommandValidation.RequiredWhen(needsIv, ivText, "--iv/--nonce", $"for {mode} mode");
 
+                if (mode == "gcm" && !GcmMacSize.IsValid(macSize))
+                    throw new UsageException(GcmMacSize.RangeDescription);
+
                 byte[] iv = needsIv ? InputResolver.FromEncoded(ivText!, keyEncoding) : [];
                 byte[] aad = mode == "gcm" && !string.IsNullOrEmpty(aadText)
                     ? InputResolver.FromEncoded(aadText!, keyEncoding)
