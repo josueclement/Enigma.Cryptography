@@ -24,7 +24,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE01   | Scaffolding (root command + I/O conventions)          | DONE        | (in FEATURE-003.md)      |
 | - PHASE02   | Symmetric ciphers (block + stream) commands           | DONE        | (in FEATURE-003.md)      |
 | - PHASE03   | Hashing & HMAC commands                                | DONE        | (in FEATURE-003.md)      |
-| - PHASE04   | KDF (pbkdf2 + argon2) commands                         | TODO        | (in FEATURE-003.md)      |
+| - PHASE04   | KDF (pbkdf2 + argon2) commands                         | DONE        | (in FEATURE-003.md)      |
 | - PHASE05   | Encoding & utilities commands                          | TODO        | (in FEATURE-003.md)      |
 | - PHASE06   | OTP commands                                           | TODO        | (in FEATURE-003.md)      |
 | - PHASE07   | RSA commands                                           | TODO        | (in FEATURE-003.md)      |

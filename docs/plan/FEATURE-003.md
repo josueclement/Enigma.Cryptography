@@ -98,7 +98,7 @@ from PHASE01, and calling the library factories directly.
 - `hash` and `hmac` (file/inline/stdin), hex/Base64 output.
 - **Acceptance**: known-vector spot check (e.g. `echo -n abc | enigma-crypto hash --algo sha256`); clean.
 
-### PHASE04 — KDF — Status: TODO
+### PHASE04 — KDF — Status: DONE
 - `kdf pbkdf2` and `kdf argon2`.
 - **Acceptance**: stable derived key for fixed inputs; clean.
 
