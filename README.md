@@ -41,6 +41,35 @@ dotnet add package Enigma.Cryptography
 
 ---
 
+## Desktop application (GUI)
+
+The repository also ships **`Enigma.Cryptography.Desktop`**, an [Avalonia](https://avaloniaui.net/) desktop app that
+exercises the whole library through one page per module — a hands-on way to try every algorithm without writing code. It
+uses the library directly via a project reference (dogfooding), so it always tracks the in-development API.
+
+Run it from the repository root:
+
+```shell
+dotnet run --project src/Enigma.Cryptography.Desktop
+```
+
+Pages:
+
+- **Block Cipher** / **Stream Cipher** — symmetric encryption/decryption with file-or-text I/O, progress and cancel.
+- **Hash** / **HMAC** — digests and keyed digests over text or files.
+- **KDF** — PBKDF2 and Argon2 key derivation.
+- **Data Encoding** — Base64, Hex and Base32 encode/decode.
+- **Random Bytes** — cryptographically secure random generation.
+- **Padding** — PKCS7, ISO 7816-4, ISO 10126 and X9.23 pad/unpad.
+- **Stream Tools** — build and inspect length-value / tag-length-value containers.
+- **OTP** — HOTP/TOTP generation and verification plus `otpauth://` provisioning URIs.
+- **Keys** / **RSA** — RSA key management (PEM) and encrypt/decrypt/sign/verify.
+- **Post-Quantum** — ML-DSA signatures and ML-KEM key encapsulation.
+- **X.509** — self-signed certificates, CSR create/verify, certificate issuance, chain validation, inspection, and
+  PEM/DER/PFX round-trips.
+
+---
+
 ## Block ciphers
 
 ### Supported algorithms

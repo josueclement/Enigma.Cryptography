@@ -12,6 +12,7 @@ using Enigma.Cryptography.Padding;
 using Enigma.Cryptography.PQC;
 using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.StreamCiphers;
+using Enigma.Cryptography.X509;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -61,6 +62,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<IPublicKeyServiceFactory, PublicKeyServiceFactory>();
             _ = services.AddSingleton<IMLDsaServiceFactory, MLDsaServiceFactory>();
             _ = services.AddSingleton<IMLKemServiceFactory, MLKemServiceFactory>();
+            _ = services.AddSingleton<IX509CertificateServiceFactory, X509CertificateServiceFactory>();
 
             // In-memory RSA key material shared between the Keys and RSA pages (see RsaKeyStore).
             _ = services.AddSingleton<RsaKeyStore>();
@@ -87,6 +89,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddTransient<KeysPageView>();
             _ = services.AddTransient<RsaPageView>();
             _ = services.AddTransient<PqcPageView>();
+            _ = services.AddTransient<X509PageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
@@ -103,6 +106,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<KeysPageViewModel>();
             _ = services.AddSingleton<RsaPageViewModel>();
             _ = services.AddSingleton<PqcPageViewModel>();
+            _ = services.AddSingleton<X509PageViewModel>();
         }
     }
 }

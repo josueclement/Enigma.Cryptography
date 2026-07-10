@@ -1,6 +1,6 @@
 # FEATURE-002 — Avalonia desktop app (all library functionality)
 
-**Status: IN PROGRESS** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
+**Status: DONE** · Multi-phase (9) · Build first (before FEATURE-003) · New end-user app, no library changes
 
 ## Context
 
@@ -155,7 +155,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   `MLKemServiceFactory`.
 - **Acceptance**: sign→verify and encapsulate→decapsulate round-trips per level (manual); build clean.
 
-### PHASE09 — X.509 — Status: TODO
+### PHASE09 — X.509 — Status: DONE
 - **X.509** page: generate self-signed certificate; create & verify CSR; issue certificate from CSR;
   validate chain; inspect certificate (`CertificateInfo`); load/save PEM & DER; import/export PFX. Uses
   `X509CertificateServiceFactory` + `X509Utils`. Subject/issuer DN, validity dates, key-usage flags, CA

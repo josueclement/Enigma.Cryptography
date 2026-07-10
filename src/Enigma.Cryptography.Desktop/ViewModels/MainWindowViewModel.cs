@@ -159,6 +159,14 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(PqcPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "X.509",
+            IconData = IconService.CreateGeometry(Icon.certificate, IconType.regular),
+            PageType = typeof(X509PageView),
+            PageViewModelType = typeof(X509PageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();
