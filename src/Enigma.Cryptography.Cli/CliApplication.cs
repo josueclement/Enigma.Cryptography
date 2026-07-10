@@ -8,8 +8,9 @@ namespace Enigma.Cryptography.Cli;
 /// subcommand group; the scaffolding phase wired the root command plus a <c>rand</c> smoke
 /// command, the symmetric-cipher phase adds the <c>block</c> and <c>stream</c> groups, the
 /// hashing phase adds the <c>hash</c> and <c>hmac</c> commands, the KDF phase adds the
-/// <c>kdf</c> group, and the encoding &amp; utilities phase adds the <c>encode</c>/<c>decode</c>,
-/// <c>pad</c>/<c>unpad</c>, and <c>container</c> commands. Later phases add the remaining groups,
+/// <c>kdf</c> group, the encoding &amp; utilities phase adds the <c>encode</c>/<c>decode</c>,
+/// <c>pad</c>/<c>unpad</c>, and <c>container</c> commands, and the OTP phase adds the
+/// <c>hotp</c>, <c>totp</c>, and <c>otp</c> groups. Later phases add the remaining groups,
 /// reusing the shared I/O and validation helpers established here.
 /// </summary>
 public static class CliApplication
@@ -35,6 +36,9 @@ public static class CliApplication
         root.Subcommands.Add(PadCommand.CreateUnpad());
         root.Subcommands.Add(ContainerCommand.Create());
         root.Subcommands.Add(RandCommand.Create());
+        root.Subcommands.Add(HotpCommand.Create());
+        root.Subcommands.Add(TotpCommand.Create());
+        root.Subcommands.Add(OtpCommand.Create());
         return root;
     }
 }

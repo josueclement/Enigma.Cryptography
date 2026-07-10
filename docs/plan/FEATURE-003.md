@@ -106,7 +106,7 @@ from PHASE01, and calling the library factories directly.
 - `encode`/`decode` (base64/hex/base32), `rand`, `pad`/`unpad`, `container build|inspect`.
 - **Acceptance**: `echo -n hi | enigma-crypto encode base64` and decode round-trip; pad↔unpad; clean.
 
-### PHASE06 — OTP — Status: TODO
+### PHASE06 — OTP — Status: DONE
 - `hotp`, `totp` (generate/verify/remaining), `otp secret|uri|parse`.
 - **Acceptance**: RFC spot-check; URI build↔parse round-trip; clean.
 
