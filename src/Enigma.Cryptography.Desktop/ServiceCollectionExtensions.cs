@@ -3,6 +3,8 @@ using Enigma.Cryptography.BlockCiphers;
 using Enigma.Cryptography.Desktop.Models;
 using Enigma.Cryptography.Desktop.ViewModels;
 using Enigma.Cryptography.Desktop.Views;
+using Enigma.Cryptography.Hash;
+using Enigma.Cryptography.Hmac;
 using Enigma.Cryptography.StreamCiphers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -43,6 +45,8 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<IBlockCipherParametersFactory, BlockCipherParametersFactory>();
             _ = services.AddSingleton<IBlockCipherServiceFactory, BlockCipherServiceFactory>();
             _ = services.AddSingleton<IStreamCipherServiceFactory, StreamCipherServiceFactory>();
+            _ = services.AddSingleton<IHashServiceFactory, HashServiceFactory>();
+            _ = services.AddSingleton<IHmacServiceFactory, HmacServiceFactory>();
         }
 
         /// <summary>
@@ -55,11 +59,15 @@ public static class ServiceCollectionExtensions
             _ = services.AddTransient<HomePageView>();
             _ = services.AddTransient<BlockCipherPageView>();
             _ = services.AddTransient<StreamCipherPageView>();
+            _ = services.AddTransient<HashPageView>();
+            _ = services.AddTransient<HmacPageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
             _ = services.AddSingleton<BlockCipherPageViewModel>();
             _ = services.AddSingleton<StreamCipherPageViewModel>();
+            _ = services.AddSingleton<HashPageViewModel>();
+            _ = services.AddSingleton<HmacPageViewModel>();
         }
     }
 }

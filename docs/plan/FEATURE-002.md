@@ -116,7 +116,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
 - **Acceptance**: encrypt→decrypt round-trip works per algorithm/mode (manual); GCM tamper → friendly
   error; cancel works; build clean.
 
-### PHASE03 — Hashing & HMAC — Status: TODO
+### PHASE03 — Hashing & HMAC — Status: DONE
 - **Hash** page: MD5/SHA-1/SHA-256/SHA-512/SHA-3 (bit length 224/256/384/512); file-or-text; hex/Base64
   digest output; progress + cancel.
 - **HMAC** page: SHA1/256/512; key input; file-or-text; hex/Base64 output; progress + cancel.

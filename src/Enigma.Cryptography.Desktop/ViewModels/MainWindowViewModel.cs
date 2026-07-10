@@ -71,6 +71,22 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(StreamCipherPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Hash",
+            IconData = IconService.CreateGeometry(Icon.hash, IconType.regular),
+            PageType = typeof(HashPageView),
+            PageViewModelType = typeof(HashPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "HMAC",
+            IconData = IconService.CreateGeometry(Icon.fingerprint, IconType.regular),
+            PageType = typeof(HmacPageView),
+            PageViewModelType = typeof(HmacPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();

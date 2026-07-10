@@ -1,0 +1,96 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:helpers="using:Enigma.Cryptography.Desktop.Helpers"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="800"
+             x:Class="Enigma.Cryptography.Desktop.Views.HashPageView"
+             x:DataType="vm:HashPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="Hash" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Compute a cryptographic digest (MD5 / SHA-1 / SHA-256 / SHA-512 / SHA-3) of text or a file."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Algorithm -->
+      <carbon:SettingsCardExpander Header="Algorithm"
+                                  Description="The hash algorithm to use"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Algorithm" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding AlgorithmOptions}"
+                    SelectedIndex="{Binding SelectedAlgorithmIndex}"
+                    HorizontalAlignment="Stretch" />
+
+          <!-- SHA-3 bit length -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowSha3BitLength}">
+            <TextBlock Text="Output size (bits)" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding Sha3BitLengthOptions}"
+                      SelectedIndex="{Binding SelectedSha3BitLengthIndex}"
+                      HorizontalAlignment="Stretch" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Input / output -->
+      <carbon:SettingsCardExpander Header="Input / Output"
+                                  Description="Work on text or on a file"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Source" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding IoModeOptions}"
+                    SelectedIndex="{Binding SelectedIoModeIndex}"
+                    HorizontalAlignment="Stretch" />
+
+          <!-- Text mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowTextIo}">
+            <TextBlock Text="Input encoding" FontWeight="SemiBold" />
+            <ComboBox ItemsSource="{Binding EncodingOptions}"
+                      SelectedIndex="{Binding SelectedInputEncodingIndex}"
+                      HorizontalAlignment="Stretch" />
+            <editors:MultiLineTextEditor Title="Input"
+                                        Text="{Binding InputText}"
+                                        PlaceholderText="Enter the text to hash"
+                                        MinHeight="90"
+                                        HasValidationError="{Binding InputHasError}"
+                                        ValidationErrorMessage="Enter some input" />
+          </StackPanel>
+
+          <!-- File mode -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowFileIo}">
+            <editors:TextEditor Title="Input File"
+                                Text="{Binding InputFilePath}"
+                                PlaceholderText="Select the file to hash..."
+                                helpers:FileDropHelper.IsEnabled="True"
+                                HasValidationError="{Binding InputHasError}"
+                                ValidationErrorMessage="Select an existing file">
+              <editors:TextEditor.ActionContent>
+                <Button Content="Browse..." Command="{Binding BrowseInputCommand}"
+                        Classes="borderless" Padding="4,2" />
+              </editors:TextEditor.ActionContent>
+            </editors:TextEditor>
+          </StackPanel>
+
+          <!-- Digest output -->
+          <TextBlock Text="Digest encoding" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding DigestEncodingOptions}"
+                    SelectedIndex="{Binding SelectedOutputEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:MultiLineTextEditor Title="Digest"
+                                      Text="{Binding OutputText}"
+                                      IsReadOnly="True"
+                                      MinHeight="90" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Actions -->
+      <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+        <Button Content="Compute" Command="{Binding ComputeCommand}" Classes="accent" />
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
