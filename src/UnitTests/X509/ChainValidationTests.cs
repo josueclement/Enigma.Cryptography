@@ -1,4 +1,5 @@
 using System;
+using Enigma.Cryptography;
 using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.X509;
 using Org.BouncyCastle.Asn1.X509;
@@ -207,7 +208,7 @@ public class ChainValidationTests
             crlGen.AddCrlEntry(serial, DateTime.UtcNow.AddDays(-1), CrlReason.KeyCompromise);
 
         var signatureFactory = new Org.BouncyCastle.Crypto.Operators.Asn1SignatureFactory(
-            "SHA256WithRSA", issuerKeyPair.Private);
+            SignatureAlgorithms.Sha256WithRsa, issuerKeyPair.Private);
         return crlGen.Generate(signatureFactory);
     }
 }

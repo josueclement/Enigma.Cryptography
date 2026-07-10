@@ -21,7 +21,7 @@ namespace Enigma.Cryptography.PublicKey;
 public class PublicKeyServiceFactory : IPublicKeyServiceFactory
 {
     /// <inheritdoc />
-    public IPublicKeyService CreateRsaService(string signerAlgorithm = "SHA256withRSA")
+    public IPublicKeyService CreateRsaService(string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa)
         => new PublicKeyService(
             cipherFactory: () => new Pkcs1Encoding(new RsaEngine()),
             keyPairGeneratorFactory: () => new RsaKeyPairGenerator(),
@@ -30,7 +30,7 @@ public class PublicKeyServiceFactory : IPublicKeyServiceFactory
     /// <inheritdoc />
     public IPublicKeyService CreateRsaOaepService(
         RsaOaepHash oaepHash = RsaOaepHash.Sha256,
-        string signerAlgorithm = "SHA256withRSA")
+        string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa)
         => new PublicKeyService(
             cipherFactory: () => new OaepEncoding(new RsaEngine(), CreateDigest(oaepHash)),
             keyPairGeneratorFactory: () => new RsaKeyPairGenerator(),

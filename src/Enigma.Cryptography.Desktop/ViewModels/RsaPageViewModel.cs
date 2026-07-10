@@ -64,7 +64,10 @@ public class RsaPageViewModel : PageViewModelBase
     // --- Sign / verify ---
 
     public string[] SignerAlgorithmOptions { get; } =
-        ["SHA1withRSA", "SHA256withRSA", "SHA384withRSA", "SHA512withRSA"];
+    [
+        SignatureAlgorithms.Sha1WithRsa, SignatureAlgorithms.Sha256WithRsa,
+        SignatureAlgorithms.Sha384WithRsa, SignatureAlgorithms.Sha512WithRsa
+    ];
 
     /// <summary>Signature algorithm used by Sign / Verify. Defaults to SHA256withRSA.</summary>
     public int SelectedSignerAlgorithmIndex { get; set => SetProperty(ref field, value); } = 1;
@@ -236,9 +239,9 @@ public class RsaPageViewModel : PageViewModelBase
 
     private string SignerAlgorithm => SelectedSignerAlgorithmIndex switch
     {
-        0 => "SHA1withRSA",
-        2 => "SHA384withRSA",
-        3 => "SHA512withRSA",
-        _ => "SHA256withRSA"
+        0 => SignatureAlgorithms.Sha1WithRsa,
+        2 => SignatureAlgorithms.Sha384WithRsa,
+        3 => SignatureAlgorithms.Sha512WithRsa,
+        _ => SignatureAlgorithms.Sha256WithRsa
     };
 }

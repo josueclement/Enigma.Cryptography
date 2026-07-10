@@ -10,9 +10,9 @@ public interface IPublicKeyServiceFactory
     /// Creates an RSA-based implementation of the public-key service.
     /// </summary>
     /// <param name="signerAlgorithm">
-    /// The algorithm used for digital signatures. 
-    /// Default is "SHA256withRSA" which uses SHA-256 for hashing combined with RSA for encryption.
-    /// Other possible values might include "SHA1withRSA", "SHA384withRSA", or "SHA512withRSA".
+    /// The algorithm used for digital signatures.
+    /// Default is <see cref="SignatureAlgorithms.Sha256WithRsa"/>, which uses SHA-256 for hashing
+    /// combined with RSA. Other supported values are on <see cref="SignatureAlgorithms"/>.
     /// </param>
     /// <returns>
     /// An initialized instance of <see cref="IPublicKeyService"/> configured to use RSA algorithm
@@ -22,7 +22,7 @@ public interface IPublicKeyServiceFactory
     /// Encryption uses PKCS#1 v1.5 padding. For new applications prefer
     /// <see cref="CreateRsaOaepService"/>, which uses the padding-oracle-resistant OAEP scheme.
     /// </remarks>
-    public IPublicKeyService CreateRsaService(string signerAlgorithm = "SHA256withRSA");
+    public IPublicKeyService CreateRsaService(string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 
     /// <summary>
     /// Creates an RSA-based implementation of the public-key service that uses OAEP
@@ -34,7 +34,8 @@ public interface IPublicKeyServiceFactory
     /// </param>
     /// <param name="signerAlgorithm">
     /// The algorithm used for digital signatures produced by this service.
-    /// Default is "SHA256withRSA". Other possible values include "SHA1withRSA", "SHA384withRSA", or "SHA512withRSA".
+    /// Default is <see cref="SignatureAlgorithms.Sha256WithRsa"/>. Other supported values are on
+    /// <see cref="SignatureAlgorithms"/>.
     /// </param>
     /// <returns>
     /// An initialized instance of <see cref="IPublicKeyService"/> configured to use RSA with OAEP
@@ -47,5 +48,5 @@ public interface IPublicKeyServiceFactory
     /// </remarks>
     public IPublicKeyService CreateRsaOaepService(
         RsaOaepHash oaepHash = RsaOaepHash.Sha256,
-        string signerAlgorithm = "SHA256withRSA");
+        string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 }

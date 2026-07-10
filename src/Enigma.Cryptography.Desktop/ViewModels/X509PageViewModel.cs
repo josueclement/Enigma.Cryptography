@@ -117,9 +117,12 @@ public class X509PageViewModel : PageViewModelBase
     public int SelectedKeySizeIndex { get; set => SetProperty(ref field, value); }
 
     public string[] SignatureAlgorithmOptions { get; } =
-        ["SHA256WithRSA", "SHA1WithRSA", "SHA384WithRSA", "SHA512WithRSA"];
+    [
+        SignatureAlgorithms.Sha256WithRsa, SignatureAlgorithms.Sha1WithRsa,
+        SignatureAlgorithms.Sha384WithRsa, SignatureAlgorithms.Sha512WithRsa
+    ];
 
-    /// <summary>Signature algorithm used to sign certificates and CSRs. Defaults to SHA256WithRSA.</summary>
+    /// <summary>Signature algorithm used to sign certificates and CSRs. Defaults to SHA256withRSA.</summary>
     public int SelectedSignatureAlgorithmIndex { get; set => SetProperty(ref field, value); }
 
     // Key-usage flags for the self-signed certificate. Defaults describe a CA that can issue and validate.
@@ -622,10 +625,10 @@ public class X509PageViewModel : PageViewModelBase
 
     private string SignatureAlgorithm => SelectedSignatureAlgorithmIndex switch
     {
-        1 => "SHA1WithRSA",
-        2 => "SHA384WithRSA",
-        3 => "SHA512WithRSA",
-        _ => "SHA256WithRSA"
+        1 => SignatureAlgorithms.Sha1WithRsa,
+        2 => SignatureAlgorithms.Sha384WithRsa,
+        3 => SignatureAlgorithms.Sha512WithRsa,
+        _ => SignatureAlgorithms.Sha256WithRsa
     };
 
     private X509Name ParseSubject()

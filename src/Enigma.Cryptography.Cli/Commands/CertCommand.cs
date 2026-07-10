@@ -504,10 +504,10 @@ public static class CertCommand
 
     private static string SignerAlgorithmFor(string token) => token switch
     {
-        "sha1" => "SHA1WithRSA",
-        "sha256" => "SHA256WithRSA",
-        "sha384" => "SHA384WithRSA",
-        "sha512" => "SHA512WithRSA",
+        "sha1" => SignatureAlgorithms.Sha1WithRsa,
+        "sha256" => SignatureAlgorithms.Sha256WithRsa,
+        "sha384" => SignatureAlgorithms.Sha384WithRsa,
+        "sha512" => SignatureAlgorithms.Sha512WithRsa,
         _ => throw new UsageException($"Unknown signature algorithm '{token}'.")
     };
 

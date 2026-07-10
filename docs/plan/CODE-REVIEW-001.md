@@ -124,7 +124,12 @@ Narrow the two `catch {}` blocks to the specific expected exception types so gen
 
 ## PHASE06 — [Medium] Signature-algorithm magic-string inconsistency `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — introduced `Enigma.Cryptography.SignatureAlgorithms` (public constants
+`Sha1WithRsa`/`Sha256WithRsa`/`Sha384WithRsa`/`Sha512WithRsa`), canonical lower-case-`with` casing
+(JCA/BouncyCastle standard names). All signer-algorithm magic strings across the library, CLI, Desktop,
+and the two X.509 tests now reference these constants; the X.509 side's former `WithRSA` casing is
+normalized (functionally identical — BouncyCastle resolves case-insensitively). See
+`docs/done/CODE-REVIEW-001-PHASE06.md`.
 
 **Finding.** The signer-algorithm string is cased two ways across the solution:
 - `"SHA256withRSA"` — `PublicKey/PublicKeyServiceFactory.cs:21`, `Cli/.../RsaCommand.cs:~278`,

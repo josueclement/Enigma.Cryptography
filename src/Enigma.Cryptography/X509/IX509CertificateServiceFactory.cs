@@ -10,8 +10,9 @@ public interface IX509CertificateServiceFactory
     /// </summary>
     /// <param name="signatureAlgorithm">
     /// The signature algorithm for certificate and CSR generation.
-    /// Default is "SHA256WithRSA".
+    /// Default is <see cref="SignatureAlgorithms.Sha256WithRsa"/>. Other supported values are on
+    /// <see cref="SignatureAlgorithms"/>.
     /// </param>
     /// <returns>An <see cref="IX509CertificateService"/> instance.</returns>
-    IX509CertificateService CreateService(string signatureAlgorithm = "SHA256WithRSA");
+    IX509CertificateService CreateService(string signatureAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 }

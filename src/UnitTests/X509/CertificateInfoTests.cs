@@ -1,4 +1,5 @@
 using System;
+using Enigma.Cryptography;
 using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.Utils;
 using Enigma.Cryptography.X509;
@@ -205,7 +206,7 @@ public class CertificateInfoTests
                     isExplicit: false,
                     GeneralName.DnsName,
                     new Org.BouncyCastle.Asn1.DerSequence(new Org.BouncyCastle.Asn1.DerInteger(1)))));
-        var sigFactory = new Org.BouncyCastle.Crypto.Operators.Asn1SignatureFactory("SHA256WithRSA", keyPair.Private);
+        var sigFactory = new Org.BouncyCastle.Crypto.Operators.Asn1SignatureFactory(SignatureAlgorithms.Sha256WithRsa, keyPair.Private);
 
         // Round-trip through DER to confirm the certificate itself loads without error.
         var cert = X509Utils.LoadCertificate(gen.Generate(sigFactory).GetEncoded());

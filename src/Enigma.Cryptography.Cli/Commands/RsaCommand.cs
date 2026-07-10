@@ -275,10 +275,10 @@ public static class RsaCommand
 
     private static string SignerAlgorithmFor(string token) => token switch
     {
-        "sha1" => "SHA1withRSA",
-        "sha256" => "SHA256withRSA",
-        "sha384" => "SHA384withRSA",
-        "sha512" => "SHA512withRSA",
+        "sha1" => SignatureAlgorithms.Sha1WithRsa,
+        "sha256" => SignatureAlgorithms.Sha256WithRsa,
+        "sha384" => SignatureAlgorithms.Sha384WithRsa,
+        "sha512" => SignatureAlgorithms.Sha512WithRsa,
         _ => throw new UsageException($"Unknown signature algorithm '{token}'.")
     };
 

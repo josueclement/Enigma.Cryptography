@@ -6,6 +6,6 @@ namespace Enigma.Cryptography.X509;
 public class X509CertificateServiceFactory : IX509CertificateServiceFactory
 {
     /// <inheritdoc />
-    public IX509CertificateService CreateService(string signatureAlgorithm = "SHA256WithRSA")
+    public IX509CertificateService CreateService(string signatureAlgorithm = SignatureAlgorithms.Sha256WithRsa)
         => new X509CertificateService(signatureAlgorithm);
 }
