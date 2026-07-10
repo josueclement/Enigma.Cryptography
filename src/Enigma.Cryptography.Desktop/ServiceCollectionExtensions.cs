@@ -6,6 +6,7 @@ using Enigma.Cryptography.Desktop.Views;
 using Enigma.Cryptography.Hash;
 using Enigma.Cryptography.Hmac;
 using Enigma.Cryptography.KDF;
+using Enigma.Cryptography.Padding;
 using Enigma.Cryptography.StreamCiphers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -50,6 +51,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<IHmacServiceFactory, HmacServiceFactory>();
             _ = services.AddSingleton<IPbkdf2ServiceFactory, Pbkdf2ServiceFactory>();
             _ = services.AddSingleton<IArgon2ServiceFactory, Argon2ServiceFactory>();
+            _ = services.AddSingleton<IPaddingServiceFactory, PaddingServiceFactory>();
         }
 
         /// <summary>
@@ -65,6 +67,10 @@ public static class ServiceCollectionExtensions
             _ = services.AddTransient<HashPageView>();
             _ = services.AddTransient<HmacPageView>();
             _ = services.AddTransient<KdfPageView>();
+            _ = services.AddTransient<DataEncodingPageView>();
+            _ = services.AddTransient<RandomBytesPageView>();
+            _ = services.AddTransient<PaddingPageView>();
+            _ = services.AddTransient<StreamToolsPageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
@@ -73,6 +79,10 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<HashPageViewModel>();
             _ = services.AddSingleton<HmacPageViewModel>();
             _ = services.AddSingleton<KdfPageViewModel>();
+            _ = services.AddSingleton<DataEncodingPageViewModel>();
+            _ = services.AddSingleton<RandomBytesPageViewModel>();
+            _ = services.AddSingleton<PaddingPageViewModel>();
+            _ = services.AddSingleton<StreamToolsPageViewModel>();
         }
     }
 }

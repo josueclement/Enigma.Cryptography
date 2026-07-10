@@ -95,6 +95,38 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(KdfPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Data Encoding",
+            IconData = IconService.CreateGeometry(Icon.brackets_curly, IconType.regular),
+            PageType = typeof(DataEncodingPageView),
+            PageViewModelType = typeof(DataEncodingPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Random Bytes",
+            IconData = IconService.CreateGeometry(Icon.dice_five, IconType.regular),
+            PageType = typeof(RandomBytesPageView),
+            PageViewModelType = typeof(RandomBytesPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Padding",
+            IconData = IconService.CreateGeometry(Icon.arrows_out_line_horizontal, IconType.regular),
+            PageType = typeof(PaddingPageView),
+            PageViewModelType = typeof(PaddingPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Stream Tools",
+            IconData = IconService.CreateGeometry(Icon.stack, IconType.regular),
+            PageType = typeof(StreamToolsPageView),
+            PageViewModelType = typeof(StreamToolsPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();

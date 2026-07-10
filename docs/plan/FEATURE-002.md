@@ -128,7 +128,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   hex/Base64; salt can be generated via the Random helper.
 - **Acceptance**: derivation produces stable output for fixed inputs (manual); build clean.
 
-### PHASE05 — Encoding & utilities — Status: TODO
+### PHASE05 — Encoding & utilities — Status: DONE
 - **Data Encoding** page: Base64 / Hex / Base32 encode & decode (text-or-file).
 - **Random Bytes** page: size → hex/Base64/file (`RandomUtils.GenerateRandomBytes`).
 - **Padding** page: None/PKCS7/ISO7816-4/ISO10126/X9.23, block size, pad/unpad (hex I/O).
