@@ -11,7 +11,12 @@ public static class EncodingExtensions
     private static readonly Base64Service Base64Service = new();
     private static readonly HexService HexService = new();
     private static readonly Base32Service Base32Service = new();
-    private static readonly Encoding DefaultEncoding = Encoding.Default;
+
+    // UTF-8, not Encoding.Default: Encoding.Default resolves to UTF-8 on modern .NET but to the
+    // system ANSI code page on netstandard2.0/.NET Framework, so the same call would otherwise
+    // produce different bytes/strings depending on the consuming runtime — a correctness trap in a
+    // crypto library. UTF-8 is stable across every target framework.
+    private static readonly Encoding DefaultEncoding = Encoding.UTF8;
 
     /// <summary>
     /// Bytes extensions (byte[])
@@ -43,7 +48,7 @@ public static class EncodingExtensions
         /// <summary>
         /// Decodes all the bytes in the specified byte array into a string
         /// </summary>
-        /// <param name="encoding">Encoding. If null, Encoding.Default will be used</param>
+        /// <param name="encoding">Encoding. If null, UTF-8 is used (consistent across target frameworks)</param>
         /// <returns>String</returns>
         // ReSharper disable once MemberCanBePrivate.Global
         public string GetString(Encoding? encoding = null)
@@ -94,7 +99,7 @@ public static class EncodingExtensions
         /// <summary>
         /// Encodes all the characters in the specified string into a sequence of bytes
         /// </summary>
-        /// <param name="encoding">Encoding. If null, Encoding.Default will be used</param>
+        /// <param name="encoding">Encoding. If null, UTF-8 is used (consistent across target frameworks)</param>
         /// <returns>Bytes</returns>
         // ReSharper disable once MemberCanBePrivate.Global
         public byte[] GetBytes(Encoding? encoding = null)

@@ -29,6 +29,19 @@ This version also ships two companion apps that reference the library directly (
 
 The apps are `IsPackable=false`; only the core library is published to NuGet.
 
+## Behavioral Changes
+
+- **`EncodingExtensions` default encoding is now UTF-8 (CODE-REVIEW-001).** The no-argument
+  `byte[].GetString()` and `string.GetBytes()` overloads previously fell back to
+  `Encoding.Default`, which resolves to **UTF-8 on .NET (net8.0)** but to the **system ANSI code
+  page on netstandard2.0/.NET Framework**. The same call therefore produced different
+  bytes/strings depending on the consuming runtime — a correctness trap in a crypto library. Both
+  overloads now default to `Encoding.UTF8` on every target framework, matching the existing
+  `GetUtf8Bytes()` / `GetUtf8String()` helpers. **Potentially breaking** for existing
+  netstandard2.0/.NET Framework consumers that relied on the ANSI fallback: pass an explicit
+  `Encoding` argument to preserve the old behavior. Dedicated `EncodingExtensions` unit tests were
+  added.
+
 ## Version
 
 - Bumped from `4.3.0` to `4.4.0`.

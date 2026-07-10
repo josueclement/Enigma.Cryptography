@@ -33,7 +33,7 @@ records in `docs/done/<ID>.md`.
 | FEATURE-004 | Repository text/line-ending config (.gitattributes + .editorconfig) | DONE | docs/plan/FEATURE-004.md |
 | CODE-REVIEW-001 | Full-solution code review (library + CLI + Desktop + tests/build/docs) | IN PROGRESS | docs/plan/CODE-REVIEW-001.md |
 | - PHASE01   | [High] Desktop off-UI-thread bound-state mutation      | DONE | (in CODE-REVIEW-001.md) |
-| - PHASE02   | [High] Encoding.Default diverges across TFMs           | TODO | (in CODE-REVIEW-001.md) |
+| - PHASE02   | [High] Encoding.Default diverges across TFMs           | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE03   | [High] RSA PKCS#1 v1.5 only (no OAEP)                   | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE04   | [Medium] PBKDF2 hardwired to HMAC-SHA1                  | TODO | (in CODE-REVIEW-001.md) |
 | - PHASE05   | [Medium] X.509 revocation off + swallowed exceptions   | TODO | (in CODE-REVIEW-001.md) |

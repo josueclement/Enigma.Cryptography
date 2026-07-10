@@ -54,7 +54,7 @@ the same pattern consistently across all three ViewModels.
 
 ## PHASE02 — [High] `Encoding.Default` diverges across target frameworks `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE
 
 **Finding.** `src/Enigma.Cryptography/Extensions/EncodingExtensions.cs:14` sets
 `DefaultEncoding = Encoding.Default`, and `GetString()` (:49) / `GetBytes()` (:100) fall back to it when
