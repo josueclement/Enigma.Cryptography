@@ -1,6 +1,6 @@
 # FEATURE-003 — CLI app `enigma-crypto` (all library functionality)
 
-**Status: TODO** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
+**Status: IN PROGRESS** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
 
 ## Context
 
@@ -79,7 +79,7 @@ is Desktop first, so the CLI can mirror the per-module option/validation decisio
 Each module phase adds its subcommand(s) to the root command, reusing the shared I/O + validation helpers
 from PHASE01, and calling the library factories directly.
 
-### PHASE01 — Scaffolding & I/O conventions — Status: TODO
+### PHASE01 — Scaffolding & I/O conventions — Status: DONE
 - **New project** `src/Enigma.Cryptography.Cli/…csproj` (conventions above, `System.CommandLine` 2.0.9,
   `ProjectReference` → library); add to `Enigma.Cryptography.slnx`.
 - `Program.cs` (build root command, parse, invoke), `CliApplication.cs` (`BuildRootCommand()`), `ExitCodes`.

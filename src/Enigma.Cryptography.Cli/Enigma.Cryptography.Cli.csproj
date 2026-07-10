@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>enigma-crypto</AssemblyName>
+    <RootNamespace>Enigma.Cryptography.Cli</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <LangVersion>14</LangVersion>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <!-- Mirror the library's product version so the CLI reports a coherent number. -->
+    <Version>4.4.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Authors>Josué Clément</Authors>
+    <Copyright>Copyright © 2026 Josué Clément</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.CommandLine" Version="2.0.9" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Compose the in-development core library directly (no shared layer — see FEATURE-003 plan);
+         BouncyCastle types flow transitively for the shared error → exit-code mapping. -->
+    <ProjectReference Include="..\Enigma.Cryptography\Enigma.Cryptography.csproj" />
+  </ItemGroup>
+
+</Project>
