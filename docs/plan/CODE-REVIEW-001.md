@@ -103,7 +103,11 @@ forward. Keeping SHA-1 as the current default is additive; changing the default 
 
 ## PHASE05 — [Medium] X.509 validation: revocation off + over-broad exception swallowing `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — `ValidateChain` gained an optional `IEnumerable<X509Crl>? crls = null` (supplied → revocation
+on + CRLs checked; null/empty → unchanged), the no-revocation-by-default limitation is documented, and the
+two bare `catch {}` in `X509Utils` were narrowed (`IsCurrentlyValid` → `CertificateExpired/NotYetValidException`;
+`ExtractSubjectAlternativeNames` → `IOException`/`ArgumentException`/`InvalidOperationException`). See
+`docs/done/CODE-REVIEW-001-PHASE05.md`.
 
 **Finding.**
 - `src/Enigma.Cryptography/X509/X509CertificateService.cs:151` — `IsRevocationEnabled = false`: chain

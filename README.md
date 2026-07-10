@@ -444,7 +444,9 @@ var leafCert = certService.IssueCertificate(
     keyUsage: KeyUsage.DigitalSignature | KeyUsage.KeyEncipherment,
     basicConstraintsCa: false);
 
-// Validate the chain
+// Validate the chain (signature, trust anchor, path, and validity period).
+// Revocation is NOT checked by default; pass CRLs to enable it:
+//   certService.ValidateChain(leafCert, new[] { caCert }, crls);
 var isValid = certService.ValidateChain(leafCert, new[] { caCert });
 ```
 
