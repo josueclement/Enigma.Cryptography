@@ -93,7 +93,7 @@ as their own reusable modules that slot into existing conventions, then compose 
   padding), invalid-char throws.
 - **Acceptance**: RFC 4648 vectors pass both directions; build clean; existing tests unaffected.
 
-### PHASE02 — HMAC module — Status: TODO
+### PHASE02 — HMAC module — Status: DONE
 - **New** `Hmac/IHmacService.cs`, `Hmac/HmacService.cs` (mirror `HashService`: ctor takes a digest
   factory + caller-owned key + buffer size; sync `ComputeHmac` and async streaming `ComputeHmacAsync`),
   `Hmac/IHmacServiceFactory.cs`, `Hmac/HmacServiceFactory.cs`
