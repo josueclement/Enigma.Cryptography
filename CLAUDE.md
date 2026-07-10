@@ -23,7 +23,7 @@ dotnet pack
 
 ## Architecture
 
-**Enigma.Cryptography** is a .NET cryptography library wrapping [BouncyCastle](https://www.bouncycastle.org/) with clean abstractions. It targets `netstandard2.0` and `net8.0`; tests run on `net10.0`.
+**Enigma.Cryptography** is a .NET cryptography library wrapping [BouncyCastle](https://www.bouncycastle.org/) with clean abstractions. It targets `netstandard2.0`, `net8.0`, and `net10.0`; tests run on `net10.0`.
 
 ### Consistent Pattern: Service + Factory
 
@@ -59,7 +59,7 @@ For block ciphers there are additional internal factories:
 | `PublicKey` | RSA encryption (PKCS#1 v1.5 + OAEP) and signing |
 | `PQC` | ML-DSA (CRYSTALS-Dilithium), ML-KEM (CRYSTALS-Kyber) |
 | `X509` | Self-signed certificate generation, CSR (PKCS#10), certificate issuance, chain validation |
-| `Padding` | PKCS7, ISO 7816-4, X9.23 |
+| `Padding` | PKCS7, ISO 7816-4, ISO 10126, X9.23 |
 | `DataEncoding` | Base64, Hex, Base32 (RFC 4648) |
 | `Extensions` | `StreamExtensions` (read/write typed values), `EncodingExtensions` (UTF-8 helpers) |
 | `Utils` | `PemUtils` (load/save PEM keys), `X509Utils` (load/save/inspect X.509 certificates — PEM, DER, PFX), `RandomUtils` (secure random bytes) |

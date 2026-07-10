@@ -1,6 +1,6 @@
 # FEATURE-005 — v5.0.0 release preparation (versioning, release notes, README docs)
 
-**Status:** TODO · Single-phase · Build **directly on `develop`, no branch** (explicit user
+**Status:** DONE · Single-phase · Build **directly on `develop`, no branch** (explicit user
 instruction — overrides the house `feature/…` branch convention)
 
 ## Objective

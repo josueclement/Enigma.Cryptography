@@ -9,7 +9,7 @@ A comprehensive .NET cryptography library built on top of [BouncyCastle.Cryptogr
 - [Bouncy Castle GitHub repository](https://github.com/bcgit/bc-csharp)
 - [Bouncy Castle Official website](https://www.bouncycastle.org/download/bouncy-castle-c/)
 
-> **What's new in 4.4** — HMAC (SHA-1/256/512), one-time passwords (HOTP / TOTP with `otpauth://` provisioning), and RFC 4648 Base32 encoding. Purely additive — no breaking changes from 4.3. See the [release notes](RELEASENOTES.md).
+> **What's new in 5.0** — RSA-OAEP encryption, selectable PBKDF2 PRF, X.509 CRL revocation checking, and `net10.0` added to the target frameworks. **This is a major release with breaking changes** (Argon2 enum parameters, factory-method renames, UTF-8 default in `EncodingExtensions`, and more). See the [release notes](RELEASENOTES.md) for the full migration guide.
 
 ## Features
 
@@ -22,7 +22,7 @@ A comprehensive .NET cryptography library built on top of [BouncyCastle.Cryptogr
 - **HMAC** — HMAC-SHA1, HMAC-SHA256, HMAC-SHA512 (byte-array and streaming)
 - **One-Time Passwords** — HOTP (RFC 4226), TOTP (RFC 6238), and `otpauth://` provisioning URIs
 - **Key Derivation** — PBKDF2 and Argon2
-- **Padding** — PKCS7, ISO 7816-4, X9.23
+- **Padding** — PKCS7, ISO 7816-4, ISO 10126, X9.23
 - **Data Encoding** — Base64, hexadecimal, and Base32 (RFC 4648) encoding/decoding
 
 ## Async, progress reporting & cancellation
@@ -44,6 +44,8 @@ Progress reports per-chunk byte deltas (not cumulative totals), making it straig
 ```shell
 dotnet add package Enigma.Cryptography
 ```
+
+**Supported target frameworks:** `netstandard2.0`, `net8.0`, and `net10.0`. Built on [BouncyCastle.Cryptography](https://github.com/bcgit/bc-csharp) 2.6.2.
 
 ---
 
@@ -689,6 +691,63 @@ var base64Decoded = base64Encoded.FromBase64String();
 
 var base32Encoded = data.ToBase32String();
 var base32Decoded = base32Encoded.FromBase32String();
+```
+
+---
+
+## Stream extensions
+
+`StreamExtensions` (namespace `Enigma.Cryptography.Extensions`) adds typed read/write helpers to any
+`Stream`, plus length-value (LV) and tag-length-value (TLV) framing for building and parsing binary
+containers. Integers are written little-endian, every read fully populates its buffer (partial reads
+are handled), and both synchronous and `...Async` variants are provided.
+
+- **Typed values** — `WriteBool`/`ReadBool`, `WriteShort`/`ReadShort` and `WriteUShort`/`ReadUShort`,
+  `WriteInt`/`ReadInt` and `WriteUInt`/`ReadUInt`, `WriteLong`/`ReadLong` and `WriteULong`/`ReadULong`,
+  `WriteFloat`/`ReadFloat`, `WriteDouble`/`ReadDouble`.
+- **Raw bytes** — `WriteBytes(bytes)` / `ReadBytes(count)`, plus async `WriteByteAsync` / `ReadByteAsync`.
+- **Length-Value** — `WriteLengthValue(value)` / `ReadLengthValue(maxLength = 10 MB)`: writes a 4-byte
+  length prefix followed by the bytes; the read guards against negative or oversized lengths.
+- **Tag-Length-Value** — `WriteTagLengthValue(tag, value)` / `ReadTagLengthValue(maxLength = 10 MB)`:
+  a `ushort` tag followed by a length-value block; the read returns a `(ushort tag, byte[] value)` tuple.
+
+```csharp
+using var stream = new MemoryStream();
+
+// Write a small container: a typed header value, then two tagged fields
+stream.WriteInt(1);                                    // e.g. a format version
+stream.WriteTagLengthValue(1, "alice".GetUtf8Bytes());
+stream.WriteTagLengthValue(2, RandomUtils.GenerateRandomBytes(16));
+
+// Read it back
+stream.Position = 0;
+var version = stream.ReadInt();                        // 1
+var (tag1, value1) = stream.ReadTagLengthValue();      // (1, "alice")
+var (tag2, value2) = stream.ReadTagLengthValue();      // (2, 16 random bytes)
+```
+
+> Synchronous `Stream.WriteByte(byte)` / `ReadByte()` are **not** provided as extensions — the
+> `System.IO.Stream` instance methods of those names take precedence. Use those built-ins, or the
+> async `WriteByteAsync` / `ReadByteAsync`.
+
+---
+
+## Utilities
+
+The `Enigma.Cryptography.Utils` namespace holds stateless helpers used throughout the library:
+
+- **`RandomUtils`** — `RandomUtils.GenerateRandomBytes(size)` returns cryptographically secure random
+  bytes from a thread-local BouncyCastle `SecureRandom`. Use it for keys, IVs/nonces, and salts (as in
+  the cipher and KDF examples above).
+- **`PemUtils`** — load/save PEM-encoded keys (see the [Public-key](#public-key-cryptography) and
+  [PQC](#post-quantum-cryptography-pqc) examples).
+- **`X509Utils`** — load/save/inspect X.509 certificates in PEM, DER, and PFX (see the
+  [X.509](#x509-certificates) examples).
+
+```csharp
+// 32 bytes for an AES-256 key, 12 for a GCM nonce
+var key = RandomUtils.GenerateRandomBytes(32);
+var nonce = RandomUtils.GenerateRandomBytes(12);
 ```
 
 ---

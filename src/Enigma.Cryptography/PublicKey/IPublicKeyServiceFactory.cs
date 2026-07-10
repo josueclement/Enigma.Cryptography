@@ -22,7 +22,7 @@ public interface IPublicKeyServiceFactory
     /// Encryption uses PKCS#1 v1.5 padding. For new applications prefer
     /// <see cref="CreateRsaOaepService"/>, which uses the padding-oracle-resistant OAEP scheme.
     /// </remarks>
-    public IPublicKeyService CreateRsaService(string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa);
+    IPublicKeyService CreateRsaService(string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 
     /// <summary>
     /// Creates an RSA-based implementation of the public-key service that uses OAEP
@@ -46,7 +46,7 @@ public interface IPublicKeyServiceFactory
     /// produced with a given <paramref name="oaepHash"/> can only be decrypted with the same hash, and
     /// is not interchangeable with PKCS#1 v1.5 ciphertext.
     /// </remarks>
-    public IPublicKeyService CreateRsaOaepService(
+    IPublicKeyService CreateRsaOaepService(
         RsaOaepHash oaepHash = RsaOaepHash.Sha256,
         string signerAlgorithm = SignatureAlgorithms.Sha256WithRsa);
 }
