@@ -73,7 +73,8 @@ change as potentially breaking for existing netstandard2.0 consumers.
 
 ## PHASE03 — [High] RSA encryption offers only PKCS#1 v1.5 (no OAEP) `[additive]`
 
-**Status:** TODO
+**Status:** DONE — added `CreateRsaOaepService(RsaOaepHash, signerAlgorithm)` + `RsaOaepHash` enum;
+PKCS#1 `CreateRsaService` left intact. See `docs/done/CODE-REVIEW-001-PHASE03.md`.
 
 **Finding.** `src/Enigma.Cryptography/PublicKey/PublicKeyServiceFactory.cs:23` builds RSA encryption as
 `new Pkcs1Encoding(new RsaEngine())`. Only PKCS#1 v1.5 padding is available; no OAEP option is exposed.

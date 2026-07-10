@@ -56,7 +56,7 @@ For block ciphers there are additional internal factories:
 | `Hmac` | HMAC-SHA1, HMAC-SHA256, HMAC-SHA512 (sync byte[] and async streaming) |
 | `Otp` | HOTP (RFC 4226), TOTP (RFC 6238), otpauth URI provisioning |
 | `KDF` | PBKDF2, Argon2 |
-| `PublicKey` | RSA encryption and signing |
+| `PublicKey` | RSA encryption (PKCS#1 v1.5 + OAEP) and signing |
 | `PQC` | ML-DSA (CRYSTALS-Dilithium), ML-KEM (CRYSTALS-Kyber) |
 | `X509` | Self-signed certificate generation, CSR (PKCS#10), certificate issuance, chain validation |
 | `Padding` | PKCS7, ISO 7816-4, X9.23 |

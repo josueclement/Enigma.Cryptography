@@ -1,3 +1,11 @@
+# Enigma.Cryptography (unreleased)
+
+## Security Hardening
+
+- **RSA-OAEP encryption (CODE-REVIEW-001)** — new `PublicKeyServiceFactory.CreateRsaOaepService(RsaOaepHash oaepHash = Sha256, string signerAlgorithm = "SHA256withRSA")` exposes OAEP padding (the modern recommendation) alongside the existing PKCS#1 v1.5 `CreateRsaService`. The OAEP digest — used for both the OAEP hash and the MGF1 mask generation — is selectable via the new `RsaOaepHash` enum (`Sha1`, `Sha256`, `Sha384`, `Sha512`), defaulting to SHA-256. The PKCS#1 v1.5 API is unchanged and remains available for compatibility.
+
+---
+
 # Enigma.Cryptography v4.4.0 Release Notes
 
 ## New Features

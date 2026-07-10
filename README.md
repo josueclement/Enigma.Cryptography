@@ -262,9 +262,14 @@ var keyPair = service.GenerateKeyPair(4096);
 
 var data = "This is a secret message".GetUtf8Bytes();
 
-// Encrypt/decrypt
+// Encrypt/decrypt with PKCS#1 v1.5 (the service created above)
 var enc = service.Encrypt(data, keyPair.Public);
 var dec = service.Decrypt(enc, keyPair.Private);
+
+// For new applications, prefer OAEP (SHA-256 by default) over PKCS#1 v1.5:
+var oaep = new PublicKeyServiceFactory().CreateRsaOaepService(); // or CreateRsaOaepService(RsaOaepHash.Sha512)
+var encOaep = oaep.Encrypt(data, keyPair.Public);
+var decOaep = oaep.Decrypt(encOaep, keyPair.Private);
 
 // Sign/verify
 var signature = service.Sign(data, keyPair.Private);
