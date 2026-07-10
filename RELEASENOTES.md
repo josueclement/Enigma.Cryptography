@@ -20,6 +20,15 @@ Secrets and keys are caller-owned throughout these modules (never cloned or clea
 - **TOTP** — RFC 6238 Appendix B vectors for all three algorithms (SHA1/256/512 with their distinct 20/32/64-byte seeds), plus window, matched-step, `GetRemainingSeconds`, and argument-guard tests.
 - **Provisioning** — otpauth URI known-vector, build↔parse round-trip, secret generation, and parse-error tests.
 
+## Applications
+
+This version also ships two companion apps that reference the library directly (no shared layer), each covering the full module surface:
+
+- **`enigma-crypto` CLI (FEATURE-003)** — a cross-platform `System.CommandLine` tool exposing every module as a scriptable subcommand (`block`, `stream`, `hash`, `hmac`, `kdf`, `encode`/`decode`, `pad`/`unpad`, `container`, `rand`, `hotp`/`totp`/`otp`, `rsa`, `mldsa`/`mlkem`, `cert`) with file/inline/stdin I/O, selectable output encoding, progress to stderr, and scriptable exit codes. See `src/Enigma.Cryptography.Cli/README.md` for the full command reference.
+- **Avalonia desktop app (FEATURE-002)** — a GUI with one page per module.
+
+The apps are `IsPackable=false`; only the core library is published to NuGet.
+
 ## Version
 
 - Bumped from `4.3.0` to `4.4.0`.

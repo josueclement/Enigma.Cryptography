@@ -20,13 +20,13 @@ records in `docs/done/<ID>.md`.
 | - PHASE07   | Asymmetric — Keys & RSA pages                          | DONE        | (in FEATURE-002.md)      |
 | - PHASE08   | PQC (ML-DSA + ML-KEM) pages                            | DONE        | (in FEATURE-002.md)      |
 | - PHASE09   | X.509 certificates page                               | DONE        | (in FEATURE-002.md)      |
-| FEATURE-003 | CLI app `enigma-crypto` (all library functionality)   | TODO        | docs/plan/FEATURE-003.md |
-| - PHASE01   | Scaffolding (root command + I/O conventions)          | TODO        | (in FEATURE-003.md)      |
-| - PHASE02   | Symmetric ciphers (block + stream) commands           | TODO        | (in FEATURE-003.md)      |
-| - PHASE03   | Hashing & HMAC commands                                | TODO        | (in FEATURE-003.md)      |
-| - PHASE04   | KDF (pbkdf2 + argon2) commands                         | TODO        | (in FEATURE-003.md)      |
-| - PHASE05   | Encoding & utilities commands                          | TODO        | (in FEATURE-003.md)      |
-| - PHASE06   | OTP commands                                           | TODO        | (in FEATURE-003.md)      |
-| - PHASE07   | RSA commands                                           | TODO        | (in FEATURE-003.md)      |
-| - PHASE08   | PQC commands                                           | TODO        | (in FEATURE-003.md)      |
-| - PHASE09   | X.509 commands + full CLI README                      | TODO        | (in FEATURE-003.md)      |
+| FEATURE-003 | CLI app `enigma-crypto` (all library functionality)   | DONE        | docs/plan/FEATURE-003.md |
+| - PHASE01   | Scaffolding (root command + I/O conventions)          | DONE        | (in FEATURE-003.md)      |
+| - PHASE02   | Symmetric ciphers (block + stream) commands           | DONE        | (in FEATURE-003.md)      |
+| - PHASE03   | Hashing & HMAC commands                                | DONE        | (in FEATURE-003.md)      |
+| - PHASE04   | KDF (pbkdf2 + argon2) commands                         | DONE        | (in FEATURE-003.md)      |
+| - PHASE05   | Encoding & utilities commands                          | DONE        | (in FEATURE-003.md)      |
+| - PHASE06   | OTP commands                                           | DONE        | (in FEATURE-003.md)      |
+| - PHASE07   | RSA commands                                           | DONE        | (in FEATURE-003.md)      |
+| - PHASE08   | PQC commands                                           | DONE        | (in FEATURE-003.md)      |
+| - PHASE09   | X.509 commands + full CLI README                      | DONE        | (in FEATURE-003.md)      |

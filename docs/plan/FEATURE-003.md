@@ -1,6 +1,6 @@
 # FEATURE-003 — CLI app `enigma-crypto` (all library functionality)
 
-**Status: TODO** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
+**Status: DONE** · Multi-phase (9) · Build after FEATURE-002 · New end-user app, no library changes
 
 ## Context
 
@@ -79,7 +79,7 @@ is Desktop first, so the CLI can mirror the per-module option/validation decisio
 Each module phase adds its subcommand(s) to the root command, reusing the shared I/O + validation helpers
 from PHASE01, and calling the library factories directly.
 
-### PHASE01 — Scaffolding & I/O conventions — Status: TODO
+### PHASE01 — Scaffolding & I/O conventions — Status: DONE
 - **New project** `src/Enigma.Cryptography.Cli/…csproj` (conventions above, `System.CommandLine` 2.0.9,
   `ProjectReference` → library); add to `Enigma.Cryptography.slnx`.
 - `Program.cs` (build root command, parse, invoke), `CliApplication.cs` (`BuildRootCommand()`), `ExitCodes`.
@@ -90,35 +90,35 @@ from PHASE01, and calling the library factories directly.
 - **Acceptance**: `enigma-crypto --help` / `--version` work; solution builds zero-warning; existing library
   tests pass. (No crypto subcommands yet, or a trivial `rand` smoke.)
 
-### PHASE02 — Symmetric ciphers — Status: TODO
+### PHASE02 — Symmetric ciphers — Status: DONE
 - `block encrypt|decrypt` and `stream encrypt|decrypt` with file/inline/stdin I/O + Ctrl-C cancel.
 - **Acceptance**: `echo`/file round-trips per algorithm; GCM tamper → exit 1; build clean.
 
-### PHASE03 — Hashing & HMAC — Status: TODO
+### PHASE03 — Hashing & HMAC — Status: DONE
 - `hash` and `hmac` (file/inline/stdin), hex/Base64 output.
 - **Acceptance**: known-vector spot check (e.g. `echo -n abc | enigma-crypto hash --algo sha256`); clean.
 
-### PHASE04 — KDF — Status: TODO
+### PHASE04 — KDF — Status: DONE
 - `kdf pbkdf2` and `kdf argon2`.
 - **Acceptance**: stable derived key for fixed inputs; clean.
 
-### PHASE05 — Encoding & utilities — Status: TODO
+### PHASE05 — Encoding & utilities — Status: DONE
 - `encode`/`decode` (base64/hex/base32), `rand`, `pad`/`unpad`, `container build|inspect`.
 - **Acceptance**: `echo -n hi | enigma-crypto encode base64` and decode round-trip; pad↔unpad; clean.
 
-### PHASE06 — OTP — Status: TODO
+### PHASE06 — OTP — Status: DONE
 - `hotp`, `totp` (generate/verify/remaining), `otp secret|uri|parse`.
 - **Acceptance**: RFC spot-check; URI build↔parse round-trip; clean.
 
-### PHASE07 — RSA — Status: TODO
+### PHASE07 — RSA — Status: DONE
 - `rsa keygen|encrypt|decrypt|sign|verify` with PEM key I/O (`--key-password`).
 - **Acceptance**: keygen→encrypt→decrypt and sign→verify round-trips (verify-fail → exit 1); clean.
 
-### PHASE08 — PQC — Status: TODO
+### PHASE08 — PQC — Status: DONE
 - `mldsa keygen|sign|verify`, `mlkem keygen|encapsulate|decapsulate` (levels 44/65/87, 512/768/1024).
 - **Acceptance**: sign→verify and encapsulate→decapsulate round-trips per level; clean.
 
-### PHASE09 — X.509 + full CLI README — Status: TODO
+### PHASE09 — X.509 + full CLI README — Status: DONE
 - `cert self-signed|csr|issue|validate|inspect` + PEM/DER/PFX load/save/export.
 - **Docs**: write the dedicated CLI README (command/option/exit-code tables, examples, per-RID
   `dotnet publish -r <RID> --self-contained` commands) + a CLI section in the repo root `README.md`.
