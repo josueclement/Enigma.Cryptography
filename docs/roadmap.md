@@ -18,7 +18,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE05   | Encoding & utilities (Encoding/Random/Padding/Stream) | DONE        | (in FEATURE-002.md)      |
 | - PHASE06   | OTP (HOTP/TOTP/provisioning) page                     | DONE        | (in FEATURE-002.md)      |
 | - PHASE07   | Asymmetric — Keys & RSA pages                          | DONE        | (in FEATURE-002.md)      |
-| - PHASE08   | PQC (ML-DSA + ML-KEM) pages                            | TODO        | (in FEATURE-002.md)      |
+| - PHASE08   | PQC (ML-DSA + ML-KEM) pages                            | DONE        | (in FEATURE-002.md)      |
 | - PHASE09   | X.509 certificates page                               | TODO        | (in FEATURE-002.md)      |
 | FEATURE-003 | CLI app `enigma-crypto` (all library functionality)   | TODO        | docs/plan/FEATURE-003.md |
 | - PHASE01   | Scaffolding (root command + I/O conventions)          | TODO        | (in FEATURE-003.md)      |

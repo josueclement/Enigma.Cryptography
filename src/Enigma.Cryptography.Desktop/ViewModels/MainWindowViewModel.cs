@@ -151,6 +151,14 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(RsaPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Post-Quantum",
+            IconData = IconService.CreateGeometry(Icon.atom, IconType.regular),
+            PageType = typeof(PqcPageView),
+            PageViewModelType = typeof(PqcPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();

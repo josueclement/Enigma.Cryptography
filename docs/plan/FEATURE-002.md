@@ -149,7 +149,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   keys; small-data text/hex I/O.
 - **Acceptance**: keygen→save→load→encrypt→decrypt and sign→verify round-trips (manual); build clean.
 
-### PHASE08 — PQC — Status: TODO
+### PHASE08 — PQC — Status: DONE
 - **PQC** page: ML-DSA (44/65/87; keygen/sign/verify; deterministic toggle) and ML-KEM (512/768/1024;
   keygen/encapsulate/decapsulate), with key persistence (PEM). Uses `MLDsaServiceFactory` /
   `MLKemServiceFactory`.
