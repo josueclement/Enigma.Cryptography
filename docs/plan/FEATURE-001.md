@@ -1,6 +1,6 @@
 # FEATURE-001 — TOTP support (HMAC + Base32 + HOTP + TOTP + provisioning)
 
-**Status: TODO** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
+**Status: IN PROGRESS** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
 
 ## Context
 
@@ -82,7 +82,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 
 ## Phase breakdown
 
-### PHASE01 — Base32 encoder — Status: TODO
+### PHASE01 — Base32 encoder — Status: DONE
 - **New** `src/Enigma.Cryptography/DataEncoding/Base32Service.cs` — `: IEncodingService`,
   hand-rolled RFC 4648, padded `Encode`, tolerant `Decode`.
 - **Modify** `src/Enigma.Cryptography/Extensions/EncodingExtensions.cs` — add `Base32Service`
