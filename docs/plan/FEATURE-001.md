@@ -1,6 +1,6 @@
 # FEATURE-001 — TOTP support (HMAC + Base32 + HOTP + TOTP + provisioning)
 
-**Status: TODO** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
+**Status: DONE** · Multi-phase · Target version 4.4.0 (additive, no breaking changes)
 
 ## Context
 
@@ -82,7 +82,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 
 ## Phase breakdown
 
-### PHASE01 — Base32 encoder — Status: TODO
+### PHASE01 — Base32 encoder — Status: DONE
 - **New** `src/Enigma.Cryptography/DataEncoding/Base32Service.cs` — `: IEncodingService`,
   hand-rolled RFC 4648, padded `Encode`, tolerant `Decode`.
 - **Modify** `src/Enigma.Cryptography/Extensions/EncodingExtensions.cs` — add `Base32Service`
@@ -93,7 +93,7 @@ as their own reusable modules that slot into existing conventions, then compose 
   padding), invalid-char throws.
 - **Acceptance**: RFC 4648 vectors pass both directions; build clean; existing tests unaffected.
 
-### PHASE02 — HMAC module — Status: TODO
+### PHASE02 — HMAC module — Status: DONE
 - **New** `Hmac/IHmacService.cs`, `Hmac/HmacService.cs` (mirror `HashService`: ctor takes a digest
   factory + caller-owned key + buffer size; sync `ComputeHmac` and async streaming `ComputeHmacAsync`),
   `Hmac/IHmacServiceFactory.cs`, `Hmac/HmacServiceFactory.cs`
@@ -103,7 +103,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 - **Modify** `src/UnitTests/UnitTests.csproj` — add CSV `<None Update … PreserveNewest>` entries.
 - **Acceptance**: RFC 2202/4231 vectors pass; sync==async; build clean.
 
-### PHASE03 — HOTP module — Status: TODO
+### PHASE03 — HOTP module — Status: DONE
 - **New** `Otp/OtpHashAlgorithm.cs` (enum `Sha1`/`Sha256`/`Sha512`).
 - **New** `Otp/IHotpService.cs`, `Otp/HotpService.cs` (RFC 4226 dynamic truncation + modulo; uses
   `IHmacServiceFactory`; `Generate(long counter)`, `Verify(code, counter, window)` +
@@ -114,7 +114,7 @@ as their own reusable modules that slot into existing conventions, then compose 
 - **Modify** `UnitTests.csproj` (CSV).
 - **Acceptance**: RFC 4226 App. D vectors pass; build clean.
 
-### PHASE04 — TOTP module + provisioning + docs/version — Status: TODO
+### PHASE04 — TOTP module + provisioning + docs/version — Status: DONE
 - **New** `Otp/ITotpService.cs`, `Otp/TotpService.cs` (composes `IHotpService` via time→counter;
   `Generate(DateTimeOffset? = null)`, `Verify(code, window = 1, DateTimeOffset? = null)` +
   matched-step (`out long`) overload, `GetRemainingSeconds(DateTimeOffset? = null)`; caller-owned
