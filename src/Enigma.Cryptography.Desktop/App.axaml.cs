@@ -68,6 +68,7 @@ public partial class App : Application
         });
         services.Configure<DefaultPathsOptions>(_ => { });
         services.AddCarbonServices();
+        services.AddCryptoFactories();
         services.AddPagesAndViewModels();
         return services.BuildServiceProvider();
     }

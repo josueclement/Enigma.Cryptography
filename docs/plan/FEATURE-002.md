@@ -105,7 +105,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
 - **Acceptance**: solution builds with zero warnings; app launches, nav shows Home, theme toggle persists;
   no `NU1605`; existing library tests still pass.
 
-### PHASE02 — Symmetric ciphers — Status: TODO
+### PHASE02 — Symmetric ciphers — Status: DONE
 - **Block Cipher** page: algorithm (AES/Serpent/Camellia/Twofish/Blowfish/DES/3DES/CAST-128/IDEA/SEED/
   ARIA/SM4) × mode (ECB/CBC/SIC-CTR/GCM) × padding (for ECB/CBC: PKCS7/ISO7816-4/ISO10126/X9.23); key,
   IV/nonce, GCM MAC size + optional AAD; file-or-text I/O; encrypt/decrypt; progress + cancel. Composes the

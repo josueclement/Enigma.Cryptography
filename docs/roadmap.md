@@ -12,7 +12,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE04   | TOTP module + provisioning + docs/version             | DONE        | (in FEATURE-001.md)      |
 | FEATURE-002 | Avalonia desktop app (all library functionality)      | IN PROGRESS | docs/plan/FEATURE-002.md |
 | - PHASE01   | Scaffolding & shell (nav, DI, theme/config, logging)  | DONE        | (in FEATURE-002.md)      |
-| - PHASE02   | Symmetric ciphers (Block + Stream) pages              | TODO        | (in FEATURE-002.md)      |
+| - PHASE02   | Symmetric ciphers (Block + Stream) pages              | DONE        | (in FEATURE-002.md)      |
 | - PHASE03   | Hashing & HMAC pages                                   | TODO        | (in FEATURE-002.md)      |
 | - PHASE04   | KDF (PBKDF2 + Argon2) pages                            | TODO        | (in FEATURE-002.md)      |
 | - PHASE05   | Encoding & utilities (Encoding/Random/Padding/Stream) | TODO        | (in FEATURE-002.md)      |

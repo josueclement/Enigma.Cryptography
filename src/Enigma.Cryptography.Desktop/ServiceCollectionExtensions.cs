@@ -1,7 +1,9 @@
 using Carbon.Avalonia.Desktop.Services;
+using Enigma.Cryptography.BlockCiphers;
 using Enigma.Cryptography.Desktop.Models;
 using Enigma.Cryptography.Desktop.ViewModels;
 using Enigma.Cryptography.Desktop.Views;
+using Enigma.Cryptography.StreamCiphers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -30,6 +32,20 @@ public static class ServiceCollectionExtensions
         }
 
         /// <summary>
+        /// Registers the library's stateless cryptography factories as singletons so the pages can compose
+        /// them directly (no shared Tools layer — see the FEATURE-002 plan). Each later phase adds the
+        /// factories its pages need here.
+        /// </summary>
+        public void AddCryptoFactories()
+        {
+            _ = services.AddSingleton<IBlockCipherEngineFactory, BlockCipherEngineFactory>();
+            _ = services.AddSingleton<IBlockCipherPaddingFactory, BlockCipherPaddingFactory>();
+            _ = services.AddSingleton<IBlockCipherParametersFactory, BlockCipherParametersFactory>();
+            _ = services.AddSingleton<IBlockCipherServiceFactory, BlockCipherServiceFactory>();
+            _ = services.AddSingleton<IStreamCipherServiceFactory, StreamCipherServiceFactory>();
+        }
+
+        /// <summary>
         /// Registers the main window, every page view (transient) and its view model (singleton).
         /// Each later phase adds its page here.
         /// </summary>
@@ -37,9 +53,13 @@ public static class ServiceCollectionExtensions
         {
             _ = services.AddSingleton<MainWindow>();
             _ = services.AddTransient<HomePageView>();
+            _ = services.AddTransient<BlockCipherPageView>();
+            _ = services.AddTransient<StreamCipherPageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
+            _ = services.AddSingleton<BlockCipherPageViewModel>();
+            _ = services.AddSingleton<StreamCipherPageViewModel>();
         }
     }
 }

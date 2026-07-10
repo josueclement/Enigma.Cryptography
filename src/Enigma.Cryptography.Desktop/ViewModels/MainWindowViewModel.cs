@@ -55,6 +55,22 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(HomePageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Block Cipher",
+            IconData = IconService.CreateGeometry(Icon.lock_key, IconType.regular),
+            PageType = typeof(BlockCipherPageView),
+            PageViewModelType = typeof(BlockCipherPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Stream Cipher",
+            IconData = IconService.CreateGeometry(Icon.wave_sine, IconType.regular),
+            PageType = typeof(StreamCipherPageView),
+            PageViewModelType = typeof(StreamCipherPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();
