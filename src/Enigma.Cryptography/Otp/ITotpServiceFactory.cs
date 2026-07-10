@@ -13,5 +13,5 @@ public interface ITotpServiceFactory
     /// <param name="periodSeconds">The time step in seconds. Must be greater than zero. Default is 30.</param>
     /// <param name="algorithm">The HMAC hash algorithm. Default is <see cref="OtpHashAlgorithm.Sha1"/>.</param>
     /// <returns>An <see cref="ITotpService"/> configured with the supplied parameters.</returns>
-    ITotpService Create(byte[] secret, int digits = 6, int periodSeconds = 30, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1);
+    ITotpService CreateTotpService(byte[] secret, int digits = 6, int periodSeconds = 30, OtpHashAlgorithm algorithm = OtpHashAlgorithm.Sha1);
 }

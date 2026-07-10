@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsInt64Tests
 {
     [Fact]
-    public void ReadWriteInt64()
+    public void WriteThenRead_Int64_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteLong(long.MaxValue);
@@ -23,7 +23,7 @@ public class StreamExtensionsInt64Tests
     }
 
     [Fact]
-    public async Task ReadWriteInt64Async()
+    public async Task WriteThenReadAsync_Int64_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteLongAsync(long.MaxValue, TestContext.Current.CancellationToken);
@@ -38,7 +38,7 @@ public class StreamExtensionsInt64Tests
     }
 
     [Fact]
-    public void ReadWriteUInt64()
+    public void WriteThenRead_UInt64_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteULong(ulong.MaxValue);
@@ -53,7 +53,7 @@ public class StreamExtensionsInt64Tests
     }
 
     [Fact]
-    public async Task ReadWriteUInt64Async()
+    public async Task WriteThenReadAsync_UInt64_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteULongAsync(ulong.MaxValue, TestContext.Current.CancellationToken);

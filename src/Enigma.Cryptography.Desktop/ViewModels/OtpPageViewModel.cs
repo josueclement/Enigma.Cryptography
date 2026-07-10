@@ -171,7 +171,7 @@ public class OtpPageViewModel : PageViewModelBase
         {
             if (ShowHotp)
             {
-                var service = _hotpFactory.Create(secret, Digits, Algorithm);
+                var service = _hotpFactory.CreateHotpService(secret, Digits, Algorithm);
                 GeneratedCode = service.Generate(CounterValue);
                 RemainingSecondsText = null;
             }
@@ -180,7 +180,7 @@ public class OtpPageViewModel : PageViewModelBase
                 if (!ValidatePeriod())
                     return;
 
-                var service = _totpFactory.Create(secret, Digits, PeriodSeconds, Algorithm);
+                var service = _totpFactory.CreateTotpService(secret, Digits, PeriodSeconds, Algorithm);
                 GeneratedCode = service.Generate();
                 RemainingSecondsText = $"{service.GetRemainingSeconds()} s remaining in current step";
             }
@@ -225,7 +225,7 @@ public class OtpPageViewModel : PageViewModelBase
 
             if (ShowHotp)
             {
-                var service = _hotpFactory.Create(secret, Digits, Algorithm);
+                var service = _hotpFactory.CreateHotpService(secret, Digits, Algorithm);
                 valid = service.Verify(code, CounterValue, VerificationWindow, out matched);
                 factorLabel = "counter";
             }
@@ -234,7 +234,7 @@ public class OtpPageViewModel : PageViewModelBase
                 if (!ValidatePeriod())
                     return;
 
-                var service = _totpFactory.Create(secret, Digits, PeriodSeconds, Algorithm);
+                var service = _totpFactory.CreateTotpService(secret, Digits, PeriodSeconds, Algorithm);
                 valid = service.Verify(code, VerificationWindow, out matched);
                 factorLabel = "time step";
             }

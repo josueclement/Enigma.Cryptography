@@ -1,3 +1,24 @@
+# Enigma.Cryptography (unreleased)
+
+## Security Hardening
+
+- **RSA-OAEP encryption (CODE-REVIEW-001)** — new `PublicKeyServiceFactory.CreateRsaOaepService(RsaOaepHash oaepHash = Sha256, string signerAlgorithm = "SHA256withRSA")` exposes OAEP padding (the modern recommendation) alongside the existing PKCS#1 v1.5 `CreateRsaService`. The OAEP digest — used for both the OAEP hash and the MGF1 mask generation — is selectable via the new `RsaOaepHash` enum (`Sha1`, `Sha256`, `Sha384`, `Sha512`), defaulting to SHA-256. The PKCS#1 v1.5 API is unchanged and remains available for compatibility.
+- **Selectable PBKDF2 PRF (CODE-REVIEW-001)** — `IPbkdf2Service.GenerateKey` gains an optional `Pbkdf2Prf prf` parameter selecting the pseudorandom function (HMAC digest) via the new `Pbkdf2Prf` enum (`HmacSha1`, `HmacSha256`, `HmacSha384`, `HmacSha512`). It defaults to `HmacSha1` so existing behavior is unchanged; `HmacSha256` or stronger is recommended for new use. (Adding the optional parameter is source-compatible but changes the compiled signature — recompile consumers.)
+- **X.509 chain-validation revocation + narrowed exception handling (CODE-REVIEW-001)** — `IX509CertificateService.ValidateChain` gains an optional trailing `IEnumerable<X509Crl>? crls` parameter: when CRLs are supplied, revocation checking is enabled and every certificate in the path is checked against them (a revoked certificate fails); when omitted (the default), revocation is not performed, so behavior is unchanged. The no-revocation-by-default limitation — and that CRLs are never fetched from the network — is now documented on the API. Separately, two over-broad `catch {}` blocks in `X509Utils` (`ExtractSubjectAlternativeNames`, `IsCurrentlyValid`) were narrowed to the expected exception types so genuine errors surface instead of being silently swallowed. (Adding the optional parameter is source-compatible but changes the compiled signature — recompile consumers.)
+- **Canonical signer-algorithm constants (CODE-REVIEW-001)** — new `Enigma.Cryptography.SignatureAlgorithms` class exposes the RSA signature-algorithm names as constants (`Sha1WithRsa`, `Sha256WithRsa`, `Sha384WithRsa`, `Sha512WithRsa`), giving the previously scattered magic strings a single source of truth in the canonical JCA / BouncyCastle casing (lower-case `with`, e.g. `SHA256withRSA`). The X.509 factory's prior `SHA256WithRSA` casing is normalized to match — functionally identical, since BouncyCastle resolves algorithm names case-insensitively.
+- **Argument-validation hardening (CODE-REVIEW-001)** — service constructors that took a factory delegate now throw `ArgumentNullException` for a null delegate instead of failing later with a `NullReferenceException` (`BlockCipherService`, `StreamCipherService`, `HashService`, `PublicKeyService`, `MLDsaService`, `MLKemService`). Numeric parameters are range-checked: `PublicKeyService.GenerateKeyPair(keySize)` rejects a non-positive key size, and `Argon2Service.GenerateKey` rejects non-positive `iterations`, `parallelism`, and `memoryPowOfTwo`. GCM authentication-tag sizes are validated against a single shared rule via the new public `Enigma.Cryptography.BlockCiphers.GcmMacSize` helper (valid = a multiple of 8 in the 32–128 bit range): `BlockCipherParametersFactory.CreateGcmParameters` now throws `ArgumentException` for an out-of-range size, the CLI rejects a bad `--mac-size` before doing any work, and the Desktop app reports the error instead of silently coercing it to 128. These changes only reject input that was already invalid; valid calls are unaffected.
+
+## Consistency & Conventions
+
+- **Factory-method naming standardized (CODE-REVIEW-001) — breaking.** Service factories now uniformly follow `Create<Thing>Service()`: ML-KEM's `CreateKem512()/CreateKem768()/CreateKem1024()` become `CreateKem512Service()/CreateKem768Service()/CreateKem1024Service()` (matching the sibling ML-DSA `CreateDsaNNNService()`); `IHotpServiceFactory.Create(...)` → `CreateHotpService(...)`; `ITotpServiceFactory.Create(...)` → `CreateTotpService(...)`; `IX509CertificateServiceFactory.CreateService(...)` → `CreateX509CertificateService(...)`. Rename call sites accordingly.
+- **Argon2 variant/version are now enums (CODE-REVIEW-001) — breaking.** `IArgon2Service.GenerateKey` replaces the raw `int argon2Variant = 0x02` / `int argon2Version = 0x13` parameters with the new `Argon2Variant` (`Argon2d`/`Argon2i`/`Argon2id`) and `Argon2Version` (`Version10`/`Version13`) enums. Defaults are unchanged (`Argon2id` / `Version13`); the enum values match the previous integers, so behavior is identical — only the compiled/source signature changes.
+- **Service and factory classes are now `sealed` (CODE-REVIEW-001) — breaking for subclassers.** All concrete `*Service`/`*Factory` implementations (and `PemPasswordFinder`) are sealed; none were designed for inheritance. Consumers that composed via the interfaces are unaffected.
+- **`IEncodingServiceFactory` added (CODE-REVIEW-001) — additive.** New `IEncodingServiceFactory` / `EncodingServiceFactory` create the Base64, hexadecimal, and Base32 encoders, bringing `DataEncoding` in line with the Service+Factory pattern used by every other module. The encoders can still be constructed directly.
+- **`CryptoDefaults.StreamBufferSize` added (CODE-REVIEW-001) — additive.** The `4096`-byte default stream buffer size, previously a magic number duplicated across the block-cipher, stream-cipher, hash, and HMAC APIs, is now the single public constant `Enigma.Cryptography.CryptoDefaults.StreamBufferSize`.
+- **Dead stream extensions removed (CODE-REVIEW-001).** The synchronous `Stream.WriteByte(byte)` / `ReadByte()` *extension* methods were removed: `System.IO.Stream` already exposes instance methods of those names, which won overload resolution and shadowed the extensions, making them unreachable. The async `WriteByteAsync`/`ReadByteAsync` and the `WriteBytes`/`ReadBytes` extensions are unaffected.
+
+---
+
 # Enigma.Cryptography v4.4.0 Release Notes
 
 ## New Features
@@ -28,6 +49,19 @@ This version also ships two companion apps that reference the library directly (
 - **Avalonia desktop app (FEATURE-002)** — a GUI with one page per module.
 
 The apps are `IsPackable=false`; only the core library is published to NuGet.
+
+## Behavioral Changes
+
+- **`EncodingExtensions` default encoding is now UTF-8 (CODE-REVIEW-001).** The no-argument
+  `byte[].GetString()` and `string.GetBytes()` overloads previously fell back to
+  `Encoding.Default`, which resolves to **UTF-8 on .NET (net8.0)** but to the **system ANSI code
+  page on netstandard2.0/.NET Framework**. The same call therefore produced different
+  bytes/strings depending on the consuming runtime — a correctness trap in a crypto library. Both
+  overloads now default to `Encoding.UTF8` on every target framework, matching the existing
+  `GetUtf8Bytes()` / `GetUtf8String()` helpers. **Potentially breaking** for existing
+  netstandard2.0/.NET Framework consumers that relied on the ANSI fallback: pass an explicit
+  `Encoding` argument to preserve the old behavior. Dedicated `EncodingExtensions` unit tests were
+  added.
 
 ## Version
 

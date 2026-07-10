@@ -18,15 +18,18 @@ namespace Enigma.Cryptography.PQC;
 /// <param name="parametersFactory">Factory function that provides algorithm-specific parameters for the ML-DSA operations</param>
 /// <param name="deterministic">Whether to use deterministic signing. Default is false.</param>
 // ReSharper disable once InconsistentNaming
-public class MLDsaService(
+public sealed class MLDsaService(
     Func<MLDsaParameters> parametersFactory,
     bool deterministic = false) : IMLDsaService
 {
+    private readonly Func<MLDsaParameters> _parametersFactory =
+        parametersFactory ?? throw new ArgumentNullException(nameof(parametersFactory));
+
     /// <inheritdoc />
     public AsymmetricCipherKeyPair GenerateKeyPair()
     {
         var generator = new MLDsaKeyPairGenerator();
-        generator.Init(new MLDsaKeyGenerationParameters(new SecureRandom(), parametersFactory()));
+        generator.Init(new MLDsaKeyGenerationParameters(new SecureRandom(), _parametersFactory()));
         return generator.GenerateKeyPair();
     }
 
@@ -36,7 +39,7 @@ public class MLDsaService(
         if (data is null) throw new ArgumentNullException(nameof(data));
         if (privateKey is null) throw new ArgumentNullException(nameof(privateKey));
 
-        var signer = new MLDsaSigner(parametersFactory(), deterministic);
+        var signer = new MLDsaSigner(_parametersFactory(), deterministic);
         signer.Init(forSigning: true, privateKey);
         signer.BlockUpdate(data, 0, data.Length);
         return signer.GenerateSignature();
@@ -49,7 +52,7 @@ public class MLDsaService(
         if (signature is null) throw new ArgumentNullException(nameof(signature));
         if (publicKey is null) throw new ArgumentNullException(nameof(publicKey));
 
-        var signer = new MLDsaSigner(parametersFactory(), deterministic);
+        var signer = new MLDsaSigner(_parametersFactory(), deterministic);
         signer.Init(forSigning: false, publicKey);
         signer.BlockUpdate(data, 0, data.Length);
         return signer.VerifySignature(signature);

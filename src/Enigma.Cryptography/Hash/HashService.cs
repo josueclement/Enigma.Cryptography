@@ -10,7 +10,7 @@ namespace Enigma.Cryptography.Hash;
 /// <summary>
 /// Provides hash computation services for streams.
 /// </summary>
-public class HashService : IHashService
+public sealed class HashService : IHashService
 {
     private readonly Func<IDigest> _digestFactory;
     private readonly int _bufferSize;
@@ -21,9 +21,10 @@ public class HashService : IHashService
     /// </summary>
     /// <param name="digestFactory">Factory function that creates the cryptographic digest algorithm to use.</param>
     /// <param name="bufferSize">Size of the buffer used for reading from input streams. Default is 4096 bytes.</param>
-    public HashService(Func<IDigest> digestFactory, int bufferSize = 4096)
+    /// <exception cref="ArgumentNullException"><paramref name="digestFactory"/> is <c>null</c>.</exception>
+    public HashService(Func<IDigest> digestFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
     {
-        _digestFactory = digestFactory;
+        _digestFactory = digestFactory ?? throw new ArgumentNullException(nameof(digestFactory));
         _bufferSize = bufferSize;
         _arrayPool = ArrayPool<byte>.Shared;
     }

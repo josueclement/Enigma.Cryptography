@@ -262,9 +262,14 @@ var keyPair = service.GenerateKeyPair(4096);
 
 var data = "This is a secret message".GetUtf8Bytes();
 
-// Encrypt/decrypt
+// Encrypt/decrypt with PKCS#1 v1.5 (the service created above)
 var enc = service.Encrypt(data, keyPair.Public);
 var dec = service.Decrypt(enc, keyPair.Private);
+
+// For new applications, prefer OAEP (SHA-256 by default) over PKCS#1 v1.5:
+var oaep = new PublicKeyServiceFactory().CreateRsaOaepService(); // or CreateRsaOaepService(RsaOaepHash.Sha512)
+var encOaep = oaep.Encrypt(data, keyPair.Public);
+var decOaep = oaep.Decrypt(encOaep, keyPair.Private);
 
 // Sign/verify
 var signature = service.Sign(data, keyPair.Private);
@@ -331,7 +336,7 @@ var privateKey = PemUtils.LoadPrivateKey(privateInput, "yourpassword");
 ### ML-KEM example
 
 ```csharp
-var service = new MLKemServiceFactory().CreateKem1024();
+var service = new MLKemServiceFactory().CreateKem1024Service();
 
 var keyPair = service.GenerateKeyPair();
 
@@ -372,7 +377,7 @@ var privateKey = PemUtils.LoadPrivateKey(privateInput, "yourpassword");
 ### Self-signed certificate example
 
 ```csharp
-var certService = new X509CertificateServiceFactory().CreateService();
+var certService = new X509CertificateServiceFactory().CreateX509CertificateService();
 var rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
 // Generate RSA key pair and self-signed certificate
@@ -414,7 +419,7 @@ Console.WriteLine($"Is CA: {info.IsCa}");
 ### CSR and certificate issuance example
 
 ```csharp
-var certService = new X509CertificateServiceFactory().CreateService();
+var certService = new X509CertificateServiceFactory().CreateX509CertificateService();
 var rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
 // Create a CA
@@ -439,7 +444,9 @@ var leafCert = certService.IssueCertificate(
     keyUsage: KeyUsage.DigitalSignature | KeyUsage.KeyEncipherment,
     basicConstraintsCa: false);
 
-// Validate the chain
+// Validate the chain (signature, trust anchor, path, and validity period).
+// Revocation is NOT checked by default; pass CRLs to enable it:
+//   certService.ValidateChain(leafCert, new[] { caCert }, crls);
 var isValid = certService.ValidateChain(leafCert, new[] { caCert });
 ```
 
@@ -533,7 +540,7 @@ var uri = OtpProvisioning.BuildUri("Example", "alice@example.com", secret);
 // otpauth://totp/Example:alice%40example.com?secret=...&issuer=Example&algorithm=SHA1&digits=6&period=30
 
 // Generate and verify codes
-var totp = new TotpServiceFactory(hotpFactory).Create(secret);
+var totp = new TotpServiceFactory(hotpFactory).CreateTotpService(secret);
 var code = totp.Generate();
 var isValid = totp.Verify(code); // default drift window of ±1 time step
 
@@ -554,7 +561,7 @@ Array.Clear(secret, 0, secret.Length);
 
 ```csharp
 var secret = OtpProvisioning.GenerateSecret();
-var service = new HotpServiceFactory(new HmacServiceFactory()).Create(secret);
+var service = new HotpServiceFactory(new HmacServiceFactory()).CreateHotpService(secret);
 
 var code = service.Generate(counter: 0);
 var isValid = service.Verify(code, counter: 0, window: 1);
@@ -580,6 +587,10 @@ var salt = "5775ada0513d7d7d7316de8d72d1f4d2".FromHexString();
 
 // Derive a 32-byte key from a password and salt
 var key = service.GenerateKey(size: 32, password: "yourpassword", salt);
+
+// Select the PRF (HMAC digest); defaults to HMAC-SHA-1 for compatibility,
+// HMAC-SHA-256 or stronger is recommended for new use.
+var key256 = service.GenerateKey(size: 32, password: "yourpassword", salt, prf: Pbkdf2Prf.HmacSha256);
 ```
 
 ### Argon2 example

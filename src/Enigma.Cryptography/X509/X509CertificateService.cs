@@ -16,7 +16,7 @@ namespace Enigma.Cryptography.X509;
 /// <summary>
 /// Provides X.509 certificate operations using BouncyCastle.
 /// </summary>
-public class X509CertificateService : IX509CertificateService
+public sealed class X509CertificateService : IX509CertificateService
 {
     private readonly string _signatureAlgorithm;
     private readonly SecureRandom _random = new();
@@ -111,7 +111,8 @@ public class X509CertificateService : IX509CertificateService
     /// <inheritdoc />
     public bool ValidateChain(
         X509Certificate certificate,
-        IEnumerable<X509Certificate> trustedCaCertificates)
+        IEnumerable<X509Certificate> trustedCaCertificates,
+        IEnumerable<X509Crl>? crls = null)
     {
         if (certificate is null) throw new ArgumentNullException(nameof(certificate));
         if (trustedCaCertificates is null) throw new ArgumentNullException(nameof(trustedCaCertificates));
@@ -146,11 +147,18 @@ public class X509CertificateService : IX509CertificateService
             var certStoreBuilder = CollectionUtilities.CreateStore(certList);
             var certPath = new PkixCertPath(certList);
 
+            // Revocation is only checked when the caller supplies CRLs; otherwise it is disabled
+            // (PkixParameters enables it by default). See IX509CertificateService.ValidateChain remarks.
+            var crlList = crls is null ? new List<X509Crl>() : new List<X509Crl>(crls);
+
             var parameters = new PkixParameters(trustAnchors)
             {
-                IsRevocationEnabled = false
+                IsRevocationEnabled = crlList.Count > 0
             };
             parameters.AddStoreCert(certStoreBuilder);
+
+            if (crlList.Count > 0)
+                parameters.AddStoreCrl(CollectionUtilities.CreateStore(crlList));
 
             var validator = new PkixCertPathValidator();
             validator.Validate(certPath, parameters);

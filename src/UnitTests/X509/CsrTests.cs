@@ -7,7 +7,7 @@ namespace UnitTests.X509;
 
 public class CsrTests
 {
-    private readonly IX509CertificateService _service = new X509CertificateServiceFactory().CreateService();
+    private readonly IX509CertificateService _service = new X509CertificateServiceFactory().CreateX509CertificateService();
     private readonly IPublicKeyService _rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
     [Fact]

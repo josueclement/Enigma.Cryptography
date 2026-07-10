@@ -170,9 +170,9 @@ public static class MlKemCommand
 
     private static IMLKemService CreateService(string level) => level switch
     {
-        "512" => ServiceFactory.CreateKem512(),
-        "768" => ServiceFactory.CreateKem768(),
-        "1024" => ServiceFactory.CreateKem1024(),
+        "512" => ServiceFactory.CreateKem512Service(),
+        "768" => ServiceFactory.CreateKem768Service(),
+        "1024" => ServiceFactory.CreateKem1024Service(),
         _ => throw new UsageException($"Unknown ML-KEM level '{level}'. Expected 512, 768, or 1024.")
     };
 

@@ -6,7 +6,7 @@ namespace Enigma.Cryptography.DataEncoding;
 /// <summary>
 /// Provides methods for encoding and decoding data using hexadecimal representation.
 /// </summary>
-public class HexService : IEncodingService
+public sealed class HexService : IEncodingService
 {
     /// <inheritdoc />
     public string Encode(byte[] data)

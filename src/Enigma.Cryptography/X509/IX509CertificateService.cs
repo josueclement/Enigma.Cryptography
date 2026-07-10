@@ -96,8 +96,21 @@ public interface IX509CertificateService
     /// </summary>
     /// <param name="certificate">The end-entity certificate to validate.</param>
     /// <param name="trustedCaCertificates">The set of trusted CA certificates (roots and intermediates).</param>
+    /// <param name="crls">
+    /// Optional certificate revocation lists. When null or empty (the default), revocation checking is
+    /// disabled — see the remarks. When one or more CRLs are supplied, revocation checking is enabled and
+    /// every certificate in the path is checked against them; a revoked certificate fails validation.
+    /// </param>
     /// <returns>True if the certificate chain is valid; otherwise false.</returns>
+    /// <remarks>
+    /// By default (no <paramref name="crls"/>) this method does <b>not</b> perform revocation checking:
+    /// it verifies signatures, the trust anchor, the certification path, and the validity period only, so
+    /// a revoked — but otherwise valid — certificate will pass. To check revocation, supply the relevant
+    /// CRLs; they must cover every certificate in the path and be signed by their respective issuers.
+    /// This method does not fetch CRLs (or query OCSP) from the network — callers must provide them.
+    /// </remarks>
     bool ValidateChain(
         X509Certificate certificate,
-        IEnumerable<X509Certificate> trustedCaCertificates);
+        IEnumerable<X509Certificate> trustedCaCertificates,
+        IEnumerable<X509Crl>? crls = null);
 }

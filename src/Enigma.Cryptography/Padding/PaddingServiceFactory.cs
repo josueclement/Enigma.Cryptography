@@ -12,7 +12,7 @@ namespace Enigma.Cryptography.Padding;
 /// specific padding service implementations based on the requested padding algorithm.
 /// Each method returns an IPaddingService that encapsulates the corresponding BouncyCastle padding implementation.
 /// </remarks>
-public class PaddingServiceFactory : IPaddingServiceFactory
+public sealed class PaddingServiceFactory : IPaddingServiceFactory
 {
     /// <inheritdoc />
     public IPaddingService CreateNoPaddingService()

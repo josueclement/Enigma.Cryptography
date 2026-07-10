@@ -12,7 +12,7 @@ public interface IHashServiceFactory
     /// </summary>
     /// <param name="bufferSize">Size of the internal buffer in bytes for processing data. Default is 4096 bytes (4KB).</param>
     /// <returns>An <see cref="IHashService"/> instance configured to use the MD5 algorithm.</returns>
-    IHashService CreateMd5Service(int bufferSize = 4096);
+    IHashService CreateMd5Service(int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a hash service that uses the SHA-1 hashing algorithm.
@@ -21,7 +21,7 @@ public interface IHashServiceFactory
     /// </summary>
     /// <param name="bufferSize">Size of the internal buffer in bytes for processing data. Default is 4096 bytes (4KB).</param>
     /// <returns>An <see cref="IHashService"/> instance configured to use the SHA-1 algorithm.</returns>
-    IHashService CreateSha1Service(int bufferSize = 4096);
+    IHashService CreateSha1Service(int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a hash service that uses the SHA-3 hashing algorithm.
@@ -31,7 +31,7 @@ public interface IHashServiceFactory
     /// <param name="bitLength">The output size of the hash in bits. Common values are 224, 256, 384, or 512. Default is 512 bits.</param>
     /// <param name="bufferSize">Size of the internal buffer in bytes for processing data. Default is 4096 bytes (4KB).</param>
     /// <returns>An <see cref="IHashService"/> instance configured to use the SHA-3 algorithm with specified bit length.</returns>
-    IHashService CreateSha3Service(int bitLength = 512, int bufferSize = 4096);
+    IHashService CreateSha3Service(int bitLength = 512, int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a hash service that uses the SHA-256 hashing algorithm.
@@ -41,7 +41,7 @@ public interface IHashServiceFactory
     /// </summary>
     /// <param name="bufferSize">Size of the internal buffer in bytes for processing data. Default is 4096 bytes (4KB).</param>
     /// <returns>An <see cref="IHashService"/> instance configured to use the SHA-256 algorithm.</returns>
-    IHashService CreateSha256Service(int bufferSize = 4096);
+    IHashService CreateSha256Service(int bufferSize = CryptoDefaults.StreamBufferSize);
     
     /// <summary>
     /// Creates a hash service that uses the SHA-512 hashing algorithm.
@@ -51,5 +51,5 @@ public interface IHashServiceFactory
     /// </summary>
     /// <param name="bufferSize">Size of the internal buffer in bytes for processing data. Default is 4096 bytes (4KB).</param>
     /// <returns>An <see cref="IHashService"/> instance configured to use the SHA-512 algorithm.</returns>
-    IHashService CreateSha512Service(int bufferSize = 4096);
+    IHashService CreateSha512Service(int bufferSize = CryptoDefaults.StreamBufferSize);
 }

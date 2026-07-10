@@ -1,4 +1,5 @@
 using System;
+using Enigma.Cryptography;
 using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.Utils;
 using Enigma.Cryptography.X509;
@@ -9,7 +10,7 @@ namespace UnitTests.X509;
 
 public class CertificateInfoTests
 {
-    private readonly IX509CertificateService _service = new X509CertificateServiceFactory().CreateService();
+    private readonly IX509CertificateService _service = new X509CertificateServiceFactory().CreateX509CertificateService();
     private readonly IPublicKeyService _rsaService = new PublicKeyServiceFactory().CreateRsaService();
 
     [Fact]
@@ -172,6 +173,43 @@ public class CertificateInfoTests
         var cert = _service.GenerateSelfSignedCertificate(
             keyPair, new X509Name("CN=Test"),
             DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddYears(1));
+
+        var info = X509Utils.GetCertificateInfo(cert);
+
+        Assert.Empty(info.SubjectAlternativeNames);
+    }
+
+    [Fact]
+    public void GetCertificateInfo_MalformedSan_ReturnsEmpty()
+    {
+        // A certificate that loads normally but whose SubjectAlternativeName extension value is
+        // structurally invalid: a dNSName [2] tag implicitly wrapping a constructed SEQUENCE.
+        // BouncyCastle stores extension values as opaque octets and decodes SAN lazily, so the
+        // cert parses fine; decoding the SAN throws (InvalidOperationException in BC 2.6.2).
+        // Regression guard for the narrowed catch in X509Utils.ExtractSubjectAlternativeNames:
+        // the parse error must be swallowed (empty list), not surfaced to the caller.
+        var keyPair = _rsaService.GenerateKeyPair(2048);
+
+        var gen = new Org.BouncyCastle.X509.X509V3CertificateGenerator();
+        var dn = new X509Name("CN=Malformed SAN");
+        gen.SetSerialNumber(Org.BouncyCastle.Math.BigInteger.One);
+        gen.SetIssuerDN(dn);
+        gen.SetSubjectDN(dn);
+        gen.SetNotBefore(DateTime.UtcNow.AddDays(-1));
+        gen.SetNotAfter(DateTime.UtcNow.AddYears(1));
+        gen.SetPublicKey(keyPair.Public);
+        gen.AddExtension(
+            X509Extensions.SubjectAlternativeName,
+            critical: false,
+            new Org.BouncyCastle.Asn1.DerSequence(
+                new Org.BouncyCastle.Asn1.DerTaggedObject(
+                    isExplicit: false,
+                    GeneralName.DnsName,
+                    new Org.BouncyCastle.Asn1.DerSequence(new Org.BouncyCastle.Asn1.DerInteger(1)))));
+        var sigFactory = new Org.BouncyCastle.Crypto.Operators.Asn1SignatureFactory(SignatureAlgorithms.Sha256WithRsa, keyPair.Private);
+
+        // Round-trip through DER to confirm the certificate itself loads without error.
+        var cert = X509Utils.LoadCertificate(gen.Generate(sigFactory).GetEncoded());
 
         var info = X509Utils.GetCertificateInfo(cert);
 

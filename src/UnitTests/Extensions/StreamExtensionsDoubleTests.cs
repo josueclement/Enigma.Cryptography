@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsDoubleTests
 {
     [Fact]
-    public void ReadWriteDouble()
+    public void WriteThenRead_Double_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteDouble(double.MaxValue);
@@ -23,7 +23,7 @@ public class StreamExtensionsDoubleTests
     }
 
     [Fact]
-    public async Task ReadWriteDoubleAsync()
+    public async Task WriteThenReadAsync_Double_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteDoubleAsync(double.MaxValue, TestContext.Current.CancellationToken);

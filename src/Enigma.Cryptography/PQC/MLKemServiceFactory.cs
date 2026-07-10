@@ -16,17 +16,17 @@ namespace Enigma.Cryptography.PQC;
 /// against attacks from both classical and quantum computers.
 /// </remarks>
 // ReSharper disable once InconsistentNaming
-public class MLKemServiceFactory : IMLKemServiceFactory
+public sealed class MLKemServiceFactory : IMLKemServiceFactory
 {
     /// <inheritdoc />
-    public IMLKemService CreateKem512()
+    public IMLKemService CreateKem512Service()
         => new MLKemService(() => MLKemParameters.ml_kem_512);
     
     /// <inheritdoc />
-    public IMLKemService CreateKem768()
+    public IMLKemService CreateKem768Service()
         => new MLKemService(() => MLKemParameters.ml_kem_768);
     
     /// <inheritdoc />
-    public IMLKemService CreateKem1024()
+    public IMLKemService CreateKem1024Service()
         => new MLKemService(() => MLKemParameters.ml_kem_1024);
 }

@@ -1,5 +1,6 @@
 ﻿using Org.BouncyCastle.Crypto.Parameters;
 using Org.BouncyCastle.Crypto;
+using System;
 
 namespace Enigma.Cryptography.BlockCiphers;
 
@@ -9,7 +10,7 @@ namespace Enigma.Cryptography.BlockCiphers;
 /// provides methods to create parameters for different cipher modes including ECB, CBC, 
 /// SIC (CTR mode), and GCM, with appropriate initialization vectors and authentication data.
 /// </summary>
-public class BlockCipherParametersFactory : IBlockCipherParametersFactory
+public sealed class BlockCipherParametersFactory : IBlockCipherParametersFactory
 {
     /// <inheritdoc />
     public ICipherParameters CreateEcbParameters(byte[] key)
@@ -25,9 +26,19 @@ public class BlockCipherParametersFactory : IBlockCipherParametersFactory
 
     /// <inheritdoc />
     public ICipherParameters CreateGcmParameters(byte[] key, byte[] nonce, int macSize = 128)
-        => new AeadParameters(new KeyParameter(key), macSize, nonce);
+    {
+        if (!GcmMacSize.IsValid(macSize))
+            throw new ArgumentException(GcmMacSize.RangeDescription, nameof(macSize));
+
+        return new AeadParameters(new KeyParameter(key), macSize, nonce);
+    }
 
     /// <inheritdoc />
     public ICipherParameters CreateGcmParameters(byte[] key, byte[] nonce, byte[] associatedText, int macSize = 128)
-        => new AeadParameters(new KeyParameter(key), macSize, nonce, associatedText);
+    {
+        if (!GcmMacSize.IsValid(macSize))
+            throw new ArgumentException(GcmMacSize.RangeDescription, nameof(macSize));
+
+        return new AeadParameters(new KeyParameter(key), macSize, nonce, associatedText);
+    }
 }

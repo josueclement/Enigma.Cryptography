@@ -119,7 +119,7 @@ public static class CertCommand
                     !string.IsNullOrEmpty(pfxPath), pfxPassword, "--pfx-password", "when --pfx is given");
 
                 AsymmetricCipherKeyPair keyPair = PublicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                IX509CertificateService service = X509Factory.CreateService(signerAlgorithm);
+                IX509CertificateService service = X509Factory.CreateX509CertificateService(signerAlgorithm);
                 X509Certificate certificate = service.GenerateSelfSignedCertificate(
                     keyPair, subject,
                     DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(validityDays),
@@ -188,7 +188,7 @@ public static class CertCommand
                 string signerAlgorithm = SignerAlgorithmFor(parseResult.GetValue(algoOption)!);
 
                 AsymmetricCipherKeyPair keyPair = PublicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                IX509CertificateService service = X509Factory.CreateService(signerAlgorithm);
+                IX509CertificateService service = X509Factory.CreateX509CertificateService(signerAlgorithm);
                 Pkcs10CertificationRequest csr = service.GenerateCsr(keyPair, subject);
 
                 string? outPath = parseResult.GetValue(outOption);
@@ -270,7 +270,7 @@ public static class CertCommand
                 int? keyUsage = ParseKeyUsage(parseResult.GetValue(keyUsageOption), isCa);
                 GeneralNames? sans = BuildSans(parseResult.GetValue(sanOption));
 
-                IX509CertificateService service = X509Factory.CreateService(signerAlgorithm);
+                IX509CertificateService service = X509Factory.CreateX509CertificateService(signerAlgorithm);
                 X509Certificate issued = service.IssueCertificate(
                     csr, caKeyPair, caCert.SubjectDN,
                     DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(validityDays),
@@ -333,7 +333,7 @@ public static class CertCommand
                 foreach (string path in parseResult.GetValue(caCertOption)!)
                     trusted.Add(LoadCertificate(path));
 
-                IX509CertificateService service = X509Factory.CreateService();
+                IX509CertificateService service = X509Factory.CreateX509CertificateService();
                 if (!service.ValidateChain(certificate, trusted))
                     throw new Org.BouncyCastle.Crypto.InvalidCipherTextException(
                         "The certificate chain did not validate against the supplied trust anchor(s).");
@@ -504,10 +504,10 @@ public static class CertCommand
 
     private static string SignerAlgorithmFor(string token) => token switch
     {
-        "sha1" => "SHA1WithRSA",
-        "sha256" => "SHA256WithRSA",
-        "sha384" => "SHA384WithRSA",
-        "sha512" => "SHA512WithRSA",
+        "sha1" => SignatureAlgorithms.Sha1WithRsa,
+        "sha256" => SignatureAlgorithms.Sha256WithRsa,
+        "sha384" => SignatureAlgorithms.Sha384WithRsa,
+        "sha512" => SignatureAlgorithms.Sha512WithRsa,
         _ => throw new UsageException($"Unknown signature algorithm '{token}'.")
     };
 

@@ -8,7 +8,7 @@ public class Base64ServiceTests
     private readonly Base64Service _service = new();
 
     [Fact]
-    public void RoundTrip()
+    public void EncodeDecode_RoundTrips()
     {
         var data = new byte[] { 1, 2, 3, 4, 5, 6, 7, 8, 9, 10 };
         var encoded = _service.Encode(data);
@@ -17,7 +17,7 @@ public class Base64ServiceTests
     }
 
     [Fact]
-    public void KnownVector()
+    public void Encode_KnownVector_MatchesExpected()
     {
         var data = "Hello, World!"u8.ToArray();
         var encoded = _service.Encode(data);
@@ -25,7 +25,7 @@ public class Base64ServiceTests
     }
 
     [Fact]
-    public void EmptyInput()
+    public void EncodeDecode_EmptyInput_ReturnsEmpty()
     {
         var encoded = _service.Encode([]);
         var decoded = _service.Decode(encoded);

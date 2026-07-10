@@ -12,7 +12,7 @@ namespace Enigma.Cryptography.BlockCiphers;
 /// <summary>
 /// Provides cryptographic operations for block ciphers
 /// </summary>
-public class BlockCipherService : IBlockCipherService
+public sealed class BlockCipherService : IBlockCipherService
 {
     private readonly Func<IBufferedCipher> _cipherFactory;
     private readonly int _bufferSize;
@@ -23,9 +23,10 @@ public class BlockCipherService : IBlockCipherService
     /// </summary>
     /// <param name="cipherFactory">Cipher factory</param>
     /// <param name="bufferSize">Buffer size. Default is 4096 bytes (4kB)</param>
-    public BlockCipherService(Func<IBufferedCipher> cipherFactory, int bufferSize = 4096)
+    /// <exception cref="ArgumentNullException"><paramref name="cipherFactory"/> is <c>null</c>.</exception>
+    public BlockCipherService(Func<IBufferedCipher> cipherFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
     {
-        _cipherFactory = cipherFactory;
+        _cipherFactory = cipherFactory ?? throw new ArgumentNullException(nameof(cipherFactory));
         _bufferSize = bufferSize;
         _arrayPool = ArrayPool<byte>.Shared;
     }
@@ -44,7 +45,7 @@ public class BlockCipherService : IBlockCipherService
     /// </list>
     /// </para>
     /// </remarks>
-    public BlockCipherService(string algorithmName, int bufferSize = 4096)
+    public BlockCipherService(string algorithmName, int bufferSize = CryptoDefaults.StreamBufferSize)
         : this(() => CipherUtilities.GetCipher(algorithmName), bufferSize) { }
     
     /// <inheritdoc />

@@ -20,7 +20,7 @@ public interface IMLKemServiceFactory
     /// approximately 128 bits of classical security and 64 bits of quantum security.
     /// It has the smallest key sizes and best performance among the ML-KEM variants.
     /// </remarks>
-    IMLKemService CreateKem512();
+    IMLKemService CreateKem512Service();
 
     /// <summary>
     /// Creates an ML-KEM service with security level 768.
@@ -31,7 +31,7 @@ public interface IMLKemServiceFactory
     /// approximately 192 bits of classical security and 96 bits of quantum security.
     /// It provides a balance between security and performance.
     /// </remarks>
-    IMLKemService CreateKem768();
+    IMLKemService CreateKem768Service();
 
     /// <summary>
     /// Creates an ML-KEM service with security level 1024.
@@ -42,5 +42,5 @@ public interface IMLKemServiceFactory
     /// approximately 256 bits of classical security and 128 bits of quantum security.
     /// It has the largest key sizes and lowest performance among the ML-KEM variants.
     /// </remarks>
-    IMLKemService CreateKem1024();
+    IMLKemService CreateKem1024Service();
 }

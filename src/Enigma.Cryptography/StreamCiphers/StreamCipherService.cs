@@ -12,7 +12,7 @@ namespace Enigma.Cryptography.StreamCiphers;
 /// <summary>
 /// Stream cipher service
 /// </summary>
-public class StreamCipherService : IStreamCipherService
+public sealed class StreamCipherService : IStreamCipherService
 {
     private readonly Func<IBufferedCipher> _cipherFactory;
     private readonly int _bufferSize;
@@ -23,9 +23,10 @@ public class StreamCipherService : IStreamCipherService
     /// </summary>
     /// <param name="cipherFactory">Cipher factory</param>
     /// <param name="bufferSize">Buffer size. Default is 4096 bytes (4kB)</param>
-    public StreamCipherService(Func<IBufferedCipher> cipherFactory, int bufferSize = 4096)
+    /// <exception cref="ArgumentNullException"><paramref name="cipherFactory"/> is <c>null</c>.</exception>
+    public StreamCipherService(Func<IBufferedCipher> cipherFactory, int bufferSize = CryptoDefaults.StreamBufferSize)
     {
-        _cipherFactory = cipherFactory;
+        _cipherFactory = cipherFactory ?? throw new ArgumentNullException(nameof(cipherFactory));
         _bufferSize = bufferSize;
         _arrayPool = ArrayPool<byte>.Shared;
     }

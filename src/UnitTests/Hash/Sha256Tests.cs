@@ -1,9 +1,9 @@
-﻿using Enigma.Cryptography.DataEncoding;
-using Enigma.Cryptography.Hash;
+﻿using Enigma.Cryptography.Hash;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.Hash;
@@ -12,7 +12,7 @@ public class Sha256Tests
 {
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvTest(byte[] data, byte[] expectedHash)
+    public async Task Hash_KnownVector_MatchesExpected(byte[] data, byte[] expectedHash)
     {
         var service = new HashServiceFactory().CreateSha256Service();
         
@@ -24,18 +24,11 @@ public class Sha256Tests
     
     public static IEnumerable<object[]> GetCsvValues()
     {
-        var hex = new HexService();
-        
-        return File.ReadAllLines(Path.Combine("Hash", "sha256.csv"))
-            .Skip(1)
-            .Select(line =>
+        return CsvData.Rows("Hash", "sha256.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    hex.Decode(values[0]), // data
-                    hex.Decode(values[1]) // expected hash
-                };
+                CsvData.Hex(v[0]), // data
+                CsvData.Hex(v[1]) // expected hash
             });
     }
 }

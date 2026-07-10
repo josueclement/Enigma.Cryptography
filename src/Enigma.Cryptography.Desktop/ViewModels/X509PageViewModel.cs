@@ -117,9 +117,12 @@ public class X509PageViewModel : PageViewModelBase
     public int SelectedKeySizeIndex { get; set => SetProperty(ref field, value); }
 
     public string[] SignatureAlgorithmOptions { get; } =
-        ["SHA256WithRSA", "SHA1WithRSA", "SHA384WithRSA", "SHA512WithRSA"];
+    [
+        SignatureAlgorithms.Sha256WithRsa, SignatureAlgorithms.Sha1WithRsa,
+        SignatureAlgorithms.Sha384WithRsa, SignatureAlgorithms.Sha512WithRsa
+    ];
 
-    /// <summary>Signature algorithm used to sign certificates and CSRs. Defaults to SHA256WithRSA.</summary>
+    /// <summary>Signature algorithm used to sign certificates and CSRs. Defaults to SHA256withRSA.</summary>
     public int SelectedSignatureAlgorithmIndex { get; set => SetProperty(ref field, value); }
 
     // Key-usage flags for the self-signed certificate. Defaults describe a CA that can issue and validate.
@@ -222,7 +225,7 @@ public class X509PageViewModel : PageViewModelBase
                 var (certificate, keyPair) = await Task.Run(() =>
                 {
                     var pair = _publicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                    var service = _x509Factory.CreateService(signatureAlgorithm);
+                    var service = _x509Factory.CreateX509CertificateService(signatureAlgorithm);
                     var cert = service.GenerateSelfSignedCertificate(
                         pair, subject,
                         DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(ValidityDays),
@@ -318,12 +321,15 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading certificate",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var certificate = X509Utils.LoadCertificateFromPem(fs);
+                var certificate = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    return X509Utils.LoadCertificateFromPem(fs);
+                });
                 SetLoadedCertificate(certificate);
-            }),
+            },
             "Certificate loaded (PEM).");
     }
 
@@ -337,12 +343,15 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading certificate",
             "Reading DER file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                var der = File.ReadAllBytes(path);
-                var certificate = X509Utils.LoadCertificate(der);
+                var certificate = await Task.Run(() =>
+                {
+                    var der = File.ReadAllBytes(path);
+                    return X509Utils.LoadCertificate(der);
+                });
                 SetLoadedCertificate(certificate);
-            }),
+            },
             "Certificate loaded (DER).");
     }
 
@@ -391,16 +400,19 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Importing PFX",
             "Reading PKCS#12 file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                var data = File.ReadAllBytes(path);
-                var (certificate, privateKey) = X509Utils.LoadFromPfx(data, password);
+                var (certificate, privateKey) = await Task.Run(() =>
+                {
+                    var data = File.ReadAllBytes(path);
+                    return X509Utils.LoadFromPfx(data, password);
+                });
                 _certificate = certificate;
                 _certificateKeyPair = new AsymmetricCipherKeyPair(certificate.GetPublicKey(), privateKey);
                 CertificatePemText = ToPem(certificate);
                 CertificateInfoText = DescribeCertificate(certificate);
                 UpdateCertificateStatus();
-            }),
+            },
             "PFX imported (certificate + private key).");
     }
 
@@ -461,7 +473,7 @@ public class X509PageViewModel : PageViewModelBase
                 var (csr, keyPair) = await Task.Run(() =>
                 {
                     var pair = _publicKeyFactory.CreateRsaService().GenerateKeyPair(keySize);
-                    var service = _x509Factory.CreateService(signatureAlgorithm);
+                    var service = _x509Factory.CreateX509CertificateService(signatureAlgorithm);
                     var request = service.GenerateCsr(pair, subject);
                     return (request, pair);
                 });
@@ -485,7 +497,7 @@ public class X509PageViewModel : PageViewModelBase
 
         try
         {
-            var valid = _x509Factory.CreateService(SignatureAlgorithm).VerifyCsr(csr);
+            var valid = _x509Factory.CreateX509CertificateService(SignatureAlgorithm).VerifyCsr(csr);
             if (valid)
             {
                 CsrVerifyResultText = "Valid — the CSR signature matches its public key.";
@@ -543,7 +555,7 @@ public class X509PageViewModel : PageViewModelBase
         try
         {
             GeneralNames? sans = BuildSans();
-            var service = _x509Factory.CreateService(SignatureAlgorithm);
+            var service = _x509Factory.CreateX509CertificateService(SignatureAlgorithm);
             var issued = service.IssueCertificate(
                 csr, caKeyPair, caCertificate.SubjectDN,
                 DateTime.UtcNow.AddDays(-1), DateTime.UtcNow.AddDays(ValidityDays),
@@ -580,7 +592,7 @@ public class X509PageViewModel : PageViewModelBase
 
         try
         {
-            var service = _x509Factory.CreateService(SignatureAlgorithm);
+            var service = _x509Factory.CreateX509CertificateService(SignatureAlgorithm);
             var valid = service.ValidateChain(issued, new[] { caCertificate });
             if (valid)
             {
@@ -613,10 +625,10 @@ public class X509PageViewModel : PageViewModelBase
 
     private string SignatureAlgorithm => SelectedSignatureAlgorithmIndex switch
     {
-        1 => "SHA1WithRSA",
-        2 => "SHA384WithRSA",
-        3 => "SHA512WithRSA",
-        _ => "SHA256WithRSA"
+        1 => SignatureAlgorithms.Sha1WithRsa,
+        2 => SignatureAlgorithms.Sha384WithRsa,
+        3 => SignatureAlgorithms.Sha512WithRsa,
+        _ => SignatureAlgorithms.Sha256WithRsa
     };
 
     private X509Name ParseSubject()

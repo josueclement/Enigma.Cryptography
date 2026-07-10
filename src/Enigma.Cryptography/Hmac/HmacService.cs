@@ -18,7 +18,7 @@ namespace Enigma.Cryptography.Hmac;
 /// A fresh <see cref="HMac"/> is created and initialized on every call, so a single instance is
 /// safe to reuse across sequential calls.
 /// </remarks>
-public class HmacService : IHmacService
+public sealed class HmacService : IHmacService
 {
     private readonly Func<IDigest> _digestFactory;
     private readonly byte[] _key;
@@ -32,7 +32,7 @@ public class HmacService : IHmacService
     /// <param name="key">The secret key. This array is caller-owned and is never cleared by the service.</param>
     /// <param name="bufferSize">Size of the buffer used for reading from input streams. Default is 4096 bytes.</param>
     /// <exception cref="ArgumentNullException"><paramref name="digestFactory"/> or <paramref name="key"/> is <c>null</c>.</exception>
-    public HmacService(Func<IDigest> digestFactory, byte[] key, int bufferSize = 4096)
+    public HmacService(Func<IDigest> digestFactory, byte[] key, int bufferSize = CryptoDefaults.StreamBufferSize)
     {
         _digestFactory = digestFactory ?? throw new ArgumentNullException(nameof(digestFactory));
         _key = key ?? throw new ArgumentNullException(nameof(key));

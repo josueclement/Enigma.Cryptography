@@ -1,9 +1,9 @@
-using Enigma.Cryptography.DataEncoding;
 using Enigma.Cryptography.Hmac;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.Hmac;
@@ -12,7 +12,7 @@ public class HmacSha512Tests
 {
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public async Task CsvTest(byte[] key, byte[] data, byte[] expectedHmac)
+    public async Task Compute_KnownVector_MatchesExpected(byte[] key, byte[] data, byte[] expectedHmac)
     {
         var service = new HmacServiceFactory().CreateHmacSha512Service(key);
 
@@ -31,19 +31,12 @@ public class HmacSha512Tests
 
     public static IEnumerable<object[]> GetCsvValues()
     {
-        var hex = new HexService();
-
-        return File.ReadAllLines(Path.Combine("Hmac", "hmac-sha512.csv"))
-            .Skip(1)
-            .Select(line =>
+        return CsvData.Rows("Hmac", "hmac-sha512.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    hex.Decode(values[0]), // key
-                    hex.Decode(values[1]), // data
-                    hex.Decode(values[2])  // expected hmac
-                };
+                CsvData.Hex(v[0]), // key
+                CsvData.Hex(v[1]), // data
+                CsvData.Hex(v[2])  // expected hmac
             });
     }
 }

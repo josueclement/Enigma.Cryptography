@@ -9,7 +9,7 @@ namespace UnitTests.PublicKey;
 public class RsaServiceTests
 {
     [Fact]
-    public void LoadPublicKey()
+    public void LoadKey_PublicKeyPem_ReturnsKey()
     {
         using var input = new FileStream(Path.Combine("PublicKey", "pub_key1.pem"), FileMode.Open, FileAccess.Read);
         var key = PemUtils.LoadKey(input);
@@ -18,7 +18,7 @@ public class RsaServiceTests
     }
 
     [Fact]
-    public void LoadPrivateKey()
+    public void LoadPrivateKey_EncryptedPem_ReturnsKey()
     {
         using var input = new FileStream(Path.Combine("PublicKey", "pk_key1.pem"), FileMode.Open, FileAccess.Read);
         var key = PemUtils.LoadPrivateKey(input, "test1234");
@@ -27,7 +27,7 @@ public class RsaServiceTests
     }
 
     [Fact]
-    public void SignVerify()
+    public void Verify_ValidSignature_ReturnsTrue()
     {
         var service = new PublicKeyServiceFactory().CreateRsaService();
         
@@ -43,7 +43,7 @@ public class RsaServiceTests
     }
 
     [Fact]
-    public void SignVerifyBadMessage()
+    public void Verify_WrongMessage_ReturnsFalse()
     {
         var service = new PublicKeyServiceFactory().CreateRsaService();
         

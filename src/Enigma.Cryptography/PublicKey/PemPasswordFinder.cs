@@ -6,7 +6,7 @@ namespace Enigma.Cryptography.PublicKey;
 /// <summary>
 /// PEM password finder implementation
 /// </summary>
-public class PemPasswordFinder : IPasswordFinder, IDisposable
+public sealed class PemPasswordFinder : IPasswordFinder, IDisposable
 {
     private readonly char[] _password;
     private bool _disposed;

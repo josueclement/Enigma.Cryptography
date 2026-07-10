@@ -212,15 +212,19 @@ public class PqcPageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading public key",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var key = PemUtils.LoadKey(fs);
-                if (key.IsPrivate)
-                    throw new InvalidOperationException("The PEM file contains a private key, not a public key.");
+                var key = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    var loaded = PemUtils.LoadKey(fs);
+                    if (loaded.IsPrivate)
+                        throw new InvalidOperationException("The PEM file contains a private key, not a public key.");
+                    return loaded;
+                });
                 _dsaPublicKey = key;
                 UpdateDsaKeyStatus();
-            }),
+            },
             "Public key loaded.");
     }
 
@@ -270,13 +274,16 @@ public class PqcPageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading private key",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var key = PemUtils.LoadPrivateKey(fs, password);
+                var key = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    return PemUtils.LoadPrivateKey(fs, password);
+                });
                 _dsaPrivateKey = key;
                 UpdateDsaKeyStatus();
-            }),
+            },
             "Private key loaded.");
     }
 
@@ -391,9 +398,9 @@ public class PqcPageViewModel : PageViewModelBase
 
     private IMLKemService CreateKemService() => SelectedKemLevelIndex switch
     {
-        0 => _kemFactory.CreateKem512(),
-        2 => _kemFactory.CreateKem1024(),
-        _ => _kemFactory.CreateKem768()
+        0 => _kemFactory.CreateKem512Service(),
+        2 => _kemFactory.CreateKem1024Service(),
+        _ => _kemFactory.CreateKem768Service()
     };
 
     private string KemLevelLabel => KemLevelOptions[Math.Clamp(SelectedKemLevelIndex, 0, KemLevelOptions.Length - 1)];
@@ -463,15 +470,19 @@ public class PqcPageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading public key",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var key = PemUtils.LoadKey(fs);
-                if (key.IsPrivate)
-                    throw new InvalidOperationException("The PEM file contains a private key, not a public key.");
+                var key = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    var loaded = PemUtils.LoadKey(fs);
+                    if (loaded.IsPrivate)
+                        throw new InvalidOperationException("The PEM file contains a private key, not a public key.");
+                    return loaded;
+                });
                 _kemPublicKey = key;
                 UpdateKemKeyStatus();
-            }),
+            },
             "Public key loaded.");
     }
 
@@ -521,13 +532,16 @@ public class PqcPageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading private key",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var key = PemUtils.LoadPrivateKey(fs, password);
+                var key = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    return PemUtils.LoadPrivateKey(fs, password);
+                });
                 _kemPrivateKey = key;
                 UpdateKemKeyStatus();
-            }),
+            },
             "Private key loaded.");
     }
 

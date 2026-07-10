@@ -74,7 +74,7 @@ public static class TotpCommand
                 OtpHashAlgorithm algorithm = OtpOptions.MapAlgorithm(parseResult.GetValue(algoOption)!);
                 int period = ResolvePeriod(parseResult.GetValue(periodOption));
 
-                ITotpService service = ServiceFactory.Create(secret, digits, period, algorithm);
+                ITotpService service = ServiceFactory.CreateTotpService(secret, digits, period, algorithm);
                 Console.Out.WriteLine(service.Generate());
                 return Task.CompletedTask;
             }, cancellationToken));
@@ -125,7 +125,7 @@ public static class TotpCommand
                     throw new UsageException("--window must be non-negative.");
                 string code = parseResult.GetValue(codeOption)!.Trim();
 
-                ITotpService service = ServiceFactory.Create(secret, digits, period, algorithm);
+                ITotpService service = ServiceFactory.CreateTotpService(secret, digits, period, algorithm);
                 if (!service.Verify(code, window, out long matchedStep))
                     throw new InvalidCipherTextException("The code did not match any time step in the window.");
 
@@ -153,7 +153,7 @@ public static class TotpCommand
 
                 // GetRemainingSeconds depends only on the period and the current time, not the secret,
                 // so a placeholder secret is used purely to construct the service via the library.
-                ITotpService service = ServiceFactory.Create(new byte[16], periodSeconds: period);
+                ITotpService service = ServiceFactory.CreateTotpService(new byte[16], periodSeconds: period);
                 Console.Out.WriteLine(service.GetRemainingSeconds().ToString(CultureInfo.InvariantCulture));
                 return Task.CompletedTask;
             }, cancellationToken));

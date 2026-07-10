@@ -31,16 +31,16 @@ records in `docs/done/<ID>.md`.
 | - PHASE08   | PQC commands                                           | DONE        | (in FEATURE-003.md)      |
 | - PHASE09   | X.509 commands + full CLI README                      | DONE        | (in FEATURE-003.md)      |
 | FEATURE-004 | Repository text/line-ending config (.gitattributes + .editorconfig) | DONE | docs/plan/FEATURE-004.md |
-| CODE-REVIEW-001 | Full-solution code review (library + CLI + Desktop + tests/build/docs) | TODO | docs/plan/CODE-REVIEW-001.md |
-| - PHASE01   | [High] Desktop off-UI-thread bound-state mutation      | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE02   | [High] Encoding.Default diverges across TFMs           | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE03   | [High] RSA PKCS#1 v1.5 only (no OAEP)                   | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE04   | [Medium] PBKDF2 hardwired to HMAC-SHA1                  | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE05   | [Medium] X.509 revocation off + swallowed exceptions   | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE06   | [Medium] Signer-algorithm magic-string casing          | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE07   | [Medium] Argument-validation gaps                      | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE08   | [Medium] Consistency & conventions                     | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE09   | [Medium] Build & process hygiene                       | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE10   | [Medium] Test coverage & quality                       | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE11   | [Low] App duplication (no shared layer)                | TODO | (in CODE-REVIEW-001.md) |
-| - PHASE12   | [Low] Docs & metadata                                  | TODO | (in CODE-REVIEW-001.md) |
+| CODE-REVIEW-001 | Full-solution code review (library + CLI + Desktop + tests/build/docs) | DONE | docs/plan/CODE-REVIEW-001.md |
+| - PHASE01   | [High] Desktop off-UI-thread bound-state mutation      | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE02   | [High] Encoding.Default diverges across TFMs           | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE03   | [High] RSA PKCS#1 v1.5 only (no OAEP)                   | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE04   | [Medium] PBKDF2 hardwired to HMAC-SHA1                  | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE05   | [Medium] X.509 revocation off + swallowed exceptions   | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE06   | [Medium] Signer-algorithm magic-string casing          | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE07   | [Medium] Argument-validation gaps                      | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE08   | [Medium] Consistency & conventions                     | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE09   | [Medium] Build & process hygiene                       | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE10   | [Medium] Test coverage & quality                       | DONE | (in CODE-REVIEW-001.md) |
+| - PHASE11   | [Low] App duplication (no shared layer)                | ABANDONED — deliberate "no shared layer" design tradeoff (CLI/Desktop dogfood the in-dev API independently, per CLAUDE.md); shared-helper extraction not worth the coupling. No replacement. | (in CODE-REVIEW-001.md) |
+| - PHASE12   | [Low] Docs & metadata                                  | ABANDONED — docs/metadata polish deprioritized; the low-severity cleanups are not worth tracking as a review finding right now. No replacement. | (in CODE-REVIEW-001.md) |

@@ -97,7 +97,7 @@ both take the identical option set.
 | `-k, --key <key>` | **(REQUIRED)** Secret key, encoded per `--key-encoding`. |
 | `--iv, --nonce <iv>` | IV (cbc) / nonce (sic, gcm), encoded per `--key-encoding`. Required for every mode except ecb. |
 | `--key-encoding <base32\|base64\|hex>` | Encoding of `--key`, `--iv/--nonce` and `--aad` (default hex). `[default: hex]` |
-| `--mac-size <mac-size>` | GCM authentication tag size in bits (default 128). Ignored for other modes. `[default: 128]` |
+| `--mac-size <mac-size>` | GCM authentication tag size in bits (default 128); must be a multiple of 8 between 32 and 128. Ignored for other modes. `[default: 128]` |
 | `--aad <aad>` | GCM additional authenticated data, encoded per `--key-encoding`. Ignored for other modes. |
 | _shared input options_ | `--in`, `--text`, `--value`, `--in-encoding`. |
 | _shared output options_ | `--out`, `--encoding` (`hex\|base64\|base32`), plus `--progress`. |
@@ -116,8 +116,9 @@ $ enigma-crypto block decrypt -a aes -m cbc \
 c2VjcmV0IG1lc3NhZ2U=
 ```
 
-For GCM, pass a 12-byte `--nonce`, optionally `--aad` and `--mac-size`; a wrong key, nonce, AAD, or tampered
-ciphertext makes decrypt fail with exit code 1.
+For GCM, pass a 12-byte `--nonce`, optionally `--aad` and `--mac-size` (a multiple of 8 between 32 and 128 bits;
+an out-of-range value is rejected with exit code 1); a wrong key, nonce, AAD, or tampered ciphertext makes
+decrypt fail with exit code 1.
 
 ### stream
 

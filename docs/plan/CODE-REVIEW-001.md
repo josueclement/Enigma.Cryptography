@@ -28,7 +28,7 @@ test suite green including any new tests the phase adds, roadmap + this plan upd
 
 ## PHASE01 — [High] Desktop: bound state mutated off the UI thread `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE
 
 **Finding.** Several Desktop async load/import paths mutate ViewModel-bound (`ObservableObject`)
 state *inside* `Task.Run`, i.e. on a worker thread, rather than after awaiting it on the UI thread.
@@ -54,7 +54,7 @@ the same pattern consistently across all three ViewModels.
 
 ## PHASE02 — [High] `Encoding.Default` diverges across target frameworks `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE
 
 **Finding.** `src/Enigma.Cryptography/Extensions/EncodingExtensions.cs:14` sets
 `DefaultEncoding = Encoding.Default`, and `GetString()` (:49) / `GetBytes()` (:100) fall back to it when
@@ -73,7 +73,8 @@ change as potentially breaking for existing netstandard2.0 consumers.
 
 ## PHASE03 — [High] RSA encryption offers only PKCS#1 v1.5 (no OAEP) `[additive]`
 
-**Status:** TODO
+**Status:** DONE — added `CreateRsaOaepService(RsaOaepHash, signerAlgorithm)` + `RsaOaepHash` enum;
+PKCS#1 `CreateRsaService` left intact. See `docs/done/CODE-REVIEW-001-PHASE03.md`.
 
 **Finding.** `src/Enigma.Cryptography/PublicKey/PublicKeyServiceFactory.cs:23` builds RSA encryption as
 `new Pkcs1Encoding(new RsaEngine())`. Only PKCS#1 v1.5 padding is available; no OAEP option is exposed.
@@ -87,7 +88,9 @@ compatibility. Additive — could alternatively be tracked as its own `FEATURE`.
 
 ## PHASE04 — [Medium] PBKDF2 hardwired to HMAC-SHA1 PRF `[additive]`
 
-**Status:** TODO
+**Status:** DONE — added selectable PRF via a `Pbkdf2Prf { HmacSha1, HmacSha256, HmacSha384, HmacSha512 }`
+enum and an optional `prf` parameter on `GenerateKey` (default `HmacSha1`, behavior unchanged). See
+`docs/done/CODE-REVIEW-001-PHASE04.md`.
 
 **Finding.** `src/Enigma.Cryptography/KDF/Pbkdf2Service.cs:32` uses BouncyCastle's
 `Pkcs5S2ParametersGenerator` with its default PRF (HMAC-SHA1); the XML doc confirms SHA-1 is the default.
@@ -100,7 +103,11 @@ forward. Keeping SHA-1 as the current default is additive; changing the default 
 
 ## PHASE05 — [Medium] X.509 validation: revocation off + over-broad exception swallowing `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — `ValidateChain` gained an optional `IEnumerable<X509Crl>? crls = null` (supplied → revocation
+on + CRLs checked; null/empty → unchanged), the no-revocation-by-default limitation is documented, and the
+two bare `catch {}` in `X509Utils` were narrowed (`IsCurrentlyValid` → `CertificateExpired/NotYetValidException`;
+`ExtractSubjectAlternativeNames` → `IOException`/`ArgumentException`/`InvalidOperationException`). See
+`docs/done/CODE-REVIEW-001-PHASE05.md`.
 
 **Finding.**
 - `src/Enigma.Cryptography/X509/X509CertificateService.cs:151` — `IsRevocationEnabled = false`: chain
@@ -117,7 +124,12 @@ Narrow the two `catch {}` blocks to the specific expected exception types so gen
 
 ## PHASE06 — [Medium] Signature-algorithm magic-string inconsistency `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — introduced `Enigma.Cryptography.SignatureAlgorithms` (public constants
+`Sha1WithRsa`/`Sha256WithRsa`/`Sha384WithRsa`/`Sha512WithRsa`), canonical lower-case-`with` casing
+(JCA/BouncyCastle standard names). All signer-algorithm magic strings across the library, CLI, Desktop,
+and the two X.509 tests now reference these constants; the X.509 side's former `WithRSA` casing is
+normalized (functionally identical — BouncyCastle resolves case-insensitively). See
+`docs/done/CODE-REVIEW-001-PHASE06.md`.
 
 **Finding.** The signer-algorithm string is cased two ways across the solution:
 - `"SHA256withRSA"` — `PublicKey/PublicKeyServiceFactory.cs:21`, `Cli/.../RsaCommand.cs:~278`,
@@ -135,7 +147,12 @@ and reference it everywhere. Internal-only change.
 
 ## PHASE07 — [Medium] Argument-validation gaps `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE — factory-delegate null-checks added across all service constructors that lacked them
+(BlockCipher/StreamCipher/Hash + PublicKey ×3, ML-DSA, ML-KEM); range checks on
+`PublicKeyService.GenerateKeyPair(keySize)` and Argon2 `iterations`/`parallelism`/`memoryPowOfTwo`;
+GCM MAC size validated by a shared `GcmMacSize` helper — library `CreateGcmParameters` throws
+`ArgumentException`, CLI throws `UsageException` fail-fast, Desktop rejects instead of coercing to 128.
+See `docs/done/CODE-REVIEW-001-PHASE07.md`.
 
 **Finding.**
 - GCM MAC size: unvalidated in the CLI (`Cli/.../Commands/BlockCipherCommand.cs`), and silently coerced
@@ -153,7 +170,16 @@ and reference it everywhere. Internal-only change.
 
 ## PHASE08 — [Medium] Consistency & conventions
 
-**Status:** TODO
+**Status:** DONE — applied #1 (new `IEncodingServiceFactory`/`EncodingServiceFactory`), #2 (factory-method
+renames: ML-KEM `CreateKemNNN`→`CreateKemNNNService`, OTP `Create`→`CreateHotpService`/`CreateTotpService`,
+X.509 `CreateService`→`CreateX509CertificateService`), #3 (`sealed` on all 34 concrete service/factory classes
++ `PemPasswordFinder`), #5 (`4096`→ public `CryptoDefaults.StreamBufferSize`), #6 (Argon2 raw `int`
+variant/version → `Argon2Variant`/`Argon2Version` enums), #7 (removed the dead, built-in-shadowed
+`WriteByte(byte)`/`ReadByte()` stream extensions). **Skipped** #4 (constructor-style unification — pure churn,
+and primary ctors conflict with PHASE07's validated ctors) and **deferred** #8 (DI `AddEnigmaCryptography()` —
+would add a new dependency to the core lib; recorded as a proposed follow-up FEATURE). #2/#3/#6 are breaking
+public-API changes; #1/#5 are additive; #7 removes shadowed dead code. See
+`docs/done/CODE-REVIEW-001-PHASE08.md`.
 
 **Finding** (the explicit "is everything consistent" ask; mostly Medium/Low, grouped):
 - **DataEncoding has no factory.** `Base64Service`/`HexService`/`Base32Service` implement
@@ -185,7 +211,17 @@ optionally ship a DI registration extension. Triage each sub-item at build time.
 
 ## PHASE09 — [Medium] Build & process hygiene
 
-**Status:** TODO
+**Status:** DONE — added `global.json` (SDK 10.0.100, rollForward latestFeature); introduced
+`Directory.Build.props` (shared Authors/Copyright/LangVersion/Nullable + solution-wide
+`TreatWarningsAsErrors` and `EnforceCodeStyleInBuild`) and `Directory.Packages.props` (Central Package
+Management — all `PackageReference` versions centralized); deleted `src/ConsoleApp1`; removed the
+library's `GeneratePackageOnBuild` (packaging is now explicit via `dotnet pack`); enriched `.editorconfig`
+(naming conventions + C# style/formatting, warning-level subset enforced at build). **Deviations:** the
+**CI/CD sub-item was declined by the user** — GitHub Actions workflows were implemented then removed at
+the user's request, so this repo ships no pipeline (and thus no CI build matrix / test gate / coverage
+gate / package signing); IDE0005 kept at `suggestion` (build-time IDE0005 needs `GenerateDocumentationFile`
+the apps/tests don't set). One code change: `Desktop/Program.cs` `sealed class` → `internal sealed class`
+(new IDE0040 rule). See `docs/done/CODE-REVIEW-001-PHASE09.md`.
 
 **Finding.**
 - **No CI/CD** (no `.github/`, no pipeline anywhere): no multi-TFM build matrix (which would also
@@ -212,7 +248,24 @@ delete `ConsoleApp1`; apply `TreatWarningsAsErrors` to the library + tests; enri
 
 ## PHASE10 — [Medium] Test coverage & quality
 
-**Status:** TODO
+**Status:** DONE — added a shared `Infrastructure/CsvData` test helper and refactored the 30 vector-driven
+test classes off their copy-pasted `File.ReadAllLines`/hex-decode boilerplate; standardized test-method
+names on `Subject_Scenario_Expectation` across the whole `UnitTests` project (the CSV theories plus 41
+further methods in DataEncoding/PublicKey/PQC/Extensions); hoisted the expensive RSA-2048/ML-DSA/ML-KEM key
+pairs + a self-signed cert into a shared `CryptoKeyPairFixture` (`IClassFixture`) for the
+argument-validation guards; and added two new xUnit v3 projects — `Enigma.Cryptography.Cli.Tests` (34 tests:
+`InputResolver`/`OutputWriter`/`OutputEncodingParser`/`CommandValidation`/`ExitCodes`) and
+`Enigma.Cryptography.Desktop.Tests` (37 lightweight headless tests: `InputEncodingHelper`, `RsaKeyStore`,
+construction of all 14 page ViewModels, `BlockCipher` computed props, `Keys` status) — both wired into the
+solution. Full suite: **1473** tests green (1402 + 34 + 37); solution build clean (0 warnings).
+**Deviations:** the **netstandard2.0/net48 execution leg was skipped** (user-approved) — it cannot run in
+this environment (no .NET Framework/Mono), the `Encoding.Default` divergence it targeted is a runtime-only
+.NET-Framework behavior already fixed to UTF-8 in PHASE02, and the CI matrix that would host it was declined
+in PHASE09; recorded as a follow-up needing a Windows/CI leg. **`EncodingExtensions` already had a dedicated
+test** (added in PHASE02), so that sub-item was pre-satisfied. Desktop coverage is the user-chosen
+"lightweight, no new deps" scope (hand-rolled Carbon service fakes; no Moq / Avalonia.Headless), so the
+async overlay/command happy-paths that build Avalonia controls are not exercised. See
+`docs/done/CODE-REVIEW-001-PHASE10.md`.
 
 **Finding.**
 - **CLI and Desktop are entirely untested** — the test project references only the core library. CLI I/O
@@ -236,7 +289,10 @@ standardize on `Subject_Scenario_Expectation`; hoist expensive keypair generatio
 
 ## PHASE11 — [Low] App duplication (cost of the deliberate "no shared layer")
 
-**Status:** TODO
+**Status:** ABANDONED — the CLI/Desktop duplication is a deliberate "no shared layer" design tradeoff:
+the two apps intentionally dogfood the in-development API independently (per CLAUDE.md), so extracting
+the shared helpers is not worth the coupling it would introduce. No replacement item. The original
+finding is retained below for the record.
 
 **Finding.** The intentional "no shared Tools layer" between CLI and Desktop has a concrete duplication
 cost:
@@ -256,7 +312,11 @@ without abandoning the deliberate no-heavy-layer design.
 
 ## PHASE12 — [Low] Docs & metadata
 
-**Status:** TODO
+**Status:** ABANDONED — docs/metadata polish deprioritized; the low-severity cleanups below
+(SECURITY.md, the v4.3.0 release-notes gap, stripping internal planning IDs from shipped XML docs,
+CONTRIBUTING/Desktop README, the SPDX license expression, gitignoring `settings.local.json`) are
+not worth tracking as a review finding right now. No replacement item. The original finding is
+retained below for the record.
 
 **Finding.**
 - **No `SECURITY.md`** — no vulnerability-disclosure policy, notable for a cryptography library.

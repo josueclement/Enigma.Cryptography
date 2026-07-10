@@ -10,9 +10,9 @@ namespace UnitTests.PQC;
 public class MLKemTests
 {
     [Fact]
-    public async Task CheckGoodKey()
+    public async Task Decapsulate_MatchingPrivateKey_RecoversSecret()
     {
-        var service = new MLKemServiceFactory().CreateKem1024();
+        var service = new MLKemServiceFactory().CreateKem1024Service();
         
         var privateKeyInput = new FileStream(Path.Combine("PQC", "kem1024_A_private.pem"), FileMode.Open, FileAccess.Read);
         var privateKey = PemUtils.LoadPrivateKey(privateKeyInput, "test1234");
@@ -26,9 +26,9 @@ public class MLKemTests
     }
     
     [Fact]
-    public async Task CheckBadKey()
+    public async Task Decapsulate_WrongPrivateKey_DoesNotRecoverSecret()
     {
-        var service = new MLKemServiceFactory().CreateKem1024();
+        var service = new MLKemServiceFactory().CreateKem1024Service();
         
         var privateKeyInput = new FileStream(Path.Combine("PQC", "kem1024_B_private.pem"), FileMode.Open, FileAccess.Read);
         var privateKey = PemUtils.LoadPrivateKey(privateKeyInput, "test1234");
