@@ -28,7 +28,7 @@ test suite green including any new tests the phase adds, roadmap + this plan upd
 
 ## PHASE01 — [High] Desktop: bound state mutated off the UI thread `[behavioral]`
 
-**Status:** TODO
+**Status:** DONE
 
 **Finding.** Several Desktop async load/import paths mutate ViewModel-bound (`ObservableObject`)
 state *inside* `Task.Run`, i.e. on a worker thread, rather than after awaiting it on the UI thread.

@@ -318,12 +318,15 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading certificate",
             "Reading PEM file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                using var fs = File.OpenRead(path);
-                var certificate = X509Utils.LoadCertificateFromPem(fs);
+                var certificate = await Task.Run(() =>
+                {
+                    using var fs = File.OpenRead(path);
+                    return X509Utils.LoadCertificateFromPem(fs);
+                });
                 SetLoadedCertificate(certificate);
-            }),
+            },
             "Certificate loaded (PEM).");
     }
 
@@ -337,12 +340,15 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Loading certificate",
             "Reading DER file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                var der = File.ReadAllBytes(path);
-                var certificate = X509Utils.LoadCertificate(der);
+                var certificate = await Task.Run(() =>
+                {
+                    var der = File.ReadAllBytes(path);
+                    return X509Utils.LoadCertificate(der);
+                });
                 SetLoadedCertificate(certificate);
-            }),
+            },
             "Certificate loaded (DER).");
     }
 
@@ -391,16 +397,19 @@ public class X509PageViewModel : PageViewModelBase
         await RunBusyAsync(
             "Importing PFX",
             "Reading PKCS#12 file...",
-            () => Task.Run(() =>
+            async () =>
             {
-                var data = File.ReadAllBytes(path);
-                var (certificate, privateKey) = X509Utils.LoadFromPfx(data, password);
+                var (certificate, privateKey) = await Task.Run(() =>
+                {
+                    var data = File.ReadAllBytes(path);
+                    return X509Utils.LoadFromPfx(data, password);
+                });
                 _certificate = certificate;
                 _certificateKeyPair = new AsymmetricCipherKeyPair(certificate.GetPublicKey(), privateKey);
                 CertificatePemText = ToPem(certificate);
                 CertificateInfoText = DescribeCertificate(certificate);
                 UpdateCertificateStatus();
-            }),
+            },
             "PFX imported (certificate + private key).");
     }
 
