@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsLengthValueTests
 {
     [Fact]
-    public void ReadWriteLengthValue()
+    public void WriteThenRead_LengthValue_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteLengthValue([0, 1, 254, 255]);
@@ -19,7 +19,7 @@ public class StreamExtensionsLengthValueTests
     }
 
     [Fact]
-    public async Task ReadWriteLengthValueAsync()
+    public async Task WriteThenReadAsync_LengthValue_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteLengthValueAsync([0, 1, 254, 255], TestContext.Current.CancellationToken);

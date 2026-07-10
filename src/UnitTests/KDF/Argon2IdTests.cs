@@ -9,7 +9,7 @@ public class Argon2IdTests
 {
     [Theory]
     [MemberData(nameof(GetTestValues))]
-    public void KeyGenerationTest(
+    public void GenerateKey_KnownVector_MatchesExpected(
         int size,
         byte[] passwordBytes,
         byte[] salt,

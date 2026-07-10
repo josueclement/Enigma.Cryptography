@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsBoolTests
 {
     [Fact]
-    public void ReadWriteBool()
+    public void WriteThenRead_Bool_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteBool(false);
@@ -23,7 +23,7 @@ public class StreamExtensionsBoolTests
     }
 
     [Fact]
-    public async Task ReadWriteBoolAsync()
+    public async Task WriteThenReadAsync_Bool_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteBoolAsync(false, TestContext.Current.CancellationToken);

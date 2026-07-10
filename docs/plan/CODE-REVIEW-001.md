@@ -248,7 +248,24 @@ delete `ConsoleApp1`; apply `TreatWarningsAsErrors` to the library + tests; enri
 
 ## PHASE10 — [Medium] Test coverage & quality
 
-**Status:** TODO
+**Status:** DONE — added a shared `Infrastructure/CsvData` test helper and refactored the 30 vector-driven
+test classes off their copy-pasted `File.ReadAllLines`/hex-decode boilerplate; standardized test-method
+names on `Subject_Scenario_Expectation` across the whole `UnitTests` project (the CSV theories plus 41
+further methods in DataEncoding/PublicKey/PQC/Extensions); hoisted the expensive RSA-2048/ML-DSA/ML-KEM key
+pairs + a self-signed cert into a shared `CryptoKeyPairFixture` (`IClassFixture`) for the
+argument-validation guards; and added two new xUnit v3 projects — `Enigma.Cryptography.Cli.Tests` (34 tests:
+`InputResolver`/`OutputWriter`/`OutputEncodingParser`/`CommandValidation`/`ExitCodes`) and
+`Enigma.Cryptography.Desktop.Tests` (37 lightweight headless tests: `InputEncodingHelper`, `RsaKeyStore`,
+construction of all 14 page ViewModels, `BlockCipher` computed props, `Keys` status) — both wired into the
+solution. Full suite: **1473** tests green (1402 + 34 + 37); solution build clean (0 warnings).
+**Deviations:** the **netstandard2.0/net48 execution leg was skipped** (user-approved) — it cannot run in
+this environment (no .NET Framework/Mono), the `Encoding.Default` divergence it targeted is a runtime-only
+.NET-Framework behavior already fixed to UTF-8 in PHASE02, and the CI matrix that would host it was declined
+in PHASE09; recorded as a follow-up needing a Windows/CI leg. **`EncodingExtensions` already had a dedicated
+test** (added in PHASE02), so that sub-item was pre-satisfied. Desktop coverage is the user-chosen
+"lightweight, no new deps" scope (hand-rolled Carbon service fakes; no Moq / Avalonia.Headless), so the
+async overlay/command happy-paths that build Avalonia controls are not exercised. See
+`docs/done/CODE-REVIEW-001-PHASE10.md`.
 
 **Finding.**
 - **CLI and Desktop are entirely untested** — the test project references only the core library. CLI I/O

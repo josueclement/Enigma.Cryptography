@@ -3,9 +3,9 @@ using Enigma.Cryptography.Otp;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Text;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.Otp;
@@ -161,18 +161,12 @@ public class TotpTests
 
     public static IEnumerable<object[]> GetCsvValues()
     {
-        return File.ReadAllLines(Path.Combine("Otp", "totp.csv"))
-            .Skip(1)
-            .Where(line => !string.IsNullOrWhiteSpace(line))
-            .Select(line =>
+        return CsvData.Rows("Otp", "totp.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    values[0],                                           // algorithm
-                    long.Parse(values[1], CultureInfo.InvariantCulture), // time (unix seconds)
-                    values[2]                                            // expected code
-                };
+                v[0],                                           // algorithm
+                long.Parse(v[1], CultureInfo.InvariantCulture), // time (unix seconds)
+                v[2]                                            // expected code
             });
     }
 }

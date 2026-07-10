@@ -8,7 +8,7 @@ public class HexServiceTests
     private readonly HexService _service = new();
 
     [Fact]
-    public void RoundTrip()
+    public void EncodeDecode_RoundTrips()
     {
         var data = new byte[] { 0xDE, 0xAD, 0xBE, 0xEF };
         var encoded = _service.Encode(data);
@@ -17,7 +17,7 @@ public class HexServiceTests
     }
 
     [Fact]
-    public void KnownVector()
+    public void Encode_KnownVector_MatchesExpected()
     {
         var data = new byte[] { 0x48, 0x65, 0x6C, 0x6C, 0x6F };
         var encoded = _service.Encode(data);
@@ -25,7 +25,7 @@ public class HexServiceTests
     }
 
     [Fact]
-    public void EmptyInput()
+    public void EncodeDecode_EmptyInput_ReturnsEmpty()
     {
         var encoded = _service.Encode([]);
         var decoded = _service.Decode(encoded);

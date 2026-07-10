@@ -1,8 +1,7 @@
-﻿using Enigma.Cryptography.DataEncoding;
-using Enigma.Cryptography.Padding;
+﻿using Enigma.Cryptography.Padding;
 using System.Collections.Generic;
-using System.IO;
 using System.Linq;
+using UnitTests.Infrastructure;
 using Xunit;
 
 namespace UnitTests.Padding;
@@ -11,7 +10,7 @@ public class Pkcs7PaddingTests
 {
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public void CsvPadTest(byte[] data, byte[] paddedData)
+    public void Pad_KnownVector_MatchesExpected(byte[] data, byte[] paddedData)
     {
         var service = new PaddingServiceFactory().CreatePkcs7Service();
         
@@ -22,7 +21,7 @@ public class Pkcs7PaddingTests
     
     [Theory]
     [MemberData(nameof(GetCsvValues))]
-    public void CsvUnpadTest(byte[] data, byte[] paddedData)
+    public void Unpad_KnownVector_MatchesExpected(byte[] data, byte[] paddedData)
     {
         var service = new PaddingServiceFactory().CreatePkcs7Service();
         
@@ -33,18 +32,11 @@ public class Pkcs7PaddingTests
     
     public static IEnumerable<object[]> GetCsvValues()
     {
-        var hex = new HexService();
-        
-        return File.ReadAllLines(Path.Combine("Padding", "pkcs7.csv"))
-            .Skip(1)
-            .Select(line =>
+        return CsvData.Rows("Padding", "pkcs7.csv")
+            .Select(v => new object[]
             {
-                var values = line.Split(',');
-                return new object[]
-                {
-                    hex.Decode(values[0]), // data
-                    hex.Decode(values[1]), // padded
-                };
+                CsvData.Hex(v[0]), // data
+                CsvData.Hex(v[1]), // padded
             });
     }
 }

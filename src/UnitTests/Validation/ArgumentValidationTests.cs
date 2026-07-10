@@ -20,8 +20,10 @@ using Xunit;
 
 namespace UnitTests.Validation;
 
-public class ArgumentValidationTests
+public class ArgumentValidationTests(CryptoKeyPairFixture fixture) : IClassFixture<CryptoKeyPairFixture>
 {
+    private readonly CryptoKeyPairFixture _fixture = fixture;
+
     // S5 - RandomUtils
     [Fact]
     public void RandomUtils_ZeroSize_Throws()
@@ -165,8 +167,7 @@ public class ArgumentValidationTests
     public void PublicKey_EncryptNullData_Throws()
     {
         var service = new PublicKeyServiceFactory().CreateRsaService();
-        var keyPair = service.GenerateKeyPair(2048);
-        Assert.Throws<ArgumentNullException>(() => service.Encrypt(null!, keyPair.Public));
+        Assert.Throws<ArgumentNullException>(() => service.Encrypt(null!, _fixture.RsaKeyPair.Public));
     }
 
     [Fact]
@@ -181,8 +182,7 @@ public class ArgumentValidationTests
     public void MLDsa_SignNullData_Throws()
     {
         var service = new MLDsaServiceFactory().CreateDsa44Service();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Sign(null!, keyPair.Private));
+        Assert.Throws<ArgumentNullException>(() => service.Sign(null!, _fixture.MLDsaKeyPair.Private));
     }
 
     [Fact]
@@ -196,8 +196,7 @@ public class ArgumentValidationTests
     public void MLDsa_VerifyNullSignature_Throws()
     {
         var service = new MLDsaServiceFactory().CreateDsa44Service();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Verify(new byte[] { 1 }, null!, keyPair.Public));
+        Assert.Throws<ArgumentNullException>(() => service.Verify(new byte[] { 1 }, null!, _fixture.MLDsaKeyPair.Public));
     }
 
     // S5 - MLKemService
@@ -212,8 +211,7 @@ public class ArgumentValidationTests
     public void MLKem_DecapsulateNullEncapsulation_Throws()
     {
         var service = new MLKemServiceFactory().CreateKem512Service();
-        var keyPair = service.GenerateKeyPair();
-        Assert.Throws<ArgumentNullException>(() => service.Decapsulate(null!, keyPair.Private));
+        Assert.Throws<ArgumentNullException>(() => service.Decapsulate(null!, _fixture.MLKemKeyPair.Private));
     }
 
     [Fact]
@@ -231,9 +229,7 @@ public class ArgumentValidationTests
     [Fact]
     public void PemUtils_SaveKeyNullOutput_Throws()
     {
-        var service = new PublicKeyServiceFactory().CreateRsaService();
-        var keyPair = service.GenerateKeyPair(2048);
-        Assert.Throws<ArgumentNullException>(() => PemUtils.SaveKey(keyPair.Public, null!));
+        Assert.Throws<ArgumentNullException>(() => PemUtils.SaveKey(_fixture.RsaKeyPair.Public, null!));
     }
 
     [Fact]
@@ -262,9 +258,8 @@ public class ArgumentValidationTests
     public void X509_GenerateSelfSigned_NullSubject_Throws()
     {
         var service = new X509CertificateServiceFactory().CreateX509CertificateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
-            service.GenerateSelfSignedCertificate(keyPair, null!,
+            service.GenerateSelfSignedCertificate(_fixture.RsaKeyPair, null!,
                 DateTime.UtcNow, DateTime.UtcNow.AddYears(1)));
     }
 
@@ -280,9 +275,8 @@ public class ArgumentValidationTests
     public void X509_GenerateCsr_NullSubject_Throws()
     {
         var service = new X509CertificateServiceFactory().CreateX509CertificateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
-            service.GenerateCsr(keyPair, null!));
+            service.GenerateCsr(_fixture.RsaKeyPair, null!));
     }
 
     [Fact]
@@ -312,32 +306,21 @@ public class ArgumentValidationTests
     [Fact]
     public void X509Utils_SaveCertificateToPem_NullOutput_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        Assert.Throws<ArgumentNullException>(() => X509Utils.SaveCertificateToPem(cert, null!));
+        Assert.Throws<ArgumentNullException>(() => X509Utils.SaveCertificateToPem(_fixture.RsaSelfSignedCertificate, null!));
     }
 
     [Fact]
     public void X509Utils_ExportToPfx_NullCert_Throws()
     {
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
         Assert.Throws<ArgumentNullException>(() =>
-            X509Utils.ExportToPfx("alias", null!, keyPair.Private, "pass"));
+            X509Utils.ExportToPfx("alias", null!, _fixture.RsaKeyPair.Private, "pass"));
     }
 
     [Fact]
     public void X509Utils_ExportToPfx_NullPassword_Throws()
     {
-        var service = new X509CertificateServiceFactory().CreateX509CertificateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
         Assert.Throws<ArgumentNullException>(() =>
-            X509Utils.ExportToPfx("alias", cert, keyPair.Private, null!));
+            X509Utils.ExportToPfx("alias", _fixture.RsaSelfSignedCertificate, _fixture.RsaKeyPair.Private, null!));
     }
 
     [Fact]
@@ -364,11 +347,7 @@ public class ArgumentValidationTests
     public void X509_ValidateChain_NullTrustAnchors_Throws()
     {
         var service = new X509CertificateServiceFactory().CreateX509CertificateService();
-        var keyPair = new PublicKeyServiceFactory().CreateRsaService().GenerateKeyPair(2048);
-        var cert = service.GenerateSelfSignedCertificate(keyPair,
-            new Org.BouncyCastle.Asn1.X509.X509Name("CN=Test"),
-            DateTime.UtcNow, DateTime.UtcNow.AddYears(1));
-        Assert.Throws<ArgumentNullException>(() => service.ValidateChain(cert, null!));
+        Assert.Throws<ArgumentNullException>(() => service.ValidateChain(_fixture.RsaSelfSignedCertificate, null!));
     }
 
     // S4 - ReadLengthValue max length

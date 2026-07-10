@@ -8,7 +8,7 @@ namespace UnitTests.Extensions;
 public class StreamExtensionsBytesTests
 {
     [Fact]
-    public async Task ReadWriteByteAsync()
+    public async Task WriteThenReadAsync_Byte_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteByteAsync(byte.MaxValue, TestContext.Current.CancellationToken);
@@ -23,7 +23,7 @@ public class StreamExtensionsBytesTests
     }
 
     [Fact]
-    public void ReadWriteBytes()
+    public void WriteThenRead_Bytes_RoundTrips()
     {
         using var output = new MemoryStream();
         output.WriteBytes([0, 1, 254, 255]);
@@ -35,7 +35,7 @@ public class StreamExtensionsBytesTests
     }
 
     [Fact]
-    public async Task ReadWriteBytesAsync()
+    public async Task WriteThenReadAsync_Bytes_RoundTrips()
     {
         using var output = new MemoryStream();
         await output.WriteBytesAsync([0, 1, 254, 255], TestContext.Current.CancellationToken);

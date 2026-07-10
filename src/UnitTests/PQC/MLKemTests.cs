@@ -10,7 +10,7 @@ namespace UnitTests.PQC;
 public class MLKemTests
 {
     [Fact]
-    public async Task CheckGoodKey()
+    public async Task Decapsulate_MatchingPrivateKey_RecoversSecret()
     {
         var service = new MLKemServiceFactory().CreateKem1024Service();
         
@@ -26,7 +26,7 @@ public class MLKemTests
     }
     
     [Fact]
-    public async Task CheckBadKey()
+    public async Task Decapsulate_WrongPrivateKey_DoesNotRecoverSecret()
     {
         var service = new MLKemServiceFactory().CreateKem1024Service();
         
