@@ -1,9 +1,15 @@
 # Enigma.Cryptography
 
+[![NuGet](https://img.shields.io/nuget/v/Enigma.Cryptography.svg)](https://www.nuget.org/packages/Enigma.Cryptography)
+[![Downloads](https://img.shields.io/nuget/dt/Enigma.Cryptography.svg)](https://www.nuget.org/packages/Enigma.Cryptography)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
 A comprehensive .NET cryptography library built on top of [BouncyCastle.Cryptography](https://github.com/bcgit/bc-csharp), providing a clean and easy-to-use API for common cryptographic operations.
 
 - [Bouncy Castle GitHub repository](https://github.com/bcgit/bc-csharp)
 - [Bouncy Castle Official website](https://www.bouncycastle.org/download/bouncy-castle-c/)
+
+> **What's new in 4.4** — HMAC (SHA-1/256/512), one-time passwords (HOTP / TOTP with `otpauth://` provisioning), and RFC 4648 Base32 encoding. Purely additive — no breaking changes from 4.3. See the [release notes](RELEASENOTES.md).
 
 ## Features
 
@@ -13,9 +19,11 @@ A comprehensive .NET cryptography library built on top of [BouncyCastle.Cryptogr
 - **Post-Quantum Cryptography** — ML-DSA (CRYSTALS-Dilithium) and ML-KEM (CRYSTALS-Kyber)
 - **X.509 Certificates** — Self-signed generation, CSR creation, certificate issuance, PEM/DER/PFX support, chain validation
 - **Hashing** — MD5, SHA-1, SHA-256, SHA-512, SHA-3
+- **HMAC** — HMAC-SHA1, HMAC-SHA256, HMAC-SHA512 (byte-array and streaming)
+- **One-Time Passwords** — HOTP (RFC 4226), TOTP (RFC 6238), and `otpauth://` provisioning URIs
 - **Key Derivation** — PBKDF2 and Argon2
 - **Padding** — PKCS7, ISO 7816-4, X9.23
-- **Data Encoding** — Base64 and hexadecimal encoding/decoding
+- **Data Encoding** — Base64, hexadecimal, and Base32 (RFC 4648) encoding/decoding
 
 ## Async, progress reporting & cancellation
 
@@ -415,6 +423,93 @@ var hash = await service.HashAsync(input);
 
 ---
 
+## HMAC
+
+### Supported algorithms
+
+| Algorithm   | Output Size (bits) |
+|-------------|--------------------|
+| HMAC-SHA1   | 160                |
+| HMAC-SHA256 | 256                |
+| HMAC-SHA512 | 512                |
+
+### Classes
+
+- `HmacService` — HMAC computation service (synchronous `byte[]` and async streaming)
+- `HmacServiceFactory` — `IHmacService` factory
+
+### Usage
+
+```csharp
+var key = "shared-secret".GetUtf8Bytes();
+var service = new HmacServiceFactory().CreateHmacSha256Service(key);
+
+// Byte array
+var mac = service.ComputeHmac("message".GetUtf8Bytes());
+
+// Streaming
+using var input = new MemoryStream("message".GetUtf8Bytes());
+var macFromStream = await service.ComputeHmacAsync(input);
+
+// The key is caller-owned; clear it when no longer needed
+Array.Clear(key, 0, key.Length);
+```
+
+---
+
+## One-Time Passwords (HOTP / TOTP)
+
+Counter-based (HOTP, RFC 4226) and time-based (TOTP, RFC 6238) one-time passwords, plus `otpauth://`
+provisioning URIs for enrolling authenticator apps. QR-code image generation is out of scope.
+
+### Classes
+
+- `HotpService` / `HotpServiceFactory` — HOTP (RFC 4226), counter-based
+- `TotpService` / `TotpServiceFactory` — TOTP (RFC 6238), time-based
+- `OtpProvisioning` — Static helpers: secret generation, otpauth URI build/parse
+- `OtpAuthParameters` — Parsed otpauth URI parameters
+- `OtpHashAlgorithm` — HMAC algorithm selector (`Sha1`, `Sha256`, `Sha512`)
+
+### TOTP example
+
+```csharp
+var hotpFactory = new HotpServiceFactory(new HmacServiceFactory());
+
+// Enroll: generate a secret and build a provisioning URI for the authenticator app
+var secret = OtpProvisioning.GenerateSecret();
+var uri = OtpProvisioning.BuildUri("Example", "alice@example.com", secret);
+// otpauth://totp/Example:alice%40example.com?secret=...&issuer=Example&algorithm=SHA1&digits=6&period=30
+
+// Generate and verify codes
+var totp = new TotpServiceFactory(hotpFactory).Create(secret);
+var code = totp.Generate();
+var isValid = totp.Verify(code); // default drift window of ±1 time step
+
+// Reject replays using the matched time step
+if (totp.Verify(code, window: 1, out var matchedStep))
+{
+    // accept only if matchedStep is greater than the last accepted step, then store it
+}
+
+// Seconds remaining before the current code rolls over
+var remaining = totp.GetRemainingSeconds();
+
+// The secret is caller-owned; clear it when no longer needed
+Array.Clear(secret, 0, secret.Length);
+```
+
+### HOTP example
+
+```csharp
+var secret = OtpProvisioning.GenerateSecret();
+var service = new HotpServiceFactory(new HmacServiceFactory()).Create(secret);
+
+var code = service.Generate(counter: 0);
+var isValid = service.Verify(code, counter: 0, window: 1);
+```
+
+---
+
 ## Key Derivation (KDF)
 
 ### Classes
@@ -456,11 +551,12 @@ Array.Clear(passwordData, 0, passwordData.Length);
 
 ### Supported schemes
 
-| Scheme      | Standard          | Notes                                    |
-|-------------|-------------------|------------------------------------------|
-| PKCS7       | RFC 5652          | Most widely used padding scheme.         |
-| ISO 7816-4  | ISO/IEC 7816-4    | Used in smart card applications.         |
-| X9.23       | ANSI X9.23        | Also known as PKCS#5 zero-byte padding.  |
+| Scheme      | Standard          | Notes                                                                    |
+|-------------|-------------------|--------------------------------------------------------------------------|
+| PKCS7       | RFC 5652          | Most widely used padding scheme.                                         |
+| ISO 7816-4  | ISO/IEC 7816-4    | Used in smart card applications.                                         |
+| ISO 10126   | ISO/IEC 10126     | Pads with random bytes; the final byte holds the pad length. Withdrawn/legacy. |
+| X9.23       | ANSI X9.23        | Pads with zero bytes; the final byte holds the pad length.               |
 
 ### Classes
 
@@ -488,6 +584,7 @@ var unpadded = service.Unpad(padded, blockSize: 16);
 
 - `Base64Service` — Base64 encoding/decoding service
 - `HexService` — Hexadecimal encoding/decoding service
+- `Base32Service` — Base32 (RFC 4648) encoding/decoding service (padded `Encode`; `Decode` tolerant of case, whitespace, and missing padding)
 
 ### Usage
 
@@ -503,6 +600,11 @@ var hexDecoded = hex.Decode(hexEncoded);
 var base64 = new Base64Service();
 var base64Encoded = base64.Encode(data);
 var base64Decoded = base64.Decode(base64Encoded);
+
+// Base32 encoding
+var base32 = new Base32Service();
+var base32Encoded = base32.Encode(data);
+var base32Decoded = base32.Decode(base32Encoded);
 ```
 
 With extension methods:
@@ -515,6 +617,9 @@ var hexDecoded = hexEncoded.FromHexString();
 
 var base64Encoded = data.ToBase64String();
 var base64Decoded = base64Encoded.FromBase64String();
+
+var base32Encoded = data.ToBase32String();
+var base32Decoded = base32Encoded.FromBase32String();
 ```
 
 ---

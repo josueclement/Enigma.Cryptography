@@ -1,3 +1,36 @@
+# Enigma.Cryptography v4.4.0 Release Notes
+
+## New Features
+
+TOTP support (FEATURE-001), built from reusable primitives that follow the library's Service+Factory conventions:
+
+- **Base32 encoding (RFC 4648)** — `Base32Service` (`IEncodingService`) with canonical padded `Encode` and a tolerant `Decode` (ignores letter case, embedded whitespace, and missing padding). Surfaced through `EncodingExtensions` as `ToBase32String()` / `FromBase32String()`.
+- **HMAC module** — `HmacService` / `HmacServiceFactory` providing HMAC-SHA1, HMAC-SHA256, and HMAC-SHA512, with both a synchronous `byte[]` API and an async streaming API (`IProgress<int>` + `CancellationToken`, `ArrayPool<byte>` buffering), mirroring `HashService`. Keys are caller-owned.
+- **HOTP (RFC 4226)** — `HotpService` / `HotpServiceFactory` for counter-based one-time passwords: dynamic truncation, a configurable digit count (4–9), a forward look-ahead window, and constant-time verification that can report the matched counter.
+- **TOTP (RFC 6238)** — `TotpService` / `TotpServiceFactory` composed on HOTP via a time-to-counter mapping: a configurable time step, a symmetric drift window, a matched-time-step overload for replay protection, and `GetRemainingSeconds`.
+- **otpauth provisioning** — `OtpProvisioning` static helpers to generate secrets and build/parse `otpauth://totp/` URIs (returning `OtpAuthParameters`), plus the `OtpHashAlgorithm` selector. QR-code image generation is out of scope (it would require a new dependency).
+
+Secrets and keys are caller-owned throughout these modules (never cloned or cleared), consistent with the KDF convention.
+
+## Test Coverage
+
+- **Base32** — RFC 4648 §10 vectors (both directions), round-trip, tolerant decode, and invalid-character handling.
+- **HMAC** — RFC 2202 (HMAC-SHA1) and RFC 4231 (HMAC-SHA256/512) vectors; sync and async paths verified to agree.
+- **HOTP** — RFC 4226 Appendix D vectors (counters 0–9), plus window, matched-counter, and argument-guard tests.
+- **TOTP** — RFC 6238 Appendix B vectors for all three algorithms (SHA1/256/512 with their distinct 20/32/64-byte seeds), plus window, matched-step, `GetRemainingSeconds`, and argument-guard tests.
+- **Provisioning** — otpauth URI known-vector, build↔parse round-trip, secret generation, and parse-error tests.
+
+## Compatibility
+
+- **No breaking changes.** v4.4.0 is a purely additive, drop-in upgrade from v4.3.0 — no source or binary breaks. All new functionality lives in new namespaces (`Enigma.Cryptography.Hmac`, `Enigma.Cryptography.Otp`) plus a new `Base32Service` in `Enigma.Cryptography.DataEncoding`. The only pre-existing type touched is `EncodingExtensions`, which gained `ToBase32String()` / `FromBase32String()` without altering any existing member.
+- **Target frameworks unchanged** — `netstandard2.0` and `net8.0`.
+
+## Version
+
+- Bumped from `4.3.0` to `4.4.0`.
+
+---
+
 # Enigma.Cryptography v4.2.0 Release Notes
 
 ## Security Fixes

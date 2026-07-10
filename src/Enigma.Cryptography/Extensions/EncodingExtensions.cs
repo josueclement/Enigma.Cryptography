@@ -10,6 +10,7 @@ public static class EncodingExtensions
 {
     private static readonly Base64Service Base64Service = new();
     private static readonly HexService HexService = new();
+    private static readonly Base32Service Base32Service = new();
     private static readonly Encoding DefaultEncoding = Encoding.Default;
 
     /// <summary>
@@ -31,7 +32,14 @@ public static class EncodingExtensions
         /// <returns>Hex string</returns>
         public string ToHexString()
             => HexService.Encode(bytes);
-        
+
+        /// <summary>
+        /// Encode bytes to base32 string (RFC 4648, padded)
+        /// </summary>
+        /// <returns>Base32 string</returns>
+        public string ToBase32String()
+            => Base32Service.Encode(bytes);
+
         /// <summary>
         /// Decodes all the bytes in the specified byte array into a string
         /// </summary>
@@ -75,7 +83,14 @@ public static class EncodingExtensions
         /// <returns>Bytes</returns>
         public byte[] FromHexString()
             => HexService.Decode(str);
-    
+
+        /// <summary>
+        /// Decode base32 string to bytes (RFC 4648; tolerant of case, whitespace and missing padding)
+        /// </summary>
+        /// <returns>Bytes</returns>
+        public byte[] FromBase32String()
+            => Base32Service.Decode(str);
+
         /// <summary>
         /// Encodes all the characters in the specified string into a sequence of bytes
         /// </summary>
