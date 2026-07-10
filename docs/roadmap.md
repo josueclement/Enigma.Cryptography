@@ -17,7 +17,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE04   | KDF (PBKDF2 + Argon2) pages                            | DONE        | (in FEATURE-002.md)      |
 | - PHASE05   | Encoding & utilities (Encoding/Random/Padding/Stream) | DONE        | (in FEATURE-002.md)      |
 | - PHASE06   | OTP (HOTP/TOTP/provisioning) page                     | DONE        | (in FEATURE-002.md)      |
-| - PHASE07   | Asymmetric — Keys & RSA pages                          | TODO        | (in FEATURE-002.md)      |
+| - PHASE07   | Asymmetric — Keys & RSA pages                          | DONE        | (in FEATURE-002.md)      |
 | - PHASE08   | PQC (ML-DSA + ML-KEM) pages                            | TODO        | (in FEATURE-002.md)      |
 | - PHASE09   | X.509 certificates page                               | TODO        | (in FEATURE-002.md)      |
 | FEATURE-003 | CLI app `enigma-crypto` (all library functionality)   | TODO        | docs/plan/FEATURE-003.md |

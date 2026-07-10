@@ -1,5 +1,6 @@
 using Carbon.Avalonia.Desktop.Services;
 using Enigma.Cryptography.BlockCiphers;
+using Enigma.Cryptography.Desktop.Helpers;
 using Enigma.Cryptography.Desktop.Models;
 using Enigma.Cryptography.Desktop.ViewModels;
 using Enigma.Cryptography.Desktop.Views;
@@ -8,6 +9,7 @@ using Enigma.Cryptography.Hmac;
 using Enigma.Cryptography.KDF;
 using Enigma.Cryptography.Otp;
 using Enigma.Cryptography.Padding;
+using Enigma.Cryptography.PublicKey;
 using Enigma.Cryptography.StreamCiphers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -55,6 +57,10 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<IPaddingServiceFactory, PaddingServiceFactory>();
             _ = services.AddSingleton<IHotpServiceFactory, HotpServiceFactory>();
             _ = services.AddSingleton<ITotpServiceFactory, TotpServiceFactory>();
+            _ = services.AddSingleton<IPublicKeyServiceFactory, PublicKeyServiceFactory>();
+
+            // In-memory RSA key material shared between the Keys and RSA pages (see RsaKeyStore).
+            _ = services.AddSingleton<RsaKeyStore>();
         }
 
         /// <summary>
@@ -75,6 +81,8 @@ public static class ServiceCollectionExtensions
             _ = services.AddTransient<PaddingPageView>();
             _ = services.AddTransient<StreamToolsPageView>();
             _ = services.AddTransient<OtpPageView>();
+            _ = services.AddTransient<KeysPageView>();
+            _ = services.AddTransient<RsaPageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
@@ -88,6 +96,8 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<PaddingPageViewModel>();
             _ = services.AddSingleton<StreamToolsPageViewModel>();
             _ = services.AddSingleton<OtpPageViewModel>();
+            _ = services.AddSingleton<KeysPageViewModel>();
+            _ = services.AddSingleton<RsaPageViewModel>();
         }
     }
 }

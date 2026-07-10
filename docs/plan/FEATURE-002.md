@@ -142,7 +142,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   `HmacServiceFactory`→`HotpServiceFactory`→`TotpServiceFactory` + `OtpProvisioning`.
 - **Acceptance**: RFC spot-check code; URI build↔parse round-trip (manual); build clean.
 
-### PHASE07 — Asymmetric: Keys & RSA — Status: TODO
+### PHASE07 — Asymmetric: Keys & RSA — Status: DONE
 - **Keys** page: generate RSA key pair (size), save/load PEM public & private keys (optional password
   encryption) via `PublicKeyServiceFactory` + `PemUtils`.
 - **RSA** operations page: encrypt/decrypt (PKCS#1) and sign/verify (SHA1/256/384/512withRSA) using loaded

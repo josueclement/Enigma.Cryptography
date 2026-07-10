@@ -135,6 +135,22 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(OtpPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "Keys",
+            IconData = IconService.CreateGeometry(Icon.lock_key_open, IconType.regular),
+            PageType = typeof(KeysPageView),
+            PageViewModelType = typeof(KeysPageViewModel)
+        });
+
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "RSA",
+            IconData = IconService.CreateGeometry(Icon.shield_check, IconType.regular),
+            PageType = typeof(RsaPageView),
+            PageViewModelType = typeof(RsaPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();
