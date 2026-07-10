@@ -7,9 +7,10 @@ namespace Enigma.Cryptography.Cli;
 /// Builds the <c>enigma-crypto</c> command tree. Each library module contributes one
 /// subcommand group; the scaffolding phase wired the root command plus a <c>rand</c> smoke
 /// command, the symmetric-cipher phase adds the <c>block</c> and <c>stream</c> groups, the
-/// hashing phase adds the <c>hash</c> and <c>hmac</c> commands, and the KDF phase adds the
-/// <c>kdf</c> group. Later phases add the remaining groups, reusing the shared I/O and validation
-/// helpers established here.
+/// hashing phase adds the <c>hash</c> and <c>hmac</c> commands, the KDF phase adds the
+/// <c>kdf</c> group, and the encoding &amp; utilities phase adds the <c>encode</c>/<c>decode</c>,
+/// <c>pad</c>/<c>unpad</c>, and <c>container</c> commands. Later phases add the remaining groups,
+/// reusing the shared I/O and validation helpers established here.
 /// </summary>
 public static class CliApplication
 {
@@ -28,6 +29,11 @@ public static class CliApplication
         root.Subcommands.Add(HashCommand.Create());
         root.Subcommands.Add(HmacCommand.Create());
         root.Subcommands.Add(KdfCommand.Create());
+        root.Subcommands.Add(EncodeCommand.Create());
+        root.Subcommands.Add(DecodeCommand.Create());
+        root.Subcommands.Add(PadCommand.CreatePad());
+        root.Subcommands.Add(PadCommand.CreateUnpad());
+        root.Subcommands.Add(ContainerCommand.Create());
         root.Subcommands.Add(RandCommand.Create());
         return root;
     }

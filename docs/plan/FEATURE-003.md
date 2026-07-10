@@ -102,7 +102,7 @@ from PHASE01, and calling the library factories directly.
 - `kdf pbkdf2` and `kdf argon2`.
 - **Acceptance**: stable derived key for fixed inputs; clean.
 
-### PHASE05 — Encoding & utilities — Status: TODO
+### PHASE05 — Encoding & utilities — Status: DONE
 - `encode`/`decode` (base64/hex/base32), `rand`, `pad`/`unpad`, `container build|inspect`.
 - **Acceptance**: `echo -n hi | enigma-crypto encode base64` and decode round-trip; pad↔unpad; clean.
 
