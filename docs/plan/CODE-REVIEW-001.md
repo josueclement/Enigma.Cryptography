@@ -88,7 +88,9 @@ compatibility. Additive — could alternatively be tracked as its own `FEATURE`.
 
 ## PHASE04 — [Medium] PBKDF2 hardwired to HMAC-SHA1 PRF `[additive]`
 
-**Status:** TODO
+**Status:** DONE — added selectable PRF via a `Pbkdf2Prf { HmacSha1, HmacSha256, HmacSha384, HmacSha512 }`
+enum and an optional `prf` parameter on `GenerateKey` (default `HmacSha1`, behavior unchanged). See
+`docs/done/CODE-REVIEW-001-PHASE04.md`.
 
 **Finding.** `src/Enigma.Cryptography/KDF/Pbkdf2Service.cs:32` uses BouncyCastle's
 `Pkcs5S2ParametersGenerator` with its default PRF (HMAC-SHA1); the XML doc confirms SHA-1 is the default.

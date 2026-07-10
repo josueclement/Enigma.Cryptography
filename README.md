@@ -585,6 +585,10 @@ var salt = "5775ada0513d7d7d7316de8d72d1f4d2".FromHexString();
 
 // Derive a 32-byte key from a password and salt
 var key = service.GenerateKey(size: 32, password: "yourpassword", salt);
+
+// Select the PRF (HMAC digest); defaults to HMAC-SHA-1 for compatibility,
+// HMAC-SHA-256 or stronger is recommended for new use.
+var key256 = service.GenerateKey(size: 32, password: "yourpassword", salt, prf: Pbkdf2Prf.HmacSha256);
 ```
 
 ### Argon2 example

@@ -3,6 +3,7 @@
 ## Security Hardening
 
 - **RSA-OAEP encryption (CODE-REVIEW-001)** — new `PublicKeyServiceFactory.CreateRsaOaepService(RsaOaepHash oaepHash = Sha256, string signerAlgorithm = "SHA256withRSA")` exposes OAEP padding (the modern recommendation) alongside the existing PKCS#1 v1.5 `CreateRsaService`. The OAEP digest — used for both the OAEP hash and the MGF1 mask generation — is selectable via the new `RsaOaepHash` enum (`Sha1`, `Sha256`, `Sha384`, `Sha512`), defaulting to SHA-256. The PKCS#1 v1.5 API is unchanged and remains available for compatibility.
+- **Selectable PBKDF2 PRF (CODE-REVIEW-001)** — `IPbkdf2Service.GenerateKey` gains an optional `Pbkdf2Prf prf` parameter selecting the pseudorandom function (HMAC digest) via the new `Pbkdf2Prf` enum (`HmacSha1`, `HmacSha256`, `HmacSha384`, `HmacSha512`). It defaults to `HmacSha1` so existing behavior is unchanged; `HmacSha256` or stronger is recommended for new use. (Adding the optional parameter is source-compatible but changes the compiled signature — recompile consumers.)
 
 ---
 
