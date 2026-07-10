@@ -1,6 +1,6 @@
 # FEATURE-004 — Repository text/line-ending configuration
 
-**Status:** TODO · Single-phase · Suggested build branch `feature/feature-004-git-text-normalization`
+**Status:** DONE · Single-phase · Suggested build branch `feature/feature-004-git-text-normalization`
 
 ## Objective
 

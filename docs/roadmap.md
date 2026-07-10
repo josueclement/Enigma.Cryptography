@@ -30,4 +30,4 @@ records in `docs/done/<ID>.md`.
 | - PHASE07   | RSA commands                                           | DONE        | (in FEATURE-003.md)      |
 | - PHASE08   | PQC commands                                           | DONE        | (in FEATURE-003.md)      |
 | - PHASE09   | X.509 commands + full CLI README                      | DONE        | (in FEATURE-003.md)      |
-| FEATURE-004 | Repository text/line-ending config (.gitattributes + .editorconfig) | TODO | docs/plan/FEATURE-004.md |
+| FEATURE-004 | Repository text/line-ending config (.gitattributes + .editorconfig) | DONE | docs/plan/FEATURE-004.md |
