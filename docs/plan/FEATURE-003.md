@@ -114,7 +114,7 @@ from PHASE01, and calling the library factories directly.
 - `rsa keygen|encrypt|decrypt|sign|verify` with PEM key I/O (`--key-password`).
 - **Acceptance**: keygen→encrypt→decrypt and sign→verify round-trips (verify-fail → exit 1); clean.
 
-### PHASE08 — PQC — Status: TODO
+### PHASE08 — PQC — Status: DONE
 - `mldsa keygen|sign|verify`, `mlkem keygen|encapsulate|decapsulate` (levels 44/65/87, 512/768/1024).
 - **Acceptance**: sign→verify and encapsulate→decapsulate round-trips per level; clean.
 
