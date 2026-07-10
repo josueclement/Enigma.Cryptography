@@ -1,0 +1,12 @@
+# Enigma.Cryptography — Roadmap
+
+Single registry of all tracked work items. Details live in `docs/plan/<ID>.md`; completion
+records in `docs/done/<ID>.md`.
+
+| ID          | Title                                                  | Status | Plan                     |
+|-------------|-------------------------------------------------------|--------|--------------------------|
+| FEATURE-001 | TOTP support (HMAC, Base32, HOTP, TOTP, provisioning)  | TODO   | docs/plan/FEATURE-001.md |
+| - PHASE01   | Base32 encoder                                         | TODO   | (in FEATURE-001.md)      |
+| - PHASE02   | HMAC module                                            | TODO   | (in FEATURE-001.md)      |
+| - PHASE03   | HOTP module                                            | TODO   | (in FEATURE-001.md)      |
+| - PHASE04   | TOTP module + provisioning + docs/version             | TODO   | (in FEATURE-001.md)      |
