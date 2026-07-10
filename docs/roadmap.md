@@ -42,5 +42,5 @@ records in `docs/done/<ID>.md`.
 | - PHASE08   | [Medium] Consistency & conventions                     | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE09   | [Medium] Build & process hygiene                       | DONE | (in CODE-REVIEW-001.md) |
 | - PHASE10   | [Medium] Test coverage & quality                       | DONE | (in CODE-REVIEW-001.md) |
-| - PHASE11   | [Low] App duplication (no shared layer)                | TODO | (in CODE-REVIEW-001.md) |
+| - PHASE11   | [Low] App duplication (no shared layer)                | ABANDONED — deliberate "no shared layer" design tradeoff (CLI/Desktop dogfood the in-dev API independently, per CLAUDE.md); shared-helper extraction not worth the coupling. No replacement. | (in CODE-REVIEW-001.md) |
 | - PHASE12   | [Low] Docs & metadata                                  | TODO | (in CODE-REVIEW-001.md) |

@@ -289,7 +289,10 @@ standardize on `Subject_Scenario_Expectation`; hoist expensive keypair generatio
 
 ## PHASE11 — [Low] App duplication (cost of the deliberate "no shared layer")
 
-**Status:** TODO
+**Status:** ABANDONED — the CLI/Desktop duplication is a deliberate "no shared layer" design tradeoff:
+the two apps intentionally dogfood the in-development API independently (per CLAUDE.md), so extracting
+the shared helpers is not worth the coupling it would introduce. No replacement item. The original
+finding is retained below for the record.
 
 **Finding.** The intentional "no shared Tools layer" between CLI and Desktop has a concrete duplication
 cost:
