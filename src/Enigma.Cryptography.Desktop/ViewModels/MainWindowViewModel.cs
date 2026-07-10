@@ -87,6 +87,14 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(HmacPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "KDF",
+            IconData = IconService.CreateGeometry(Icon.password, IconType.regular),
+            PageType = typeof(KdfPageView),
+            PageViewModelType = typeof(KdfPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();

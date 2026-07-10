@@ -14,7 +14,7 @@ records in `docs/done/<ID>.md`.
 | - PHASE01   | Scaffolding & shell (nav, DI, theme/config, logging)  | DONE        | (in FEATURE-002.md)      |
 | - PHASE02   | Symmetric ciphers (Block + Stream) pages              | DONE        | (in FEATURE-002.md)      |
 | - PHASE03   | Hashing & HMAC pages                                   | DONE        | (in FEATURE-002.md)      |
-| - PHASE04   | KDF (PBKDF2 + Argon2) pages                            | TODO        | (in FEATURE-002.md)      |
+| - PHASE04   | KDF (PBKDF2 + Argon2) pages                            | DONE        | (in FEATURE-002.md)      |
 | - PHASE05   | Encoding & utilities (Encoding/Random/Padding/Stream) | TODO        | (in FEATURE-002.md)      |
 | - PHASE06   | OTP (HOTP/TOTP/provisioning) page                     | TODO        | (in FEATURE-002.md)      |
 | - PHASE07   | Asymmetric — Keys & RSA pages                          | TODO        | (in FEATURE-002.md)      |

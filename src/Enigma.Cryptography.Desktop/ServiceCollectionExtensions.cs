@@ -5,6 +5,7 @@ using Enigma.Cryptography.Desktop.ViewModels;
 using Enigma.Cryptography.Desktop.Views;
 using Enigma.Cryptography.Hash;
 using Enigma.Cryptography.Hmac;
+using Enigma.Cryptography.KDF;
 using Enigma.Cryptography.StreamCiphers;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -47,6 +48,8 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<IStreamCipherServiceFactory, StreamCipherServiceFactory>();
             _ = services.AddSingleton<IHashServiceFactory, HashServiceFactory>();
             _ = services.AddSingleton<IHmacServiceFactory, HmacServiceFactory>();
+            _ = services.AddSingleton<IPbkdf2ServiceFactory, Pbkdf2ServiceFactory>();
+            _ = services.AddSingleton<IArgon2ServiceFactory, Argon2ServiceFactory>();
         }
 
         /// <summary>
@@ -61,6 +64,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddTransient<StreamCipherPageView>();
             _ = services.AddTransient<HashPageView>();
             _ = services.AddTransient<HmacPageView>();
+            _ = services.AddTransient<KdfPageView>();
 
             _ = services.AddSingleton<MainWindowViewModel>();
             _ = services.AddSingleton<HomePageViewModel>();
@@ -68,6 +72,7 @@ public static class ServiceCollectionExtensions
             _ = services.AddSingleton<StreamCipherPageViewModel>();
             _ = services.AddSingleton<HashPageViewModel>();
             _ = services.AddSingleton<HmacPageViewModel>();
+            _ = services.AddSingleton<KdfPageViewModel>();
         }
     }
 }

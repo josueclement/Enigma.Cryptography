@@ -122,7 +122,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
 - **HMAC** page: SHA1/256/512; key input; file-or-text; hex/Base64 output; progress + cancel.
 - **Acceptance**: known-vector spot check (manual); build clean.
 
-### PHASE04 — KDF — Status: TODO
+### PHASE04 — KDF — Status: DONE
 - **KDF** page with PBKDF2 (size, password, salt, iterations — default 600 000) and Argon2 (size, password,
   salt, iterations, parallelism, memory pow-of-two, variant d/i/id, version) selectable; derived-key output
   hex/Base64; salt can be generated via the Random helper.
