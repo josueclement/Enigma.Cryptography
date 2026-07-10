@@ -136,7 +136,7 @@ view (Transient) + VM (Singleton) in `AddPagesAndViewModels()`, and adds a `Navi
   values (developer-oriented).
 - **Acceptance**: encode→decode and pad→unpad round-trips (manual); build clean.
 
-### PHASE06 — OTP — Status: TODO
+### PHASE06 — OTP — Status: DONE
 - **OTP** page: HOTP generate/verify; TOTP generate/verify/remaining-seconds; secret generation; otpauth
   URI build & parse. Selectors for digits (4–9), period, algorithm (SHA1/256/512), issuer/account. Composes
   `HmacServiceFactory`→`HotpServiceFactory`→`TotpServiceFactory` + `OtpProvisioning`.

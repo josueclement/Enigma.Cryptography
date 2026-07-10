@@ -1,0 +1,145 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Enigma.Cryptography.Desktop.ViewModels"
+             xmlns:carbon="using:Carbon.Avalonia.Desktop.Controls"
+             xmlns:editors="using:Carbon.Avalonia.Desktop.Controls.Editors"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="700" d:DesignHeight="900"
+             x:Class="Enigma.Cryptography.Desktop.Views.OtpPageView"
+             x:DataType="vm:OtpPageViewModel">
+
+  <ScrollViewer>
+    <StackPanel Margin="24" Spacing="16" MaxWidth="800" HorizontalAlignment="Stretch">
+      <TextBlock Text="One-Time Passwords (OTP)" FontSize="24" FontWeight="SemiBold" />
+      <TextBlock Text="Generate and verify HOTP (RFC 4226, counter-based) and TOTP (RFC 6238, time-based) codes from a shared secret, and build or parse otpauth:// provisioning URIs for authenticator apps."
+                 Opacity="0.7" TextWrapping="Wrap" />
+
+      <!-- Mode -->
+      <carbon:SettingsCardExpander Header="Mode"
+                                  Description="Counter-based (HOTP) or time-based (TOTP)"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Mode" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding ModeOptions}"
+                    SelectedIndex="{Binding SelectedModeIndex}"
+                    HorizontalAlignment="Stretch" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Secret -->
+      <carbon:SettingsCardExpander Header="Shared Secret"
+                                  Description="The secret shared with the authenticator; Base32 is the usual format"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <TextBlock Text="Secret encoding" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding SecretEncodingOptions}"
+                    SelectedIndex="{Binding SelectedSecretEncodingIndex}"
+                    HorizontalAlignment="Stretch" />
+          <editors:TextEditor Title="Secret"
+                              Text="{Binding SecretText}"
+                              PlaceholderText="Enter the secret, or generate one"
+                              HasValidationError="{Binding SecretHasError}"
+                              ValidationErrorMessage="Enter a valid secret">
+            <editors:TextEditor.ActionContent>
+              <Button Content="Generate" Command="{Binding GenerateSecretCommand}"
+                      Classes="borderless" Padding="4,2" />
+            </editors:TextEditor.ActionContent>
+          </editors:TextEditor>
+          <editors:IntEditor Title="Secret size (bytes, for Generate)"
+                             Value="{Binding SecretSizeBytes}"
+                             PlaceholderText="20" />
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Parameters -->
+      <carbon:SettingsCardExpander Header="Parameters"
+                                  Description="Digits, algorithm and the mode-specific factor"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:IntEditor Title="Digits (4-9)"
+                             Value="{Binding Digits}"
+                             PlaceholderText="6" />
+          <TextBlock Text="Algorithm" FontWeight="SemiBold" />
+          <ComboBox ItemsSource="{Binding AlgorithmOptions}"
+                    SelectedIndex="{Binding SelectedAlgorithmIndex}"
+                    HorizontalAlignment="Stretch" />
+
+          <!-- HOTP parameters -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowHotp}">
+            <editors:IntEditor Title="Counter"
+                               Value="{Binding CounterValue}"
+                               PlaceholderText="0" />
+          </StackPanel>
+
+          <!-- TOTP parameters -->
+          <StackPanel Spacing="12" IsVisible="{Binding ShowTotp}">
+            <editors:IntEditor Title="Period (seconds)"
+                               Value="{Binding PeriodSeconds}"
+                               PlaceholderText="30" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Generate -->
+      <carbon:SettingsCardExpander Header="Generate Code"
+                                  Description="Produce the code for the current factor"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Code"
+                              Text="{Binding GeneratedCode}"
+                              IsReadOnly="True"
+                              PlaceholderText="Generated code appears here" />
+          <TextBlock Text="{Binding RemainingSecondsText}"
+                     Opacity="0.7"
+                     IsVisible="{Binding ShowTotp}" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Generate code" Command="{Binding GenerateCodeCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Verify -->
+      <carbon:SettingsCardExpander Header="Verify Code"
+                                  Description="Check a code against the secret, tolerating drift"
+                                  IsExpanded="True">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Code to verify"
+                              Text="{Binding VerifyCodeInput}"
+                              PlaceholderText="Enter a code" />
+          <editors:IntEditor Title="Window (steps; HOTP look-ahead / TOTP each side)"
+                             Value="{Binding VerificationWindow}"
+                             PlaceholderText="1" />
+          <editors:TextEditor Title="Result"
+                              Text="{Binding VerifyResultText}"
+                              IsReadOnly="True"
+                              PlaceholderText="Verification result appears here" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Verify code" Command="{Binding VerifyCodeCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+
+      <!-- Provisioning -->
+      <carbon:SettingsCardExpander Header="Provisioning URI (otpauth://totp)"
+                                  Description="Build a URI for authenticator apps, or parse one to fill the fields above">
+        <StackPanel Spacing="12">
+          <editors:TextEditor Title="Issuer (optional)"
+                              Text="{Binding Issuer}"
+                              PlaceholderText="e.g. Example Corp" />
+          <editors:TextEditor Title="Account name"
+                              Text="{Binding AccountName}"
+                              PlaceholderText="e.g. alice@example.com" />
+          <editors:MultiLineTextEditor Title="URI"
+                                      Text="{Binding OtpUri}"
+                                      PlaceholderText="otpauth://totp/... — built here, or paste one to parse"
+                                      MinHeight="70" />
+          <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+            <Button Content="Parse URI" Command="{Binding ParseUriCommand}" />
+            <Button Content="Build URI" Command="{Binding BuildUriCommand}" Classes="accent" />
+          </StackPanel>
+        </StackPanel>
+      </carbon:SettingsCardExpander>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

@@ -127,6 +127,14 @@ public class MainWindowViewModel : ObservableObject
             PageViewModelType = typeof(StreamToolsPageViewModel)
         });
 
+        Navigation.Items.Add(new NavigationItem
+        {
+            Header = "OTP",
+            IconData = IconService.CreateGeometry(Icon.clock, IconType.regular),
+            PageType = typeof(OtpPageView),
+            PageViewModelType = typeof(OtpPageViewModel)
+        });
+
         var firstPage = _services.GetRequiredService<HomePageView>();
         firstPage.DataContext = _services.GetRequiredService<HomePageViewModel>();
         Navigation.NavigateToAsync(firstPage).GetAwaiter().GetResult();
