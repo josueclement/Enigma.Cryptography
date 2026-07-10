@@ -6,8 +6,8 @@
     <PackageId>Enigma.Cryptography</PackageId>
     <Title>Enigma.Cryptography — .NET Cryptography Library</Title>
     <Version>4.4.0</Version>
-    <Description>A comprehensive .NET cryptography library built on BouncyCastle.Cryptography, providing block ciphers (AES, DES, Blowfish, ...), stream ciphers (ChaCha20, Salsa20), RSA public-key cryptography, post-quantum cryptography (ML-DSA, ML-KEM), X.509 certificates (generation, CSR, issuance, PFX, chain validation), hashing (SHA-2, SHA-3), key derivation (PBKDF2, Argon2), padding schemes, and data encoding utilities.</Description>
-    <PackageTags>enigma cryptography bouncycastle aes chacha20 salsa20 rsa pqc ml-dsa ml-kem x509 certificate csr pfx sha hash pbkdf2 argon2 encryption signing dotnet open-source</PackageTags>
+    <Description>A comprehensive .NET cryptography library built on BouncyCastle.Cryptography, providing block ciphers (AES, DES, Blowfish, ...), stream ciphers (ChaCha20, Salsa20), RSA public-key cryptography, post-quantum cryptography (ML-DSA, ML-KEM), X.509 certificates (generation, CSR, issuance, PFX, chain validation), hashing (SHA-2, SHA-3), HMAC (SHA-1/256/512), one-time passwords (HOTP, TOTP, otpauth provisioning), key derivation (PBKDF2, Argon2), padding schemes, and data encoding utilities (Base64, hex, Base32).</Description>
+    <PackageTags>enigma cryptography bouncycastle aes chacha20 salsa20 rsa pqc ml-dsa ml-kem x509 certificate csr pfx sha hash hmac otp hotp totp base32 pbkdf2 argon2 encryption signing dotnet open-source</PackageTags>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE.md</PackageLicenseFile>
     <RepositoryUrl>https://github.com/josueclement/Enigma.Cryptography</RepositoryUrl>

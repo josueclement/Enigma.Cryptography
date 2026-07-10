@@ -63,6 +63,11 @@ The apps are `IsPackable=false`; only the core library is published to NuGet.
   `Encoding` argument to preserve the old behavior. Dedicated `EncodingExtensions` unit tests were
   added.
 
+## Compatibility
+
+- **No breaking changes.** v4.4.0 is a purely additive, drop-in upgrade from v4.3.0 — no source or binary breaks. All new functionality lives in new namespaces (`Enigma.Cryptography.Hmac`, `Enigma.Cryptography.Otp`) plus a new `Base32Service` in `Enigma.Cryptography.DataEncoding`. The only pre-existing type touched is `EncodingExtensions`, which gained `ToBase32String()` / `FromBase32String()` without altering any existing member.
+- **Target frameworks unchanged** — `netstandard2.0` and `net8.0`.
+
 ## Version
 
 - Bumped from `4.3.0` to `4.4.0`.

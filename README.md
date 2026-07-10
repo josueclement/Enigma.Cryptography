@@ -1,9 +1,15 @@
 # Enigma.Cryptography
 
+[![NuGet](https://img.shields.io/nuget/v/Enigma.Cryptography.svg)](https://www.nuget.org/packages/Enigma.Cryptography)
+[![Downloads](https://img.shields.io/nuget/dt/Enigma.Cryptography.svg)](https://www.nuget.org/packages/Enigma.Cryptography)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE.md)
+
 A comprehensive .NET cryptography library built on top of [BouncyCastle.Cryptography](https://github.com/bcgit/bc-csharp), providing a clean and easy-to-use API for common cryptographic operations.
 
 - [Bouncy Castle GitHub repository](https://github.com/bcgit/bc-csharp)
 - [Bouncy Castle Official website](https://www.bouncycastle.org/download/bouncy-castle-c/)
+
+> **What's new in 4.4** — HMAC (SHA-1/256/512), one-time passwords (HOTP / TOTP with `otpauth://` provisioning), and RFC 4648 Base32 encoding. Purely additive — no breaking changes from 4.3. See the [release notes](RELEASENOTES.md).
 
 ## Features
 
@@ -614,11 +620,12 @@ Array.Clear(passwordData, 0, passwordData.Length);
 
 ### Supported schemes
 
-| Scheme      | Standard          | Notes                                    |
-|-------------|-------------------|------------------------------------------|
-| PKCS7       | RFC 5652          | Most widely used padding scheme.         |
-| ISO 7816-4  | ISO/IEC 7816-4    | Used in smart card applications.         |
-| X9.23       | ANSI X9.23        | Also known as PKCS#5 zero-byte padding.  |
+| Scheme      | Standard          | Notes                                                                    |
+|-------------|-------------------|--------------------------------------------------------------------------|
+| PKCS7       | RFC 5652          | Most widely used padding scheme.                                         |
+| ISO 7816-4  | ISO/IEC 7816-4    | Used in smart card applications.                                         |
+| ISO 10126   | ISO/IEC 10126     | Pads with random bytes; the final byte holds the pad length. Withdrawn/legacy. |
+| X9.23       | ANSI X9.23        | Pads with zero bytes; the final byte holds the pad length.               |
 
 ### Classes
 
